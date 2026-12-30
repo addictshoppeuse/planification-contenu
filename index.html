@@ -11,13 +11,13 @@
 <meta name="apple-mobile-web-app-title" content="Planification">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#3E1948">
-<script>try{const a=JSON.parse(localStorage.getItem('cp_theme')||'{}')['--ambiance'];if(a)document.documentElement.dataset.amb=a}catch{}</script>
+<script>try{const a=localStorage.getItem('cp_amb_boot')||JSON.parse(localStorage.getItem('cp_theme')||'{}')['--ambiance'];if(a)document.documentElement.dataset.amb=a}catch{}</script>
 <link rel="apple-touch-icon" href="https://addictshoppeuse.github.io/planification-contenu/icone.png">
 <link rel="icon" type="image/png" href="https://addictshoppeuse.github.io/planification-contenu/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Playfair+Display:wght@600;700&display=swap">
-<title>Planification de Contenu – Dovozo & Influenceuse</title>
+<title>Planification de contenu</title>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
    Habillage « Dovozo clients » (même système visuel que le CRM) — les
@@ -95,11 +95,6 @@ svg.icon{display:block}
 .quick-add-btn{width:42px;min-width:42px;height:42px;padding:0;border:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--accent-text,#fff);font-size:25px;line-height:1;box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 28%,transparent);transition:transform .15s}
 .quick-add-btn:hover{transform:translateY(-1px)}
 
-/* PROFILS (Addictshoppeuse / Dovozo) — même pilule que la navigation */
-.profile-tabs-bar{display:flex;align-items:center;gap:4px;height:42px;padding:4px;border:1px solid var(--border);border-radius:14px;background:var(--day-bg);box-shadow:0 4px 14px rgba(27,22,48,.035);flex-shrink:0}
-.profile-tab{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--text-muted);font-family:var(--day-font);font-weight:650;font-size:13px;white-space:nowrap;transition:all .15s;letter-spacing:.01em}
-.profile-tab:not(.active-inf):not(.active-dov):hover{background:color-mix(in srgb,var(--bg) 72%,var(--day-bg) 28%);color:var(--day-color)}
-.profile-tab.active-inf,.profile-tab.active-dov{color:var(--accent);background:color-mix(in srgb,var(--miel) 65%,var(--day-bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 20%,transparent)}
 
 /* LAYOUT */
 .app{display:flex;height:calc(100vh - var(--topbar-h));overflow:hidden}
@@ -391,8 +386,6 @@ svg.icon{display:block}
    s'effacent d'abord, puis la navigation passe sur une seconde ligne) */
 @media (max-width: 1500px) {
   .page-title-bar { gap: 14px; }
-  .profile-tab .nav-label { display: none; }
-  .profile-tab { padding: 0 10px; font-size: 15px; }
   .vtab { padding: 0 11px; }
 }
 @media (max-width: 1250px) {
@@ -411,8 +404,6 @@ svg.icon{display:block}
   .brand-copy { display: none; }
   .vtab .nav-label { display: none; }
   .vtab { padding: 0 10px; min-height: 38px; }
-  .profile-tab .nav-label { display: none; }
-  .profile-tab { padding: 0 9px; }
   .top-icon-btn, .quick-add-btn { width: 34px; min-width: 34px; height: 34px; }
   .quick-add-btn { font-size: 21px; }
   .top-tools { gap: 6px; }
@@ -831,10 +822,7 @@ svg.icon{display:block}
 .vtab .icon{width:20px;height:20px}
 .vtab:hover{background:rgba(255,255,255,.08);color:#fff}
 .vtab.active{color:var(--gold-soft);background:rgba(255,255,255,.1);box-shadow:none}
-.profile-tabs-bar,.top-icon-btn,.sync-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);box-shadow:none;color:var(--cream)}
-.profile-tab{color:var(--lilac);font-size:13px}
-.profile-tab:not(.active-inf):not(.active-dov):hover{background:rgba(255,255,255,.08);color:#fff}
-.profile-tab.active-inf,.profile-tab.active-dov{color:var(--ink);background:var(--cream);box-shadow:none}
+.top-icon-btn,.sync-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);box-shadow:none;color:var(--cream)}
 .top-icon-btn:hover,.sync-btn:hover{background:rgba(255,255,255,.18);color:#fff}
 .quick-add-btn{background:var(--gold);color:var(--ink);box-shadow:none;border-radius:12px}
 .quick-add-btn:hover{background:var(--gold-soft);transform:none}
@@ -947,7 +935,7 @@ body[data-view=today] .top-bar,body[data-view=today] .sidebar-wrapper,body[data-
   .home-idea{grid-template-columns:1fr;gap:14px;padding:18px}
 }
 @media (min-width:769px){.more-menu{display:none}}
-@media (max-width:360px){.profile-tab{padding:0 7px;font-size:12px}.top-tools{gap:4px}}
+@media (max-width:360px){.top-tools{gap:4px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ── Barre du haut : une seule ligne, peu de cadres ── */
@@ -963,7 +951,6 @@ body[data-view=today] .top-bar,body[data-view=today] .sidebar-wrapper,body[data-
   .vtab .icon{width:20px;height:20px}
   .vtab:hover,.vtab.active{background:none}
   .vtab.active::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--gold)}
-  .profile-tabs-bar{border-color:transparent}
   .sync-btn,.top-tools .top-icon-btn{background:transparent;border-color:transparent}
   .sync-btn:hover,.top-tools .top-icon-btn:hover{background:rgba(255,255,255,.1)}
   .sync-btn[data-state=err],.sync-btn[data-state=off]{background:#FFE3E0;color:#7C1D18}
@@ -982,7 +969,7 @@ body[data-view=today] .top-bar,body[data-view=today] .sidebar-wrapper,body[data-
 }
 @media (min-width:769px) and (max-width:940px){
   .page-title-bar{gap:8px;padding:0 12px}.vtab{padding:0 6px;font-size:11.5px}.vtab.active::after{left:6px;right:6px}.vtab .icon{display:block}
-  .top-tools{gap:2px}.profile-tab{padding:0 7px;font-size:12px}
+  .top-tools{gap:2px}
 }
 
 /* ── Posts planifiés : même violet que le prochain post, sur l'accueil, la semaine et le mois ── */
@@ -1098,6 +1085,50 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
 @media(max-width:980px){.rg-bas{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:768px){.rg-c{flex-basis:136px}.rg-tete{align-items:start;flex-direction:column;gap:8px}.rg-bas>section{padding:16px}}
 @media(prefers-reduced-motion:reduce){.rg-c{transition:none}}
+/* ── Clients ── */
+.client-btn{display:inline-flex;align-items:center;gap:6px;height:42px;max-width:180px;padding:0 10px 0 14px;border:0;border-radius:12px;background:var(--cream);color:var(--ink);font-family:var(--day-font);font-size:13.5px;font-weight:700;cursor:pointer}
+.client-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.client-btn svg{width:16px;height:16px;flex:none}
+.client-btn:hover,.client-btn[aria-expanded=true]{background:var(--gold-soft)}
+.client-menu{position:fixed;z-index:190;width:min(320px,calc(100vw - 16px));max-height:min(70vh,520px);overflow-y:auto;padding:8px;background:var(--day-bg);color:var(--day-color);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 32px rgba(28,16,40,.22);font-family:var(--day-font)}
+.client-menu button{border:0;background:none;color:inherit;font-family:inherit;cursor:pointer;border-radius:8px}
+.client-menu button:hover{background:color-mix(in srgb,var(--miel) 65%,var(--day-bg))}
+.cm-l{display:flex;align-items:center;gap:2px}
+.cm-nom{flex:1;min-width:0;display:grid;grid-template-columns:22px 1fr;align-items:center;gap:0 12px;min-height:52px;padding:6px 10px;text-align:left}
+.cm-nom i{grid-row:1/3;width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.cm-nom b{font-size:14px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-nom small{font-size:12px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-nom[aria-current=true]{background:color-mix(in srgb,var(--miel) 45%,var(--day-bg))}
+.cm-ico{width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.cm-ico svg{width:18px;height:18px}
+.cm-bas{margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+.cm-bas>button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 10px;font-size:14px;font-weight:650;text-align:left}
+.cm-bas>button svg{width:22px;height:18px}
+.cm-bas summary{min-height:40px;display:flex;align-items:center;padding:0 10px;font-size:13px;color:var(--text-muted);cursor:pointer;border-radius:8px}
+.cm-arch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 2px 10px;font-size:14px}
+.cm-arch span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-arch button{min-height:40px;padding:0 10px;font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.cl-champ{border:0;padding:0;margin-inline:0;min-width:0}
+.cl-champ legend{font-size:12px;font-weight:700;color:#4d5665;margin-bottom:7px;padding:0}
+.cl-aide{margin-top:7px;font-size:13px;line-height:1.45;color:var(--text-muted)}
+.cl-reseaux{display:flex;flex-wrap:wrap;gap:8px}
+.frow .cl-case{display:inline-flex;align-items:center;gap:9px;min-height:42px;margin:0;font-size:14px;font-weight:600;color:var(--text);cursor:pointer}
+.frow .cl-case input{width:18px;height:18px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--accent)}
+.cl-reseaux .cl-case{padding:0 13px;border:1px solid var(--line-dark);border-radius:9px}
+.cl-reseaux .cl-case:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.cl-amb{grid-template-columns:repeat(2,minmax(0,1fr))}
+#clientOverlay .modal-footer{position:sticky;bottom:0;background:var(--day-bg)}
+.cl-actions{display:flex;gap:9px;margin-right:auto}
+.cl-erreur{min-height:0;font-size:14px;font-weight:600;color:var(--day-color)}
+.cl-erreur:not(:empty){padding:10px 12px;border-radius:9px;background:var(--status-a-finaliser);color:var(--status-a-finaliser-color)}
+@media (min-width:769px) and (max-width:1480px){.client-btn{max-width:150px}}
+@media (min-width:769px) and (max-width:1180px){.client-btn{max-width:120px;padding:0 8px 0 11px}}
+@media (max-width:768px){
+  .client-btn{height:40px;max-width:42vw}
+  .cl-amb{grid-template-columns:1fr}
+  #clientOverlay .modal-footer{flex-wrap:wrap}
+  .cl-actions{width:100%}.cl-actions>*,#clientOverlay .modal-footer>button{flex:1;justify-content:center}
+}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -1126,10 +1157,7 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
     </div>
   </div>
   <div class="top-tools">
-    <div class="profile-tabs-bar">
-      <button class="profile-tab active-inf" id="tabInf" onclick="switchProfile('influenceuse')" title="Addictshoppeuse / Sulabooks">Sulabooks</button>
-      <button class="profile-tab" id="tabDov" onclick="switchProfile('dovozo')" title="Dovozo">Dovozo</button>
-    </div>
+    <button type="button" class="client-btn" id="clientBtn" aria-haspopup="true" aria-expanded="false" onclick="toggleClientMenu(event)"><span id="clientNom">Client</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <button type="button" class="sync-btn" id="syncBtn" onclick="forceSyncNow()" title="Synchroniser maintenant avec tes autres appareils"><i></i><span aria-live="polite">Synchro</span></button>
     <button type="button" class="top-icon-btn" onclick="openSettings()" title="Réglages" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9.5 3-.6 2.4-2 .9-2.2-.7-2.5 4.3 1.7 1.7v2.3l-1.7 1.7 2.5 4.3 2.2-.7 2 .9.6 2.4h5l.6-2.4 2-.9 2.2.7 2.5-4.3-1.7-1.7v-2.3l1.7-1.7-2.5-4.3-2.2.7-2-.9L14.5 3z"/><circle cx="12" cy="12" r="3"/></svg></button>
     <button type="button" class="quick-add-btn" onclick="openPostModal(fmtDate(new Date()))" title="Nouveau post (aujourd'hui)" aria-label="Nouveau post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -1319,7 +1347,7 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
     <button class="sp-close" onclick="closeSettings()">✕ Fermer</button>
     <div class="sp-title">Réglages</div>
     <div class="sp-section">
-      <div class="sp-section-title">Ambiance</div>
+      <div class="sp-section-title">Ambiance de <span id="ambClient"></span></div>
       <div class="amb-choix" id="ambChoix"></div>
     </div>
     <div class="sp-section">
@@ -1380,6 +1408,49 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
     <div id="themeSettingsContainer"></div>
 
     <button class="sp-reset" onclick="resetTheme()">Réinitialiser le thème par défaut</button>
+  </div>
+</div>
+
+<!-- FENÊTRE CLIENT -->
+<div class="overlay" id="clientOverlay" onclick="overlayClick(event,'clientOverlay')">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="clientTitre">
+    <div class="modal-header">
+      <h3 id="clientTitre">Nouveau client</h3>
+      <button class="modal-close" onclick="closeClientModal()" aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="frow">
+        <label for="cl_nom">Nom du client</label>
+        <input type="text" id="cl_nom" maxlength="40" autocomplete="off" onkeydown="if(event.key==='Enter')saveClient()">
+      </div>
+      <div class="frow" id="cl_modeleRow">
+        <label for="cl_modele">Partir de</label>
+        <select id="cl_modele" onchange="clientModele(this.value)"></select>
+        <p class="cl-aide" id="cl_modeleAide"></p>
+        <label class="cl-case" id="cl_ideesRow"><input type="checkbox" id="cl_idees"><span id="cl_ideesTxt"></span></label>
+      </div>
+      <fieldset class="frow cl-champ">
+        <legend>Réseaux</legend>
+        <div class="cl-reseaux" id="cl_reseaux"></div>
+      </fieldset>
+      <fieldset class="frow cl-champ">
+        <legend>Ambiance</legend>
+        <div class="amb-choix cl-amb" id="cl_amb"></div>
+      </fieldset>
+      <fieldset class="frow cl-champ">
+        <legend>Rubrique en plus</legend>
+        <label class="cl-case"><input type="checkbox" id="cl_fiches"><span>Fiches de lecture</span></label>
+      </fieldset>
+      <p class="cl-erreur" id="cl_erreur" role="alert"></p>
+    </div>
+    <div class="modal-footer">
+      <div class="cl-actions" id="cl_actions">
+        <button type="button" class="btn-cancel" onclick="openClientModal(null, clientEdite)">Dupliquer</button>
+        <button type="button" class="btn-cancel" id="cl_archiver" onclick="archiveClient(clientEdite)">Archiver</button>
+      </div>
+      <button type="button" class="btn-cancel" onclick="closeClientModal()">Annuler</button>
+      <button type="button" class="btn-save" id="cl_ok" onclick="saveClient()">Enregistrer</button>
+    </div>
   </div>
 </div>
 
@@ -1586,76 +1657,176 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
 <!-- Pas de SDK externe — Firebase via REST API -->
 
 <script>
+// ── STOCKAGE ── textes dans localStorage ; images dans IndexedDB, bien plus grand (localStorage garde « img@… »)
+const store = (() => {
+  const IMG = /"(data:[\w\/+.-]+;base64,[A-Za-z0-9+\/=]{400,})"/g, REF = /"(img@[0-9a-z]+)"/g, KEYS = /^cp_(posts|images|ideas|fiches|insp|stats)_/;
+  const mem = new Map(), memo = new Map();
+  let ready = false;
+  const dataKeys = () => Object.keys(localStorage).filter(k => KEYS.test(k));
+  function idOf(s) {
+    let a = 5381, b = 52711;
+    for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = (a * 33 ^ c) >>> 0; b = (b * 31 + c) >>> 0; }
+    return 'img@' + s.length.toString(36) + a.toString(36) + b.toString(36);
+  }
+  function db(mode, fn) {
+    return new Promise((ok, ko) => {
+      const o = indexedDB.open('planif_images', 1);
+      o.onupgradeneeded = () => o.result.createObjectStore('img');
+      o.onerror = () => ko(o.error);
+      o.onsuccess = () => {
+        const d = o.result, tx = d.transaction('img', mode), rq = fn(tx.objectStore('img'));
+        tx.oncomplete = () => { d.close(); ok(rq && rq.result); };
+        tx.onerror = tx.onabort = () => { d.close(); ko(tx.error); };
+      };
+    });
+  }
+  function split(raw) {
+    const news = [];
+    const txt = raw.replace(IMG, (m, url) => { const id = idOf(url); if (!mem.has(id)) { mem.set(id, url); news.push(id); } return '"' + id + '"'; });
+    return { txt, news };
+  }
+  const put = ids => db('readwrite', s => { ids.forEach(id => s.put({ url: mem.get(id), t: Date.now() }, id)); });
+  const join = raw => raw.replace(REF, (m, id) => mem.has(id) ? '"' + mem.get(id) + '"' : m);
+  // La grande réserve ne répond plus : les images reviennent dans localStorage
+  function giveUp(e) {
+    console.warn('Réserve d’images indisponible :', e); ready = false;
+    try { dataKeys().forEach(k => { const r = localStorage.getItem(k), f = join(r); if (f !== r) localStorage.setItem(k, f); }); }
+    catch (err) { if (typeof alertStorageFull === 'function') alertStorageFull(); }
+  }
+  function pack(raw) {
+    if (!ready || raw == null || !raw.includes('"data:')) return raw;
+    const { txt, news } = split(raw);
+    if (news.length) put(news).catch(giveUp);
+    return txt;
+  }
+  function get(k) {
+    const raw = localStorage.getItem(k);
+    if (!raw || !raw.includes('"img@')) return raw;
+    const m = memo.get(k); if (m && m.raw === raw) return m.full;
+    const full = join(raw);
+    if (!full.includes('"img@')) memo.set(k, { raw, full });
+    return full;
+  }
+  function refs() { const s = new Set(); dataKeys().forEach(k => { for (const m of localStorage.getItem(k).matchAll(REF)) s.add(m[1]); }); return s; }
+  // Va chercher les images ajoutées par un autre onglet. Image introuvable : on oublie la dernière
+  // version commune, pour que la synchro la reprenne sur GitHub au lieu de la croire supprimée.
+  async function refresh() {
+    const miss = [...refs()].filter(id => !mem.has(id));
+    if (!miss.length) return;
+    await db('readonly', s => { miss.forEach(id => { const q = s.get(id); q.onsuccess = () => { if (q.result) mem.set(id, q.result.url); }; }); }).catch(() => {});
+    if (miss.some(id => !mem.has(id))) { localStorage.removeItem('cp_sync_mark'); localStorage.removeItem('cp_sync_mark_clients'); }
+  }
+  async function open() {
+    // Une page restée ouverte sur l'ancienne version ne doit plus synchroniser : elle ne comprend pas ce rangement
+    const old = localStorage.getItem('gh_sync_token');
+    if (old) { localStorage.setItem('cp_gh_token', old); localStorage.removeItem('gh_sync_token'); }
+    await db('readonly', s => { const q = s.openCursor(); q.onsuccess = () => { const c = q.result; if (c) { mem.set(c.key, c.value.url); c.continue(); } }; });
+    for (const k of dataKeys()) {
+      const raw = localStorage.getItem(k);
+      if (!raw.includes('"data:')) continue;
+      const { txt } = split(raw);
+      const ids = [...new Set([...txt.matchAll(REF)].map(m => m[1]))].filter(id => mem.has(id));
+      if (!ids.length || join(txt) !== join(raw)) continue;
+      await put(ids);                                            // l'image est d'abord bien rangée…
+      if (localStorage.getItem(k) === raw) localStorage.setItem(k, txt); // … puis le texte s'allège
+    }
+    ready = true;
+    await refresh();
+    const used = refs(), limit = Date.now() - 864e5;
+    db('readwrite', s => { const q = s.openCursor(); q.onsuccess = () => { const c = q.result; if (c) { if (!used.has(c.key) && c.value.t < limit) c.delete(); c.continue(); } }; }).catch(() => {});
+  }
+  return { get, pack, set: (k, v) => localStorage.setItem(k, pack(v)), refresh, open };
+})();
+</script>
+<script type="text/plain" id="appCode">
+
 const MONTHS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 const DAYS_FULL=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const DAYS_SHORT=['L','M','M','J','V','S','D'];
-const NET_LABELS={ig:'Instagram',li:'LinkedIn Perso',li_dov:'LinkedIn Dovozo',tt:'TikTok',bl:'Blog'};
+const NET_LABELS={ig:'Instagram',li:'LinkedIn Perso',li_dov:'LinkedIn Dovozo',lp:'LinkedIn Page',tt:'TikTok',fb:'Facebook',yt:'YouTube',pi:'Pinterest',th:'Threads',x:'X',bl:'Blog'};
+const NET_CHOIX=['ig','tt','li','lp','fb','yt','pi','th','x'];
 const STATUS_LABELS=['À finaliser','À publier','Publié'];
 
-const PROFILES = {
-  influenceuse: {
-    label: 'Influenceuse',
-    networks: [
-      {value:'ig', label:'Instagram'},
-      {value:'tt', label:'TikTok'}
-    ],
-    storageKey: 'cp_posts_inf',
-    imagesKey: 'cp_images_inf',
-    accentColor: '#3E1948',
-    titleBg: '#3E1948',
-    dayHeaderBg: '#5277A2'
-  },
-  dovozo: {
-    label: 'Dovozo',
-    networks: [
-      {value:'li', label:'LinkedIn Perso'},
-      {value:'li_dov', label:'LinkedIn Dovozo'},
-      {value:'ig', label:'Instagram'},
-      {value:'tt', label:'TikTok'}
-    ],
-    storageKey: 'cp_posts_dov',
-    imagesKey: 'cp_images_dov',
-    accentColor: '#3E1948',
-    titleBg: '#3E1948',
-    dayHeaderBg: '#5277A2'
-  }
-};
+// ── CLIENTS ── la liste est privée (données synchronisées) : aucun nom ajouté n'est écrit dans ce fichier
+const CLIENTS_KEY = 'cp_clients', CLIENT_ID = /^c_[a-z0-9]+$/;
+const CLIENTS_BASE = [
+  { id: 'influenceuse', nom: 'Sulabooks', reseaux: ['ig','tt'], fiches: true },
+  { id: 'dovozo', nom: 'Dovozo', reseaux: ['li','li_dov','ig','tt'], fiches: false }
+];
+const clientSuffix = id => ({ influenceuse: 'inf', dovozo: 'dov' })[id] || id;
+function clientEntries() {
+  try { const l = JSON.parse(localStorage.getItem(CLIENTS_KEY) || '[]'); return Array.isArray(l) ? l.filter(e => e && (CLIENT_ID.test(e.id) || CLIENTS_BASE.some(b => b.id === e.id))) : []; } catch { return []; }
+}
+function allClients() {
+  const l = clientEntries();
+  return [...CLIENTS_BASE.map(b => ({ ...b, ...l.find(e => e.id === b.id) })), ...l.filter(e => CLIENT_ID.test(e.id))];
+}
+const getClient = id => allClients().find(c => c.id === id);
+function updateClient(id, patch) {
+  const l = clientEntries(), i = l.findIndex(e => e.id === id);
+  if (i < 0) l.push({ id, ...patch }); else l[i] = { ...l[i], ...patch };
+  localStorage.setItem(CLIENTS_KEY, JSON.stringify(l));
+  localStorage.setItem('cp_saved_at', new Date().toISOString());
+  rebuildProfiles(); scheduleSave(); saveToFirestore();
+}
+// Clients actifs, dans l'ordre du menu (les archivés gardent leurs données mais n'apparaissent nulle part)
+const PROFILES = {};
+function rebuildProfiles() {
+  const all = allClients(), on = all.filter(c => !c.archive);
+  Object.keys(PROFILES).forEach(k => delete PROFILES[k]);
+  (on.length ? on : all.slice(0, 1)).forEach(c => {
+    const nets = (Array.isArray(c.reseaux) ? c.reseaux : []).filter(v => NET_LABELS[v]);
+    PROFILES[c.id] = {
+      label: c.nom || 'Sans nom', fiches: !!c.fiches,
+      networks: (nets.length ? nets : ['ig']).map(value => ({ value, label: NET_LABELS[value] })),
+      storageKey: 'cp_posts_' + clientSuffix(c.id), imagesKey: 'cp_images_' + clientSuffix(c.id),
+      accentColor: '#3E1948', titleBg: '#3E1948', dayHeaderBg: '#5277A2'
+    };
+  });
+}
+rebuildProfiles();
 
 // Add blog style for network badge
 const extraNetStyle = document.createElement('style');
-extraNetStyle.textContent = `.net-bl{background:#ffe9c2;color:#7a4a00}`;
+extraNetStyle.textContent = `.net-bl{background:#ffe9c2;color:#7a4a00}.net-lp{background:#c8dff5;color:#0a3d6b}.net-fb{background:#e0e8f7;color:#1c4587}.net-yt,.net-pi{background:#f3e6d6;color:#583432}.net-th,.net-x{background:#e6e6e6;color:#222}`;
 document.head.appendChild(extraNetStyle);
 
-let currentProfile = 'influenceuse';
+let currentProfile = Object.keys(PROFILES)[0];
+const _recurringDone = new Set();
 let activeFilters = { net: '', status: '' };
 let dragState = null;
 let dragWeekTimer = null;
 
 function switchProfile(profileKey) {
+  if (!PROFILES[profileKey]) profileKey = Object.keys(PROFILES)[0];
+  if (profileKey !== currentProfile) activeFilters.net = '';
   currentProfile = profileKey;
+  theme = loadTheme(); dayColors = loadDayColors();
+  applyProfileColors(); applyTheme();
   ideasActiveFilter = 'all'; ideasActiveNetwork = 'all';
   const prof = PROFILES[profileKey];
-  document.getElementById('tabInf').className = 'profile-tab' + (profileKey==='influenceuse' ? ' active-inf' : '');
-  document.getElementById('tabDov').className = 'profile-tab' + (profileKey==='dovozo' ? ' active-dov' : '');
+  document.getElementById('clientNom').textContent = prof.label;
+  document.getElementById('clientBtn').title = 'Client : ' + prof.label;
   document.documentElement.style.setProperty('--accent', prof.accentColor);
   document.documentElement.style.setProperty('--cal-accent', prof.accentColor);
   document.documentElement.style.setProperty('--title-bg', prof.titleBg);
   document.documentElement.style.setProperty('--day-header-bg', prof.dayHeaderBg);
   applySurfaces(prof);
   document.documentElement.style.setProperty('--accent-text', getContrastColor(prof.accentColor));
-  // Onglet Fiches de lecture : Sulabooks (influenceuse) uniquement
+  // Onglet Fiches de lecture : seulement pour les clients qui utilisent cette rubrique
   const fichesTab=document.getElementById('vtabFiches');
-  if(fichesTab) fichesTab.style.display = (profileKey==='influenceuse') ? '' : 'none';
-  if(profileKey!=='influenceuse' && currentView==='fiches'){
-    currentView='week';
-    document.querySelectorAll('.vtab').forEach(t=>t.classList.toggle('active', t.textContent.includes('Semaine')));
+  if(fichesTab) fichesTab.style.display = prof.fiches ? '' : 'none';
+  if(!prof.fiches && currentView==='fiches'){
+    currentView='today';
   }
   posts = loadPosts();
   updateNetworkOptions();
   updateFilterNetOptions();
   renderSidebar();
   renderMain();
+  applyDayColors();
   updateTodayBadge();
+  if (!_recurringDone.has(profileKey)) { _recurringDone.add(profileKey); generateRecurringPosts(); }
 }
 
 // Un ancien post garde son réseau (ex. Blog), même s'il n'est plus proposé aux nouveaux
@@ -1749,24 +1920,41 @@ const AMBIANCES = {
   profond:  { nom: 'Bordeaux profond', accent: '#451419', jours: '#B7B679', vignette: ['#451419','#B7B679','#F3E6D6','#FFFDF9'], reseaux: { ig:'#451419', tt:'#8C8B4E', li:'#D29A2E', li_dov:'#78595A' } }
 };
 const STAT_COLORS = {};
-function ambianceNom(){ let t = {}; try { t = JSON.parse(localStorage.getItem('cp_theme') || '{}'); } catch {} const a = t['--ambiance']; return AMBIANCES[a] ? a : a ? 'profond' : 'prune'; }
+// Un client garde l'ambiance générale tant qu'il n'a pas la sienne
+function themeBrut(k = 'cp_theme') { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch { return {}; } }
+function ambiancePropre(pk) { return (getClient(pk) || {}).ambiance; }
+function ambianceNom(pk = currentProfile){ const a = ambiancePropre(pk) || themeBrut()['--ambiance']; return AMBIANCES[a] ? a : a ? 'profond' : 'prune'; }
+// Réglages de couleurs (thème, jours) d'un client qui a sa propre ambiance : clés « client|réglage »
+function lireCouleurs(cle, pk = currentProfile){
+  const brut = themeBrut(cle), p = pk + '|', propre = ambiancePropre(pk);
+  return Object.fromEntries(Object.entries(brut).filter(([k]) => propre ? k.startsWith(p) : !k.includes('|')).map(([k,v]) => [propre ? k.slice(p.length) : k, v]));
+}
+function ecrireCouleurs(cle, vals, pk = currentProfile){
+  const p = pk + '|', propre = ambiancePropre(pk);
+  const reste = Object.entries(themeBrut(cle)).filter(([k]) => propre ? !k.startsWith(p) : k.includes('|'));
+  localStorage.setItem(cle, JSON.stringify(Object.fromEntries([...reste, ...Object.entries(vals).map(([k,v]) => [propre ? p + k : k, v])])));
+}
 function applyAmbiance(){
   const nom = ambianceNom(), a = AMBIANCES[nom], root = document.documentElement;
   root.dataset.amb = nom;
   Object.keys(DEFAULT_THEME).forEach(k => root.style.removeProperty(k));
-  Object.assign(STAT_COLORS, a.reseaux);
-  Object.values(PROFILES).forEach(p => { p.accentColor = p.titleBg = a.accent; p.dayHeaderBg = a.jours; });
+  Object.assign(STAT_COLORS, a.reseaux, { lp: a.reseaux.li_dov });
+  Object.entries(PROFILES).forEach(([pk, p]) => { const b = AMBIANCES[ambianceNom(pk)]; p.accentColor = p.titleBg = b.accent; p.dayHeaderBg = b.jours; });
+  try { localStorage.setItem('cp_amb_boot', ambianceNom(Object.keys(PROFILES)[0])); } catch {}
   document.querySelector('meta[name=theme-color]').content = a.accent;
 }
-function setAmbiance(nom){
-  dayColors = {}; localStorage.removeItem(DAY_COLORS_KEY);
-  localStorage.removeItem(PROFILE_COLORS_KEY);
-  theme = {}; saveTheme('--ambiance', nom);
-  applyProfileColors(); applyTheme(); switchProfile(currentProfile); applyDayColors(); renderSettingsColors();
+function setClientAmbiance(pk, nom){
+  updateClient(pk, { ambiance: nom });
+  ecrireCouleurs('cp_theme', {}, pk); ecrireCouleurs(DAY_COLORS_KEY, {}, pk);
+  const c = loadProfileColors(); delete c[pk + '_' + nom]; localStorage.setItem(PROFILE_COLORS_KEY, JSON.stringify(c));
+}
+function setAmbiance(nom){ setClientAmbiance(currentProfile, nom); switchProfile(currentProfile); renderSettingsColors(); }
+function ambianceBoutons(choix, action){
+  return Object.entries(AMBIANCES).map(([k,a]) => `<button type="button" class="amb-btn" aria-pressed="${k===choix}" onclick="${action}('${k}')"><span aria-hidden="true">${a.vignette.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${a.nom}</button>`).join('');
 }
 function renderAmbiances(){
-  const nom = ambianceNom();
-  document.getElementById('ambChoix').innerHTML = Object.entries(AMBIANCES).map(([k,a]) => `<button type="button" class="amb-btn" aria-pressed="${k===nom}" onclick="setAmbiance('${k}')"><span aria-hidden="true">${a.vignette.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${a.nom}</button>`).join('');
+  document.getElementById('ambClient').textContent = PROFILES[currentProfile].label;
+  document.getElementById('ambChoix').innerHTML = ambianceBoutons(ambianceNom(), 'setAmbiance');
 }
 
 const THEME_CONFIG = [
@@ -1825,7 +2013,7 @@ const THEME_CONFIG = [
 // ── COULEURS PROFILS ──────────────────────────────────────────────────────────
 const PROFILE_COLORS_KEY = 'cp_profile_colors';
 // Les couleurs choisies avant les ambiances restent enregistrées mais ne s'appliquent plus
-const colorSlot = pk => pk + '_' + ambianceNom();
+const colorSlot = pk => pk + '_' + ambianceNom(pk);
 
 function loadProfileColors(){
   try { return JSON.parse(localStorage.getItem(PROFILE_COLORS_KEY)||'{}'); } catch { return {}; }
@@ -1878,10 +2066,10 @@ const DAY_NAMES_FULL = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi'
 let dayColors = loadDayColors();
 
 function loadDayColors(){
-  try{ return JSON.parse(localStorage.getItem(DAY_COLORS_KEY)||'{}'); }catch{ return {}; }
+  return lireCouleurs(DAY_COLORS_KEY);
 }
 function saveDayColors(){
-  localStorage.setItem(DAY_COLORS_KEY, JSON.stringify(dayColors));
+  ecrireCouleurs(DAY_COLORS_KEY, dayColors);
 }
 function getDayColor(dayIndex){
   return dayColors[dayIndex] || null;
@@ -1925,7 +2113,7 @@ function renderSettingsColors() {
   // ── Section couleurs des profils ──
   const profSection = document.createElement('div');
   profSection.className = 'sp-section';
-  profSection.innerHTML = '<div class="sp-section-title">🎨 Couleur principale des profils</div><div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;line-height:1.4">Change la couleur de la barre, des boutons et des accents pour chaque profil.</div>';
+  profSection.innerHTML = '<div class="sp-section-title">🎨 Couleur principale des clients</div><div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;line-height:1.4">Change la couleur de la barre, des boutons et des accents pour chaque profil.</div>';
 
   Object.keys(PROFILES).forEach(pk => {
     const prof = PROFILES[pk];
@@ -1972,12 +2160,12 @@ function renderSettingsColors() {
     resetBtn.title = 'Réinitialiser';
     resetBtn.style.cssText = 'background:none;border:1px solid var(--border);border-radius:5px;cursor:pointer;font-size:12px;padding:2px 6px;color:var(--text-muted)';
         resetBtn.addEventListener('click', () => {
-      const def = AMBIANCES[ambianceNom()].accent;
+      const def = AMBIANCES[ambianceNom(pk)].accent;
       input.value = def;
       hexLabel.textContent = def;
       PROFILES[pk].accentColor = def;
       PROFILES[pk].titleBg = def;
-      PROFILES[pk].dayHeaderBg = AMBIANCES[ambianceNom()].jours;
+      PROFILES[pk].dayHeaderBg = AMBIANCES[ambianceNom(pk)].jours;
       saveProfileColor(pk, def);
       if(pk === currentProfile){
         document.documentElement.style.setProperty('--accent', def);
@@ -2103,8 +2291,8 @@ function getMonday(d){let r=new Date(d);let day=r.getDay();let diff=day===0?-6:1
 function loadPosts(){
   try{
     const prof = PROFILES[currentProfile];
-    let data=JSON.parse(localStorage.getItem(prof.storageKey)||'{}');
-    let imgs=JSON.parse(localStorage.getItem(prof.imagesKey)||'{}');
+    let data=JSON.parse(store.get(prof.storageKey)||'{}');
+    let imgs=JSON.parse(store.get(prof.imagesKey)||'{}');
     Object.keys(data).forEach(day=>{
       data[day].forEach((p,i)=>{
         let imgKey=day+'_'+i;
@@ -2130,8 +2318,8 @@ function savePosts(){
     _storageFull=false;
   }catch(e){console.warn('Erreur sauvegarde:',e);if(isQuotaError(e)){_storageFull=true;alertStorageFull();}}
 }
-function loadTheme(){try{return JSON.parse(localStorage.getItem('cp_theme')||'{}')}catch{return {}}}
-function saveTheme(k,v){theme[k]=v;localStorage.setItem('cp_theme',JSON.stringify(theme))}
+function loadTheme(){return lireCouleurs('cp_theme')}
+function saveTheme(k,v){theme[k]=v;ecrireCouleurs('cp_theme',theme)}
 
 function applyTheme(){
   Object.entries(theme).forEach(([k,v])=>{
@@ -2171,6 +2359,7 @@ function renderSidebar(){
 
 function renderCal(){
   let g=document.getElementById('calGrid');g.innerHTML='';
+  const parClient=Object.keys(PROFILES).map(pk=>[pk,loadPostsForProfile(pk)]);
   DAYS_SHORT.forEach(h=>{let el=document.createElement('div');el.className='cal-hdr';el.textContent=h;g.appendChild(el);});
   let y=viewMonth.getFullYear(),m=viewMonth.getMonth();
   let first=new Date(y,m,1);
@@ -2186,11 +2375,10 @@ function renderCal(){
     // Pastilles : une par profil ayant un post ce jour-là, à la couleur perso du profil
     let dots='';
     const profilesWithPosts=[];
-    Object.keys(PROFILES).forEach(pk=>{
-      const profPosts=loadPostsForProfile(pk);
+    parClient.forEach(([pk,profPosts])=>{
       if(profPosts[key]&&profPosts[key].length){
         profilesWithPosts.push(pk);
-        dots+=`<span class="cal-dot" style="background:${PROFILES[pk].accentColor};cursor:pointer" title="${PROFILES[pk].label}" data-profile="${pk}" data-day="${key}"></span>`;
+        dots+=`<span class="cal-dot" style="background:${PROFILES[pk].accentColor};cursor:pointer" title="${escFc(PROFILES[pk].label)}" data-profile="${pk}" data-day="${key}"></span>`;
       }
     });
     if(dots){
@@ -2726,8 +2914,8 @@ function createMonthCell(d, otherMonth){
 function loadPostsForProfile(profileKey) {
   try {
     const prof = PROFILES[profileKey];
-    const data = JSON.parse(localStorage.getItem(prof.storageKey)||'{}');
-    const imgs = JSON.parse(localStorage.getItem(prof.imagesKey)||'{}');
+    const data = JSON.parse(store.get(prof.storageKey)||'{}');
+    const imgs = JSON.parse(store.get(prof.imagesKey)||'{}');
     Object.keys(data).forEach(day => {
       data[day].forEach((p,i) => { if(imgs[day+'_'+i]) p.images=imgs[day+'_'+i]; });
     });
@@ -3196,15 +3384,14 @@ function importData(e){
       if(!data || !(data.influenceuse||data.dovozo)) throw new Error('format');
       if(!confirm('Remplacer le contenu actuel par cette sauvegarde, sur tous tes appareils ?\n\nUne copie du contenu actuel va d’abord être téléchargée.')) return;
       exportData();
-      const cur = syncReadLocalDoc(), next = {};
-      ['influenceuse','dovozo'].forEach(pk => { next[pk] = { ...cur[pk], ...(data[pk]||{}) }; });
-      Object.keys(SYNC_MAPS).forEach(m => { next[m] = data[m] || cur[m]; });
-      syncWriteLocalDoc(syncUnflatten(syncFlatten(next)));
+      const sch = fullScheme(data), cur = syncReadLocalDoc(sch), next = {};
+      next.clients = [...(Array.isArray(data.clients) ? data.clients : []), ...cur.clients.filter(c => !(data.clients || []).some(d => d && d.id === c.id))];
+      Object.keys(sch.keys).forEach(pk => { next[pk] = { ...cur[pk], ...(data[pk]||{}) }; });
+      Object.keys(sch.maps).forEach(m => { next[m] = data[m] || cur[m]; });
+      syncWriteLocalDoc(syncUnflatten(syncFlatten(next, sch), sch), sch);
       localStorage.setItem('cp_saved_at', new Date().toISOString());
       saveToFirestore();
-      posts = loadPosts();
-      renderSidebar();
-      renderMain();
+      syncRefreshUI();
       alert('✅ Import réussi !');
     } catch(err) {
       if(isQuotaError(err)) { alertStorageFull(); return; }
@@ -3222,14 +3409,14 @@ let planningFromIdea = false; // indique si le post en cours vient d'une idée
 
 function loadIdeas(profileKey) {
   let arr=[];
-  try { arr = JSON.parse(localStorage.getItem('cp_ideas_' + profileKey) || '[]') || []; } catch { arr = []; }
+  try { arr = JSON.parse(store.get('cp_ideas_' + profileKey) || '[]') || []; } catch { arr = []; }
   let changed=false;
   arr.forEach(i=>{ if(i && !i.uid){ i.uid=newUid(); changed=true; } });
-  if(changed) localStorage.setItem('cp_ideas_' + profileKey, JSON.stringify(arr));
+  if(changed) store.set('cp_ideas_' + profileKey, JSON.stringify(arr));
   return arr;
 }
 function saveIdeas(profileKey, ideas) {
-  localStorage.setItem('cp_ideas_' + profileKey, JSON.stringify(ideas));
+  store.set('cp_ideas_' + profileKey, JSON.stringify(ideas));
   localStorage.setItem('cp_saved_at', new Date().toISOString());
   scheduleSave();
   saveToFirestore();
@@ -3258,7 +3445,7 @@ function setView_ideas() {
   const titleEl = document.createElement('div');
   titleEl.className = 'ideas-col-title';
   titleEl.style.borderBottomColor = prof.accentColor;
-  titleEl.textContent = (profileKey === 'influenceuse' ? '🌸 ' : '💼 ') + prof.label;
+  titleEl.textContent = prof.label;
   col.appendChild(titleEl);
 
   // Bouton "Nouvelle idée" TOUJOURS en haut
@@ -3509,8 +3696,8 @@ function confirmPlanIdea() {
 }
 // ─────────────────────────────────────────────────────────────────────────────
 
-// ── FICHES DE LECTURE (Sulabooks / influenceuse uniquement) ──────────────────
-const FICHES_KEY = 'cp_fiches_influenceuse';
+// ── FICHES DE LECTURE ────────────────────────────────────────────────────────
+const fichesKey = () => 'cp_fiches_' + currentProfile;
 const FC_STAR_LABELS = ['', 'Pas aimé', 'Bof', 'Bien', 'Très bien', 'Excellent !'];
 let editingFicheId = null;
 let fcCurrentStars = 0;
@@ -3547,8 +3734,8 @@ function fcHandleCover(e){
 }
 
 function escFc(s){ return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function loadFiches(){ try{ return JSON.parse(localStorage.getItem(FICHES_KEY)||'[]'); }catch{ return []; } }
-function saveFichesData(fiches){ localStorage.setItem(FICHES_KEY, JSON.stringify(fiches)); localStorage.setItem('cp_saved_at', new Date().toISOString()); scheduleSave(); saveToFirestore(); }
+function loadFiches(){ try{ return JSON.parse(store.get(fichesKey())||'[]'); }catch{ return []; } }
+function saveFichesData(fiches){ store.set(fichesKey(), JSON.stringify(fiches)); localStorage.setItem('cp_saved_at', new Date().toISOString()); scheduleSave(); saveToFirestore(); }
 function getFicheById(id){ return loadFiches().find(f=>f.id===id); }
 
 function renderFichesView(strip){
@@ -3749,7 +3936,7 @@ function populateFicheSelect(selectedId){
   const row=document.getElementById('ficheLinkRow');
   const sel=document.getElementById('f_fiche');
   if(!row||!sel) return;
-  if(currentProfile!=='influenceuse'){ row.style.display='none'; sel.value=''; return; }
+  if(!PROFILES[currentProfile].fiches){ row.style.display='none'; sel.value=''; return; }
   row.style.display='';
   const fiches=loadFiches();
   sel.innerHTML='<option value="">— Aucune —</option>'+fiches.map(f=>`<option value="${f.id}">${escFc(f.titre||'Sans titre')}${f.auteur?' — '+escFc(f.auteur):''}</option>`).join('');
@@ -3930,8 +4117,8 @@ function _inspDrop(e) {
 }
 
 function inspStorageKey(){ return 'cp_insp_' + currentProfile; }
-function loadInsp(){ try{ return JSON.parse(localStorage.getItem(inspStorageKey())||'[]'); }catch{ return []; } }
-function saveInspData(arr){ localStorage.setItem(inspStorageKey(), JSON.stringify(arr)); localStorage.setItem('cp_saved_at', new Date().toISOString()); scheduleSave(); saveToFirestore(); }
+function loadInsp(){ try{ return JSON.parse(store.get(inspStorageKey())||'[]'); }catch{ return []; } }
+function saveInspData(arr){ store.set(inspStorageKey(), JSON.stringify(arr)); localStorage.setItem('cp_saved_at', new Date().toISOString()); scheduleSave(); saveToFirestore(); }
 
 function inspToast(msg){
   const el=document.getElementById('inspToast');
@@ -4189,10 +4376,9 @@ saveDayColors = function() { _origSaveDayColors(); scheduleSave(); saveToFiresto
 
 // ── SYNC via GitHub (dépôt privé) ─────────────────────────────────────────────
 // Fusion à trois versions : dernière version commune, cet appareil, GitHub.
-function getGHToken() { return localStorage.getItem('gh_sync_token') || ''; }
+function getGHToken() { return localStorage.getItem('cp_gh_token') || ''; }
 const GH_REPO   = 'addictshoppeuse/planification-contenu'; // site + images envoyées à Make (public)
 const DATA_REPO = 'addictshoppeuse/planification-donnees'; // données (privé)
-const GH_FILE   = 'data.json';
 const GH_BASE   = 'https://api.github.com/repos/' + DATA_REPO;
 let _ghSaveTimer = null;
 let _ghSaving = false;
@@ -4205,7 +4391,30 @@ const SYNC_KEYS = {
   dovozo:       { posts:'cp_posts_dov', images:'cp_images_dov', ideas:'cp_ideas_dovozo', insp:'cp_insp_dovozo', stats:'cp_stats_dovozo' }
 };
 const SYNC_MAPS = { theme:'cp_theme', dayColors:'cp_day_colors', profileColors:'cp_profile_colors', notes_inf:'cp_notes_influenceuse', notes_dov:'cp_notes_dovozo' };
-const SYNC_ID = { posts:'uid', ideas:'uid', fiches:'id', insp:'uid', stats:'id' };
+// Deux fichiers privés : data.json (Sulabooks et Dovozo, format inchangé) et clients.json (liste des
+// clients, leurs réglages, et tout le contenu des clients ajoutés). Un appareil resté sur une ancienne
+// version ne connaît que data.json : il ne peut donc pas effacer un client.
+function clientsScheme(...docs) {
+  const ids = new Set(clientEntries().map(c => c.id).filter(id => CLIENT_ID.test(id)));
+  docs.forEach(d => Object.keys(d || {}).forEach(k => { if (CLIENT_ID.test(k)) ids.add(k); }));
+  docs.forEach(d => ((d && d.clients) || []).forEach(c => { if (c && CLIENT_ID.test(c.id)) ids.add(c.id); }));
+  const sch = { keys: { dovozo: { fiches: 'cp_fiches_dovozo' } }, maps: {}, clients: true };
+  [...ids].sort().forEach(id => {
+    sch.keys[id] = { posts:'cp_posts_'+id, images:'cp_images_'+id, ideas:'cp_ideas_'+id, fiches:'cp_fiches_'+id, insp:'cp_insp_'+id, stats:'cp_stats_'+id };
+    sch.maps['notes_'+id] = 'cp_notes_'+id;
+  });
+  return sch;
+}
+const SYNC_PARTS = [
+  { file:'data.json', base:'base', mark:'cp_sync_mark', scheme: () => ({ keys: SYNC_KEYS, maps: SYNC_MAPS }), valid: d => !!(d.influenceuse || d.dovozo) },
+  { file:'clients.json', base:'base_clients', mark:'cp_sync_mark_clients', scheme: clientsScheme, valid: d => Array.isArray(d.clients) }
+];
+// Tout à la fois : sauvegarde, restauration, démarrage
+function fullScheme(...docs) {
+  const c = clientsScheme(...docs);
+  return { keys: { ...SYNC_KEYS, ...c.keys, dovozo: { ...SYNC_KEYS.dovozo, ...c.keys.dovozo } }, maps: { ...SYNC_MAPS, ...c.maps }, clients: true };
+}
+const SYNC_ID = { posts:'uid', ideas:'uid', fiches:'id', insp:'uid', stats:'id', clients:'id' };
 
 function showSyncStatus(msg, isError) {
   if (_quietSync && !isError) return;
@@ -4243,7 +4452,13 @@ function syncHash(s) {
   for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = (a * 33 ^ c) >>> 0; b = (b * 31 + c) >>> 0; }
   return a.toString(36) + b.toString(36);
 }
-function syncReadJson(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } }
+function syncReadJson(k, d) { try { const v = syncParse(store.get(k)); return v == null ? d : v; } catch { return d; } }
+
+// Une image introuvable est retirée de la lecture, jamais envoyée sous forme de référence
+function syncParse(raw) {
+  if (!raw || !raw.includes('"img@')) return JSON.parse(raw);
+  return JSON.parse(raw, (k, v) => typeof v === 'string' && /^img@[0-9a-z]+$/.test(v) ? undefined : v);
+}
 
 // Donne un identifiant stable (identique sur tous les appareils) aux anciens éléments.
 function syncEnsureIds(list, kind) {
@@ -4263,11 +4478,12 @@ function syncEnsureIds(list, kind) {
 }
 
 // Format enregistré (posts par jour + images à part) ⇄ listes à plat pour la fusion
-function syncFlatten(doc) {
+function syncFlatten(doc, sch) {
   const out = {};
-  Object.keys(SYNC_KEYS).forEach(pk => {
+  if (sch.clients) out.clients = syncEnsureIds(Array.isArray(doc.clients) ? doc.clients : [], 'clients');
+  Object.keys(sch.keys).forEach(pk => {
     const src = doc[pk] || {}, o = out[pk] = {};
-    Object.keys(SYNC_KEYS[pk]).forEach(kind => {
+    Object.keys(sch.keys[pk]).forEach(kind => {
       if (kind === 'images') return;
       let list;
       if (kind === 'posts') {
@@ -4277,19 +4493,29 @@ function syncFlatten(doc) {
           if (!p) return;
           const q = { ...p, __day: day }, im = imgs[day + '_' + i] || p.images;
           delete q.images;
-          if (im && im.length) q.images = im;
+          if (im && im.filter(Boolean).length) q.images = im.filter(Boolean);
           list.push(q);
         }));
       } else list = Array.isArray(src[kind]) ? src[kind] : [];
       o[kind] = syncEnsureIds(list, kind);
     });
   });
-  Object.keys(SYNC_MAPS).forEach(m => { out[m] = { ...(doc[m] || {}) }; });
+  Object.keys(sch.maps).forEach(m => { out[m] = { ...(doc[m] || {}) }; });
   return out;
 }
-function syncUnflatten(flat) {
+// Complète une version enregistrée avant l'arrivée d'un client
+function syncPad(flat, sch) {
+  const out = { ...flat };
+  if (sch.clients) out.clients = out.clients || [];
+  Object.keys(sch.keys).forEach(pk => { out[pk] = { ...out[pk] }; Object.keys(sch.keys[pk]).forEach(kind => { if (kind !== 'images') out[pk][kind] = out[pk][kind] || []; }); });
+  Object.keys(sch.maps).forEach(m => { out[m] = out[m] || {}; });
+  return out;
+}
+function syncUnflatten(flat, sch) {
   const doc = {};
-  Object.keys(SYNC_KEYS).forEach(pk => {
+  if (sch.clients) doc.clients = flat.clients;
+  Object.keys(sch.keys).forEach(pk => {
+    if (!sch.keys[pk].posts) { doc[pk] = { ...flat[pk] }; return; }
     const d = doc[pk] = { ...flat[pk], posts: {}, images: {} };
     flat[pk].posts.forEach(p => {
       const q = { ...p }, day = q.__day, im = q.images;
@@ -4298,28 +4524,31 @@ function syncUnflatten(flat) {
       if (im && im.length) d.images[day + '_' + (d.posts[day].length - 1)] = im;
     });
   });
-  Object.keys(SYNC_MAPS).forEach(m => { doc[m] = flat[m]; });
+  Object.keys(sch.maps).forEach(m => { doc[m] = flat[m]; });
   return doc;
 }
-function syncReadLocalDoc() {
+function syncReadLocalDoc(sch) {
   const doc = {};
-  Object.keys(SYNC_KEYS).forEach(pk => {
+  if (sch.clients) doc.clients = clientEntries();
+  Object.keys(sch.keys).forEach(pk => {
     doc[pk] = {};
-    Object.entries(SYNC_KEYS[pk]).forEach(([kind, key]) => { doc[pk][kind] = syncReadJson(key, (kind === 'posts' || kind === 'images') ? {} : []); });
+    Object.entries(sch.keys[pk]).forEach(([kind, key]) => { doc[pk][kind] = syncReadJson(key, (kind === 'posts' || kind === 'images') ? {} : []); });
   });
-  Object.entries(SYNC_MAPS).forEach(([m, key]) => { doc[m] = syncReadJson(key, {}); });
+  Object.entries(sch.maps).forEach(([m, key]) => { doc[m] = syncReadJson(key, {}); });
   return doc;
 }
 // Tout est écrit, ou rien : si le stockage est plein, l'état précédent est remis.
-function syncWriteLocalDoc(doc) {
+function syncWriteLocalDoc(doc, sch) {
   const next = {};
-  Object.keys(SYNC_KEYS).forEach(pk => Object.entries(SYNC_KEYS[pk]).forEach(([kind, key]) => {
+  if (sch.clients && ((doc.clients || []).length || localStorage.getItem(CLIENTS_KEY))) next[CLIENTS_KEY] = JSON.stringify(doc.clients || []);
+  Object.keys(sch.keys).forEach(pk => Object.entries(sch.keys[pk]).forEach(([kind, key]) => {
     next[key] = JSON.stringify((doc[pk] || {})[kind] || ((kind === 'posts' || kind === 'images') ? {} : []));
   }));
-  Object.entries(SYNC_MAPS).forEach(([m, key]) => { next[key] = JSON.stringify(doc[m] || {}); });
+  Object.entries(sch.maps).forEach(([m, key]) => { next[key] = JSON.stringify(doc[m] || {}); });
   storageSetAll(next);
 }
 function storageSetAll(next) {
+  next = Object.fromEntries(Object.entries(next).map(([k, v]) => [k, store.pack(v)]));
   const keys = Object.keys(next).filter(k => localStorage.getItem(k) !== next[k]);
   const prev = keys.map(k => [k, localStorage.getItem(k)]);
   try {
@@ -4331,7 +4560,7 @@ function storageSetAll(next) {
     throw e;
   }
 }
-function collectData() { return { ...syncReadLocalDoc(), savedAt: new Date().toISOString() }; }
+function collectData() { return { ...syncReadLocalDoc(fullScheme()), savedAt: new Date().toISOString() }; }
 
 // ── Fusion ──
 function syncMergeFields(base, local, remote, onBoth) {
@@ -4373,15 +4602,17 @@ function syncMergeList(base, local, remote, idf) {
   });
   return order.map(i => kept.get(i));
 }
-function syncMerge(base, local, remote) {
+function syncMerge(base, local, remote, sch) {
   const out = {};
-  Object.keys(SYNC_KEYS).forEach(pk => {
+  if (base) base = syncPad(base, sch);
+  if (sch.clients) out.clients = syncMergeList(base && base.clients, local.clients, remote.clients, 'id');
+  Object.keys(sch.keys).forEach(pk => {
     out[pk] = {};
-    Object.keys(SYNC_KEYS[pk]).forEach(kind => {
+    Object.keys(sch.keys[pk]).forEach(kind => {
       if (kind !== 'images') out[pk][kind] = syncMergeList(base && base[pk][kind], local[pk][kind], remote[pk][kind], SYNC_ID[kind]);
     });
   });
-  Object.keys(SYNC_MAPS).forEach(m => {
+  Object.keys(sch.maps).forEach(m => {
     const notes = m.startsWith('notes');
     out[m] = syncMergeFields(base && base[m], local[m], remote[m], (k, l, r) => {
       if (!notes) return l;
@@ -4389,7 +4620,7 @@ function syncMerge(base, local, remote) {
       return String(l).includes(r) ? l : String(r).includes(l) ? r : l + '\n' + r;
     });
   });
-  return syncFlatten(syncUnflatten(out)); // même rangement partout
+  return syncFlatten(syncUnflatten(out, sch), sch); // même rangement partout
 }
 
 // ── Dernière version commune (IndexedDB) ──
@@ -4405,16 +4636,16 @@ function syncDb(mode, fn) {
     };
   });
 }
-async function syncGetBase() {
-  const b = await syncDb('readonly', s => s.get('base')).catch(() => null);
+async function syncGetBase(part) {
+  const b = await syncDb('readonly', s => s.get(part.base)).catch(() => null);
   // Si le navigateur a vidé localStorage, l'ancienne base ferait croire à une suppression générale
-  return b && b.mark === localStorage.getItem('cp_sync_mark') ? b : null;
+  return b && b.mark === localStorage.getItem(part.mark) ? b : null;
 }
-async function syncSetBase(sha, flat) {
+async function syncSetBase(part, sha, flat) {
   const mark = newUid();
-  localStorage.removeItem('cp_sync_mark');
-  await syncDb('readwrite', s => s.put({ sha, flat, mark }, 'base'));
-  localStorage.setItem('cp_sync_mark', mark);
+  localStorage.removeItem(part.mark);
+  await syncDb('readwrite', s => s.put({ sha, flat, mark }, part.base));
+  localStorage.setItem(part.mark, mark);
 }
 
 // ── Appels GitHub ──
@@ -4423,9 +4654,9 @@ async function ghCall(path, opts = {}) {
   if (r.status === 401) throw new Error('Token GitHub invalide ou expiré');
   return r;
 }
-async function ghGetSHA() {
+async function ghGetSHA(file) {
   const r = await ghCall('/contents/');
-  if (r.ok) { const f = (await r.json()).find(x => x.name === GH_FILE); return f ? f.sha : null; }
+  if (r.ok) { const f = (await r.json()).find(x => x.name === file); return f ? f.sha : null; }
   if (r.status === 404) {
     const repo = await ghCall('');
     if (repo.ok) return null; // dépôt vide
@@ -4433,18 +4664,18 @@ async function ghGetSHA() {
   }
   throw new Error('GitHub a répondu ' + r.status);
 }
-async function ghReadBlob(sha) {
+async function ghReadBlob(sha, part) {
   const r = await ghCall('/git/blobs/' + sha, { headers: { 'Accept': 'application/vnd.github.raw+json' } });
   if (!r.ok) throw new Error('GitHub a répondu ' + r.status);
   const d = JSON.parse(await r.text());
-  if (!d || !(d.influenceuse || d.dovozo)) throw new Error('Fichier de données illisible');
+  if (!d || !part.valid(d)) throw new Error('Fichier de données illisible');
   return d;
 }
 // Renvoie le nouveau sha, ou null si quelqu'un a écrit entre-temps
-async function ghWriteFile(data, sha) {
+async function ghWriteFile(data, sha, file) {
   const body = { message: 'sync ' + new Date().toISOString(), content: btoa(unescape(encodeURIComponent(JSON.stringify(data)))) };
   if (sha) body.sha = sha;
-  const r = await ghCall('/contents/' + GH_FILE, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const r = await ghCall('/contents/' + file, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   if (r.status === 409 || r.status === 422) return null;
   if (r.status === 403 || r.status === 404) throw new Error('Ce token ne peut pas écrire dans l’espace privé');
   if (!r.ok) throw new Error('GitHub a répondu ' + r.status);
@@ -4459,11 +4690,57 @@ function syncBlocked() {
   return !!(a && a.closest && a.closest('#daysStrip') && /^(INPUT|TEXTAREA)$/.test(a.tagName));
 }
 function syncRefreshUI() {
-  posts = loadPosts(); theme = loadTheme(); dayColors = loadDayColors();
-  applyProfileColors(); applyTheme(); applyDayColors();
+  rebuildProfiles();
   const main = document.querySelector('.scroll-area'), x = main ? main.scrollLeft : 0, y = main ? main.scrollTop : 0;
   switchProfile(currentProfile);
   if (main) { main.scrollLeft = x; main.scrollTop = y; }
+}
+async function syncPart(part, localAt) {
+  for (let n = 0; n < 5; n++) {
+    const base = await syncGetBase(part);
+    const sha = await ghGetSHA(part.file);
+    const remoteDoc = sha === null ? null : (base && base.sha === sha) ? null : await ghReadBlob(sha, part);
+    const sch = part.scheme(remoteDoc, base && base.flat);
+    const remote = remoteDoc ? syncFlatten(remoteDoc, sch) : (sha === null ? null : syncPad(base.flat, sch));
+    const localDoc = syncReadLocalDoc(sch), local = syncFlatten(localDoc, sch);
+    let merged;
+    if (!remote) {
+      // Un appareil vide ne doit jamais créer le fichier commun
+      const vide = !(local.clients || []).length && !Object.keys(sch.keys).some(pk => Object.values(local[pk]).some(l => l.length));
+      if (vide && sch.clients) return;
+      if (vide) throw new Error("Rien à synchroniser pour l’instant");
+      merged = local;
+    }
+    else if (base) merged = syncMerge(base.flat, local, remote, sch);
+    else {
+      await syncDb('readwrite', s => s.put({ date: new Date().toISOString(), doc: localDoc }, 'avant-fusion' + (sch.clients ? '-clients' : ''))).catch(() => {});
+      const recent = localAt > (remoteDoc.savedAt || '0');
+      // Clients : on réunit toujours les deux côtés, un client créé hors ligne ne doit pas disparaître
+      merged = recent ? syncMerge(null, local, remote, sch) : sch.clients ? syncMerge(null, remote, local, sch) : remote;
+    }
+    let newSha = sha;
+    if (!remote || !syncSame(merged, remote)) {
+      newSha = await ghWriteFile({ ...syncUnflatten(merged, sch), savedAt: new Date().toISOString() }, sha, part.file);
+      if (!newSha) { await new Promise(r => setTimeout(r, 300 + Math.random() * 700)); continue; }
+    }
+    // Une fenêtre a été ouverte pendant l'attente : on n'y touche pas, la prochaine synchro reprendra.
+    if (syncBlocked()) { _syncAgain = true; return; }
+    // Relu avec le schéma du moment : un client a pu être ajouté pendant l'envoi
+    const now2 = part.scheme(remoteDoc, base && base.flat);
+    const nowDoc = syncReadLocalDoc(now2), now = syncFlatten(nowDoc, now2), avant = syncPad(local, now2), commun = syncPad(merged, now2);
+    const final = syncSame(now, avant) ? commun : syncMerge(avant, now, commun, now2);
+    const finalDoc = syncUnflatten(final, now2);
+    if (!syncSame(finalDoc, nowDoc)) {
+      syncWriteLocalDoc(finalDoc, now2);
+      // Ne redessiner que si autre chose que les identifiants a changé
+      if (!syncSame(final, now)) syncRefreshUI(); else posts = loadPosts();
+    }
+    localStorage.setItem('cp_saved_at', new Date().toISOString());
+    await syncSetBase(part, newSha, merged);
+    if (!syncSame(final, commun)) _syncAgain = true;
+    return;
+  }
+  throw new Error('Un autre appareil écrit en même temps, nouvel essai bientôt');
 }
 async function syncNow() {
   if (!getGHToken()) { setSyncState('off'); return false; }
@@ -4473,46 +4750,9 @@ async function syncNow() {
   clearTimeout(_ghSaveTimer); _ghSaveTimer = null;
   setSyncState('run');
   try {
-    let done = false;
-    for (let n = 0; n < 5 && !done; n++) {
-      const base = await syncGetBase();
-      const sha = await ghGetSHA();
-      const remoteDoc = sha === null ? null : (base && base.sha === sha) ? null : await ghReadBlob(sha);
-      const remote = remoteDoc ? syncFlatten(remoteDoc) : (sha === null ? null : base.flat);
-      const localDoc = syncReadLocalDoc(), local = syncFlatten(localDoc);
-      let merged;
-      if (!remote) {
-        // Un appareil vide ne doit jamais créer le fichier commun
-        if (!Object.keys(SYNC_KEYS).some(pk => Object.values(local[pk]).some(l => l.length))) throw new Error("Rien à synchroniser pour l’instant");
-        merged = local;
-      }
-      else if (base) merged = syncMerge(base.flat, local, remote);
-      else {
-        await syncDb('readwrite', s => s.put({ date: new Date().toISOString(), doc: localDoc }, 'avant-fusion')).catch(() => {});
-        const localAt = localStorage.getItem('cp_saved_at') || '0';
-        merged = localAt > (remoteDoc.savedAt || '0') ? syncMerge(null, local, remote) : remote;
-      }
-      let newSha = sha;
-      if (!remote || !syncSame(merged, remote)) {
-        newSha = await ghWriteFile({ ...syncUnflatten(merged), savedAt: new Date().toISOString() }, sha);
-        if (!newSha) { await new Promise(r => setTimeout(r, 300 + Math.random() * 700)); continue; }
-      }
-      // Une fenêtre a été ouverte pendant l'attente : on n'y touche pas, la prochaine synchro reprendra.
-      if (syncBlocked()) { _syncAgain = true; done = true; break; }
-      const nowDoc = syncReadLocalDoc(), now = syncFlatten(nowDoc);
-      const final = syncSame(now, local) ? merged : syncMerge(local, now, merged);
-      const finalDoc = syncUnflatten(final);
-      if (!syncSame(finalDoc, nowDoc)) {
-        syncWriteLocalDoc(finalDoc);
-        // Ne redessiner que si autre chose que les identifiants a changé
-        if (!syncSame(final, now)) syncRefreshUI(); else posts = loadPosts();
-      }
-      localStorage.setItem('cp_saved_at', new Date().toISOString());
-      await syncSetBase(newSha, merged);
-      if (!syncSame(final, merged)) _syncAgain = true;
-      done = true;
-    }
-    if (!done) throw new Error('Un autre appareil écrit en même temps, nouvel essai bientôt');
+    await store.refresh();
+    const localAt = localStorage.getItem('cp_saved_at') || '0';
+    for (const part of SYNC_PARTS) await syncPart(part, localAt);
     _syncFails = 0;
     setSyncState(_syncAgain ? 'wait' : 'ok');
     showSyncStatus('✓ Synchronisé');
@@ -4549,7 +4789,7 @@ function alertStorageFull() {
 }
 window.addEventListener('error', e => { if (isQuotaError(e.error)) alertStorageFull(); });
 // Outil ouvert dans deux onglets : reprendre ce que l'autre vient d'enregistrer
-window.addEventListener('storage', e => { if (/^cp_(posts|images|ideas|fiches|insp|stats|notes)_/.test(e.key || '') && !syncBlocked()) { clearTimeout(window._tabT); window._tabT = setTimeout(() => { if (!syncBlocked()) syncRefreshUI(); }, 200); } });
+window.addEventListener('storage', e => { if (/^cp_(clients$|(posts|images|ideas|fiches|insp|stats|notes)_)/.test(e.key || '') && !syncBlocked()) { clearTimeout(window._tabT); window._tabT = setTimeout(async () => { await store.refresh(); if (!syncBlocked()) syncRefreshUI(); }, 200); } });
 window.addEventListener('online', () => saveToFirestore(500));
 
 let _dragging = false;
@@ -4558,7 +4798,7 @@ document.addEventListener('dragend', () => { setTimeout(() => { _dragging = fals
 document.addEventListener('drop', () => { setTimeout(() => { _dragging = false; }, 0); }, true);
 
 // Au démarrage : identifiants stables pour les anciens éléments, avant toute modification
-try { syncWriteLocalDoc(syncUnflatten(syncFlatten(syncReadLocalDoc()))); posts = loadPosts(); } catch (e) { console.warn('Préparation des données :', e); }
+try { const s = fullScheme(); syncWriteLocalDoc(syncUnflatten(syncFlatten(syncReadLocalDoc(s), s), s), s); posts = loadPosts(); } catch (e) { console.warn('Préparation des données :', e); }
 
 function showTokenModal() {
   let overlay = document.getElementById('tokenOverlay');
@@ -4588,7 +4828,7 @@ function saveTokenFromModal() {
   if (!/^(ghp_|github_pat_)/.test(val)) {
     alert('Le token doit commencer par ghp_ ou github_pat_'); return;
   }
-  localStorage.setItem('gh_sync_token', val);
+  localStorage.setItem('cp_gh_token', val);
   document.getElementById('tokenOverlay').style.display = 'none';
   showSyncStatus('✅ Token enregistré ! Test en cours...', false);
   setTimeout(_doTestFirebase, 500);
@@ -4632,9 +4872,8 @@ applyProfileColors(); // Charger les couleurs de profil sauvegardées
 applyTheme();
 updateNetworkOptions();
 updateFilterNetOptions();
-switchProfile('influenceuse');
+switchProfile(currentProfile);
 updateTodayBadge();
-generateRecurringPosts();
 requestNotifPermission();
 setTimeout(checkTodayNotifications, 3000);
 setInterval(checkTodayNotifications, 60000);
@@ -4853,8 +5092,9 @@ async function autoPublishDuePosts(manual){
   let sent = 0;
   for(const profileKey of ['influenceuse','dovozo']){
     const prof = PROFILES[profileKey];
-    const raw = JSON.parse(localStorage.getItem(prof.storageKey)||'{}');
-    const imgs = JSON.parse(localStorage.getItem(prof.imagesKey)||'{}');
+    if(!prof) continue; // client archivé
+    const raw = JSON.parse(store.get(prof.storageKey)||'{}');
+    const imgs = JSON.parse(store.get(prof.imagesKey)||'{}');
     let changed = false;
     for(const dateStr of Object.keys(raw)){
       for(let i=0; i<raw[dateStr].length; i++){
@@ -4870,7 +5110,7 @@ async function autoPublishDuePosts(manual){
         if(ok){ raw[dateStr][i].status=2; raw[dateStr][i].publishedAt=now.toISOString(); changed=true; sent++; }
       }
     }
-    if(changed){ localStorage.setItem(prof.storageKey, JSON.stringify(raw)); }
+    if(changed){ store.set(prof.storageKey, JSON.stringify(raw)); }
   }
   if(sent>0){ posts=loadPosts(); renderMain(); saveToFirestore(); showSyncStatus('📤 '+sent+' post(s) envoyé(s) à Make !',false); }
   else if(manual){ if(statusEl) statusEl.textContent='ℹ️ Aucun post "à publier" dont l\'heure est passée'; }
@@ -4893,8 +5133,8 @@ window.openSettings = function(){
 const STAT_METRICS={followers:'Abonnés',eng:"Taux d'engagement (%)",likes:'Likes',comments:'Commentaires',shares:'Partages',views:'Vues'};
 let statsUI={metric:'followers',period:0};
 function statsKey(){return 'cp_stats_'+currentProfile;}
-function loadStats(){try{return JSON.parse(localStorage.getItem(statsKey())||'[]');}catch{return [];}}
-function saveStatsData(a){localStorage.setItem(statsKey(),JSON.stringify(a));localStorage.setItem('cp_saved_at',new Date().toISOString());scheduleSave();saveToFirestore();}
+function loadStats(){try{return JSON.parse(store.get(statsKey())||'[]');}catch{return [];}}
+function saveStatsData(a){store.set(statsKey(), JSON.stringify(a));localStorage.setItem('cp_saved_at',new Date().toISOString());scheduleSave();saveToFirestore();}
 function statsNets(){return PROFILES[currentProfile].networks.filter(n=>n.value!=='bl');}
 function statEng(e){return e.followers>0?((+e.likes||0)+(+e.comments||0)+(+e.shares||0))/e.followers*100:null;}
 function statVal(e,m){if(m==='eng')return statEng(e);return e[m]==null||e[m]===''?null:+e[m];}
@@ -4959,10 +5199,10 @@ function statsChart(rows,metric){
   let g='';
   for(let i=0;i<=4;i++){const v=v0+(v1-v0)*i/4,yy=y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--border)"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--text-muted)">${statFmt(v,metric)}</text>`;}
   g+=`<text x="${L}" y="${H-8}" font-size="11" fill="var(--text-muted)">${statDate(t0)}</text><text x="${W-R}" y="${H-8}" text-anchor="end" font-size="11" fill="var(--text-muted)">${statDate(t1)}</text>`;
-  series.forEach(s=>{const c=STAT_COLORS[s.n.value]||AMBIANCES[ambianceNom()].accent;
+  series.forEach(s=>{const c=netColorFor(s.n.value);
     g+=`<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" points="${s.pts.map(p=>x(p.t).toFixed(1)+','+y(p.v).toFixed(1)).join(' ')}"/>`;
     s.pts.forEach(p=>{g+=`<circle cx="${x(p.t).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4" fill="${c}"><title>${s.n.label} · ${statDate(p.t)} · ${statFmt(p.v,metric)}</title></circle>`;});});
-  return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg><div class="st-legend">${series.map(s=>`<span><i style="background:${STAT_COLORS[s.n.value]||AMBIANCES[ambianceNom()].accent}"></i>${s.n.label}</span>`).join('')}</div>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg><div class="st-legend">${series.map(s=>`<span><i style="background:${netColorFor(s.n.value)}"></i>${s.n.label}</span>`).join('')}</div>`;
 }
 
 function statsAdd(){
@@ -5212,13 +5452,123 @@ function renderTodayView(strip) {
   } else { is.appendChild(hEl('p', 'home-empty', 'Aucune idée en attente. Note la prochaine dès qu’elle te vient.')); const a = hEl('div', 'home-acts'); a.appendChild(hBtn('Ajouter une idée', () => openIdeaModal(currentProfile))); is.appendChild(a); }
   home.appendChild(is);
 
-  // L'autre compte
-  const ok = Object.keys(PROFILES).find(k => k !== currentProfile), other = homeUpcoming(loadPostsForProfile(ok))[0];
-  if (other) {
-    const name = ok === 'dovozo' ? 'Dovozo' : 'Sulabooks', o = hEl('p', 'home-other', name + ' : prochain post ' + homeWhen(other.d, other.p.time) + '. '), b = hEl('button', '', 'Voir ' + name);
-    b.type = 'button'; b.onclick = () => switchProfile(ok); o.appendChild(b); home.appendChild(o);
-  }
+  // Les autres clients : leurs prochains posts, du plus proche au plus lointain
+  Object.keys(PROFILES).filter(k => k !== currentProfile).map(k => ({ k, n: homeUpcoming(loadPostsForProfile(k))[0] })).filter(x => x.n)
+    .sort((a, b) => (a.n.d + (a.n.p.time || '')).localeCompare(b.n.d + (b.n.p.time || ''))).slice(0, 4).forEach(({ k, n }, i) => {
+      const name = PROFILES[k].label, o = hEl('p', 'home-other', name + ' : prochain post ' + homeWhen(n.d, n.p.time) + '. '), b = hEl('button', '', 'Voir ' + name);
+      if (i) o.style.marginTop = '4px';
+      b.type = 'button'; b.onclick = () => switchProfile(k); o.appendChild(b); home.appendChild(o);
+    });
   strip.appendChild(home);
+}
+
+// ── CLIENTS : menu, fiche, copie, archivage ──
+let clientEdite = null, clientAmb = 'prune';
+const clientReseaux = c => (c.reseaux || []).map(v => NET_LABELS[v]).filter(Boolean).join(', ');
+function closeClientMenu(focus) { const m = document.getElementById('clientMenu'); if (!m) return; m.remove(); const b = document.getElementById('clientBtn'); b.setAttribute('aria-expanded', 'false'); if (focus) b.focus(); }
+function toggleClientMenu(e) {
+  e.stopPropagation();
+  if (document.getElementById('clientMenu')) return closeClientMenu();
+  closeMoreMenu();
+  const m = hEl('div', 'client-menu'), btn = document.getElementById('clientBtn'), all = allClients(); m.id = 'clientMenu';
+  const bt = (cls, fn) => { const b = hEl('button', cls); b.type = 'button'; b.onclick = fn; return b; };
+  all.filter(c => PROFILES[c.id]).forEach(c => {
+    const l = hEl('div', 'cm-l'), b = bt('cm-nom', () => { closeClientMenu(true); if (c.id !== currentProfile) switchProfile(c.id); }), i = hEl('i'), ed = bt('cm-ico', () => openClientModal(c.id));
+    i.style.background = `linear-gradient(135deg,${PROFILES[c.id].accentColor} 55%,${PROFILES[c.id].dayHeaderBg} 55%)`;
+    b.append(i, hEl('b', '', c.nom), hEl('small', '', clientReseaux(c)));
+    if (c.id === currentProfile) b.setAttribute('aria-current', 'true');
+    ed.innerHTML = HICON.edit; ed.title = 'Modifier ' + c.nom; ed.setAttribute('aria-label', ed.title);
+    l.append(b, ed); m.appendChild(l);
+  });
+  const bas = hEl('div', 'cm-bas'), add = bt('', () => openClientModal(null)); add.innerHTML = HICON.plus; add.append('Ajouter un client'); bas.appendChild(add);
+  const arch = all.filter(c => !PROFILES[c.id]);
+  if (arch.length) {
+    const d = hEl('details'); d.appendChild(hEl('summary', '', 'Clients archivés (' + arch.length + ')'));
+    arch.forEach(c => { const l = hEl('div', 'cm-arch'), b = bt('', () => { updateClient(c.id, { archive: false }); closeClientMenu(true); switchProfile(c.id); showSyncStatus('✓ ' + c.nom + ' est de retour'); }); b.textContent = 'Réactiver'; l.append(hEl('span', '', c.nom), b); d.appendChild(l); });
+    bas.appendChild(d);
+  }
+  m.appendChild(bas); document.body.appendChild(m);
+  const r = btn.getBoundingClientRect();
+  m.style.top = r.bottom + 8 + 'px'; m.style.left = Math.max(8, Math.min(r.right - m.offsetWidth, innerWidth - m.offsetWidth - 8)) + 'px';
+  btn.setAttribute('aria-expanded', 'true'); (m.querySelector('[aria-current]') || m.querySelector('button')).focus();
+}
+document.addEventListener('click', e => { if (!e.target.closest('#clientMenu')) closeClientMenu(); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (document.getElementById('clientMenu')) closeClientMenu(true); else if (document.getElementById('clientOverlay').classList.contains('open')) closeClientModal(); });
+window.addEventListener('resize', () => closeClientMenu());
+
+function clientAmbiance(nom) { clientAmb = nom; document.getElementById('cl_amb').innerHTML = ambianceBoutons(nom, 'clientAmbiance'); }
+function clientCoches(coches) {
+  const choix = [...new Set([...NET_CHOIX, ...coches])], z = document.getElementById('cl_reseaux'); z.textContent = '';
+  choix.forEach(v => { const l = hEl('label', 'cl-case'), i = document.createElement('input'); i.type = 'checkbox'; i.value = v; i.checked = coches.includes(v); l.append(i, hEl('span', '', NET_LABELS[v])); z.appendChild(l); });
+}
+const ideesACopier = id => loadIdeas(id).filter(i => !i.archived);
+// Le réseau « LinkedIn Dovozo » n'a de sens que pour lui : copié, il devient une page LinkedIn
+const reseauCopie = v => v === 'li_dov' ? 'lp' : v;
+function clientModele(id) {
+  const c = getClient(id), n = c ? ideesACopier(id).length : 0;
+  document.getElementById('cl_modele').value = c ? id : '';
+  document.getElementById('cl_modeleAide').textContent = c ? 'Reprend les réseaux, les couleurs et les rubriques de ' + c.nom + '. Le calendrier commence vide.' : 'Le calendrier et les idées commencent vides.';
+  document.getElementById('cl_idees').checked = false;
+  document.getElementById('cl_ideesRow').style.display = n ? '' : 'none';
+  document.getElementById('cl_ideesTxt').textContent = n > 1 ? 'Copier aussi ses ' + n + ' idées' : 'Copier aussi son idée';
+  clientCoches(c ? [...new Set(c.reseaux.filter(v => v !== 'bl').map(reseauCopie))] : ['ig']);
+  clientAmbiance(ambianceNom(c ? id : currentProfile));
+  document.getElementById('cl_fiches').checked = !!(c && c.fiches);
+}
+// id : client à modifier. Sinon, nouveau client, éventuellement copié sur « modele ».
+function openClientModal(id, modele) {
+  closeClientMenu(); clientEdite = id;
+  const g = x => document.getElementById(x), c = id && getClient(id);
+  g('clientTitre').textContent = c ? 'Modifier ' + c.nom : 'Nouveau client';
+  g('cl_nom').value = c ? c.nom : ''; g('cl_erreur').textContent = '';
+  g('cl_modeleRow').style.display = c ? 'none' : ''; g('cl_actions').style.display = c ? '' : 'none';
+  g('cl_ok').textContent = c ? 'Enregistrer' : 'Créer le client';
+  if (c) {
+    clientCoches(c.reseaux || []); clientAmbiance(ambianceNom(id)); g('cl_fiches').checked = !!c.fiches;
+    g('cl_archiver').style.display = Object.keys(PROFILES).length > 1 ? '' : 'none';
+  } else {
+    const s = g('cl_modele'); s.textContent = ''; s.add(new Option('Une base vide', ''));
+    allClients().filter(x => PROFILES[x.id]).forEach(x => s.add(new Option('Copie de ' + x.nom, x.id)));
+    clientModele(modele || '');
+  }
+  g('clientOverlay').classList.add('open'); g('clientOverlay').querySelector('.modal').scrollTop = 0; g('cl_nom').focus();
+}
+function closeClientModal() { document.getElementById('clientOverlay').classList.remove('open'); clientEdite = null; document.getElementById('clientBtn').focus(); }
+function saveClient() {
+  const g = x => document.getElementById(x), nom = g('cl_nom').value.trim(), id = clientEdite;
+  const reseaux = [...document.querySelectorAll('#cl_reseaux input:checked')].map(i => i.value), fiches = g('cl_fiches').checked;
+  const err = !nom ? 'Donne un nom à ce client.' : allClients().some(c => c.id !== id && c.nom.toLowerCase() === nom.toLowerCase()) ? 'Un client porte déjà ce nom (regarde aussi dans les archivés).' : !reseaux.length ? 'Choisis au moins un réseau.' : '';
+  g('cl_erreur').textContent = err;
+  if (err) { if (!nom) g('cl_nom').focus(); g('cl_erreur').scrollIntoView({ block: 'nearest' }); return; }
+  if (id) {
+    const c = getClient(id), p = {};
+    if (nom !== c.nom) p.nom = nom;
+    if (!syncSame(reseaux, c.reseaux) && !syncSame([...reseaux].sort(), [...c.reseaux].sort())) p.reseaux = reseaux;
+    if (fiches !== !!c.fiches) p.fiches = fiches;
+    if (Object.keys(p).length) updateClient(id, p);
+    if (clientAmb !== ambianceNom(id)) setClientAmbiance(id, clientAmb);
+    closeClientModal(); switchProfile(currentProfile);
+    showSyncStatus('✓ ' + nom + ' est à jour');
+    return;
+  }
+  const neuf = 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), modele = g('cl_modele').value;
+  updateClient(neuf, { nom, reseaux, ambiance: clientAmb, fiches, cree: new Date().toISOString() });
+  if (modele && clientAmb === ambianceNom(modele)) { // ses retouches de couleurs suivent
+    ecrireCouleurs('cp_theme', Object.fromEntries(Object.entries(lireCouleurs('cp_theme', modele)).filter(([k]) => k !== '--ambiance')), neuf);
+    ecrireCouleurs(DAY_COLORS_KEY, lireCouleurs(DAY_COLORS_KEY, modele), neuf);
+    const c = loadProfileColors()[colorSlot(modele)]; if (c) saveProfileColor(neuf, c);
+  }
+  if (modele && g('cl_idees').checked) saveIdeas(neuf, ideesACopier(modele).map(i => { const { linkedPostUid, ...x } = i; x.uid = newUid(); if (x.network) x.network = reseaux.includes(reseauCopie(x.network)) ? reseauCopie(x.network) : ''; return x; }));
+  closeClientModal(); currentView = 'today'; switchProfile(neuf);
+  showSyncStatus('✓ ' + nom + ' est créé');
+}
+function archiveClient(id) {
+  const c = getClient(id);
+  if (!c || Object.keys(PROFILES).length < 2) return;
+  if (!confirm('Archiver ' + c.nom + ' ?\n\nCe client disparaît du menu, du calendrier et des rappels. Ses posts et ses idées sont gardés, et tu peux le réactiver à tout moment.')) return;
+  updateClient(id, { archive: true });
+  closeClientModal(); switchProfile(currentProfile);
+  showSyncStatus('✓ ' + c.nom + ' est archivé');
 }
 
 // ── Navigation : une seule source pour l'onglet actif (haut, bas, menu « Plus ») ──
@@ -5234,7 +5584,7 @@ function toggleMoreMenu(e) {
   e.stopPropagation();
   if (document.getElementById('moreMenu')) return closeMoreMenu();
   const m = hEl('div', 'more-menu'); m.id = 'moreMenu';
-  [['month', 'Mois'], ['recap', 'Récap'], ...(currentProfile === 'influenceuse' ? [['fiches', 'Fiches de lecture']] : []), ['inspirations', 'Inspirations']].forEach(([v, l]) => { const b = hEl('button', '', l); b.type = 'button'; b.onclick = () => goView(v); m.appendChild(b); });
+  [['month', 'Mois'], ['recap', 'Récap'], ...(PROFILES[currentProfile].fiches ? [['fiches', 'Fiches de lecture']] : []), ['inspirations', 'Inspirations']].forEach(([v, l]) => { const b = hEl('button', '', l); b.type = 'button'; b.onclick = () => goView(v); m.appendChild(b); });
   document.body.appendChild(m); document.getElementById('moreBtn').setAttribute('aria-expanded', 'true'); m.firstChild.focus();
 }
 document.addEventListener('click', e => { if (!e.target.closest('#moreMenu')) closeMoreMenu(); });
@@ -5251,7 +5601,7 @@ saveIdeas = function(...a) { _origSaveIdeasHome(...a); homeRefreshSoon(); };
 renderMain();
 
 /* ═══════════════ À PUBLIER : rappel qui reste tant que ce n'est pas fait ═══════════════ */
-const NET_OPEN = { tt:'https://www.tiktok.com/upload', ig:'https://www.instagram.com/', li:'https://www.linkedin.com/feed/', li_dov:'https://www.linkedin.com/feed/' };
+const NET_OPEN = { tt:'https://www.tiktok.com/upload', ig:'https://www.instagram.com/', li:'https://www.linkedin.com/feed/', li_dov:'https://www.linkedin.com/feed/', lp:'https://www.linkedin.com/feed/', fb:'https://www.facebook.com/', yt:'https://studio.youtube.com/', pi:'https://www.pinterest.com/pin-creation-tool/', th:'https://www.threads.net/', x:'https://x.com/compose/post' };
 let dueSnooze = syncReadJson('cp_due_snooze', {});
 function listDuePosts() {
   const now = new Date(), day = fmtDate(now), hier = fmtDate(addDays(now, -1)), out = [];
@@ -5300,7 +5650,7 @@ function renderDuePanel() {
   due.forEach(x => {
     const row = el('div', 'due-row'), info = el('div', 'due-info');
     info.appendChild(el('strong', '', x.p.title || 'Post sans titre'));
-    info.appendChild(el('span', '', [NET_LABELS[x.p.network] || x.p.network, new Date(x.d + 'T12:00:00').toLocaleDateString('fr-FR', { day:'numeric', month:'long' }) + (x.p.time ? ' à ' + x.p.time : ''), x.p.status === 1 ? '' : 'encore « À finaliser »'].filter(Boolean).join(' · ')));
+    info.appendChild(el('span', '', [x.pk === currentProfile ? '' : PROFILES[x.pk].label, NET_LABELS[x.p.network] || x.p.network, new Date(x.d + 'T12:00:00').toLocaleDateString('fr-FR', { day:'numeric', month:'long' }) + (x.p.time ? ' à ' + x.p.time : ''), x.p.status === 1 ? '' : 'encore « À finaliser »'].filter(Boolean).join(' · ')));
     row.appendChild(info);
     const acts = el('div', 'due-acts');
     const btn = (txt, fn, cls) => { const b = el('button', 'settings-btn ' + (cls || ''), txt); b.type = 'button'; b.onclick = fn; acts.appendChild(b); };
@@ -5337,9 +5687,10 @@ function statsSelHtml(id,opts,cur){return `<select onchange="statsSet('${id}',th
 function statsGranSel(){return statsSelHtml('pGran',[['week','Par semaine'],['month','Par mois']],statsUI.pGran);}
 
 /* ── Séries PAR RÉSEAU : gain d'abonnés et progression des publications ── */
-const NET_FALLBACK=['#3E1948','#5277A2','#85834A','#B8860B','#8A5A7D'];
+// Réseaux sans couleur attitrée : des teintes tirées de l'ambiance
+function netTeinte(i){const a=AMBIANCES[ambianceNom()],c=[a.accent,a.reseaux.tt],h=c[i%2],m=[.35,.5,.2][i%3];return '#'+[1,3,5].map(k=>{const n=parseInt(h.slice(k,k+2),16);return Math.round(n+(255-n)*m).toString(16).padStart(2,'0')}).join('');}
 function netLabel(v){const n=(PROFILES[currentProfile].networks||[]).find(x=>x.value===v);return n?n.label:(NET_LABELS[v]||v);}
-function netColorFor(v){const i=(PROFILES[currentProfile].networks||[]).findIndex(x=>x.value===v);return STAT_COLORS[v]||NET_FALLBACK[Math.max(0,i)%NET_FALLBACK.length];}
+function netColorFor(v){const i=(PROFILES[currentProfile].networks||[]).findIndex(x=>x.value===v);return STAT_COLORS[v]||netTeinte(Math.max(0,i));}
 function netsInOrder(values){
   const order=(PROFILES[currentProfile].networks||[]).map(n=>n.value);
   return [...new Set(values)].sort((a,b)=>(order.indexOf(a)<0?99:order.indexOf(a))-(order.indexOf(b)<0?99:order.indexOf(b)));
@@ -5749,8 +6100,8 @@ function statsAllAccounts(){
   const cut=statsUI.period?Date.now()-statsUI.period*864e5:0,out=[];
   [currentProfile].forEach(pk=>{
     let st=[],ps={};
-    try{st=JSON.parse(localStorage.getItem('cp_stats_'+pk)||'[]');}catch{}
-    try{ps=JSON.parse(localStorage.getItem(PROFILES[pk].storageKey)||'{}');}catch{}
+    try{st=JSON.parse(store.get('cp_stats_'+pk)||'[]');}catch{}
+    try{ps=JSON.parse(store.get(PROFILES[pk].storageKey)||'{}');}catch{}
     PROFILES[pk].networks.filter(n=>n.value!=='bl').forEach(n=>{
       const rows=st.filter(e=>e.net===n.value).sort((a,b)=>a.date<b.date?-1:1);
       const inP=rows.filter(e=>new Date(e.date).getTime()>=cut);
@@ -5783,7 +6134,7 @@ function statsOverviewHtml(){
     <div class="st-tile"><div class="n">Format le plus engageant</div><div class="v">${bestType?bestType.k:'–'}</div><div class="d">${bestType?statFmt(bestType.eng,'eng')+' en moyenne · '+bestType.n+' post'+(bestType.n>1?'s':''):'Pas encore de données'}</div></div>
   </div>`;
   const cards=pk=>acc.filter(a=>a.pk===pk).map(a=>{
-    const col=STAT_COLORS[a.n.value]||'var(--accent)',last=a.rows[a.rows.length-1];
+    const col=netColorFor(a.n.value),last=a.rows[a.rows.length-1];
     if(!last)return `<div class="st-kpi" style="--c:${col}"><div class="n">${a.n.label}</div><div class="v">–</div><div class="d st-flat">Aucune mesure</div></div>`;
     const diff=a.inP.length>1?(a.inP[a.inP.length-1].followers||0)-(a.inP[0].followers||0):null;
     const days=Math.floor((Date.now()-new Date(last.date).getTime())/864e5);
@@ -5794,7 +6145,7 @@ function statsOverviewHtml(){
       <div class="d st-flat">Posts : ${a.pl.length} · engag. moyen ${statFmt(avg(e.map(i=>i.r.eng)),'eng')}</div>
       <div class="d ${days>10?'st-stale':'st-flat'}">Dernière mesure : ${new Date(last.date).toLocaleDateString('fr-FR')}${days>10?' (à mettre à jour)':''}</div></div>`;
   }).join('');
-  return `<div class="st-card"><h3>Vue d'ensemble · ${PROFILES[currentProfile].label}</h3>${tiles}<div class="st-kpis" style="margin-top:14px">${cards(currentProfile)}</div></div>`;
+  return `<div class="st-card"><h3>Vue d'ensemble · ${escFc(PROFILES[currentProfile].label)}</h3>${tiles}<div class="st-kpis" style="margin-top:14px">${cards(currentProfile)}</div></div>`;
 }
 
 // ── GOOGLE CALENDAR INTEGRATION ──────────────────────────────────────────────
@@ -5901,7 +6252,8 @@ async function gcalFetch(url, opts) {
 }
 
 function postToCalendarEvent(post, dayKey) {
-  const title = (post.network ? '[' + post.network.toUpperCase() + '] ' : '') + (post.title || 'Post');
+  // Un client ajouté est nommé dans l'agenda, pour le distinguer des autres
+  const title = (CLIENT_ID.test(currentProfile) ? PROFILES[currentProfile].label + ' · ' : '') + (post.network ? '[' + post.network.toUpperCase() + '] ' : '') + (post.title || 'Post');
   const descParts = [];
   if (post.desc) descParts.push(post.desc);
   if (post.tags) descParts.push('Tags: ' + post.tags);
@@ -5999,6 +6351,10 @@ async function syncAllPostsToCalendar() {
 }
 
 setTimeout(initGcal, 300);
+//# sourceURL=planif.js
+</script>
+<script>
+store.open().catch(e => console.warn('Réserve d’images :', e)).then(() => { const s = document.createElement('script'); s.textContent = document.getElementById('appCode').textContent; document.body.appendChild(s); });
 </script>
 </body>
 </html>
