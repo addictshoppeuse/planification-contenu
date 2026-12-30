@@ -507,6 +507,14 @@ svg.icon{display:block}
 .pc-cal:hover{background:color-mix(in srgb,var(--accent) 9%,#fff 91%);border-color:var(--accent);color:var(--accent);transform:scale(1.08)}
 
 /* BANNIERE ALERTE VISUELLE */
+#duePanel{flex-shrink:0;margin:12px 22px 0;padding:12px 16px;background:var(--day-bg,#fff);border:1px solid var(--accent);border-radius:12px;font-family:var(--day-font);color:var(--text);max-height:38vh;overflow:auto}
+.due-title{font-size:14px;font-weight:700;margin-bottom:4px}
+.due-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0}
+.due-row+.due-row{border-top:1px solid var(--border)}
+.due-info{display:flex;flex-direction:column;gap:2px;font-size:13px;min-width:0}
+.due-info span{font-size:12px;color:var(--text-muted)}
+.due-acts{display:flex;gap:6px;flex-wrap:wrap}
+.due-acts .due-done{background:var(--accent);color:#fff;border-color:var(--accent)}
 #notifBanner{position:fixed;bottom:20px;right:20px;left:auto;top:auto;z-index:999999;background:#2d2d2d;color:#fff;padding:14px 16px;font-size:14px;font-weight:650;display:none;align-items:flex-start;gap:12px;box-shadow:0 12px 35px rgba(0,0,0,.2);animation:slideUp .3s ease;border-radius:9px;max-width:360px;min-width:260px}
 #notifBanner .nb-close{margin-left:auto;cursor:pointer;font-size:20px;line-height:1;flex-shrink:0;opacity:.85}
 #notifBanner .nb-close:hover{opacity:1}
@@ -928,7 +936,7 @@ svg.icon{display:block}
         </div>
         <button class="settings-btn" onclick="testFirebase()" title="Tester la connexion et configurer le token">🔑 Token</button>
         <button class="settings-btn" onclick="loadFromFirestore()" title="Recharger les données depuis GitHub">↺ Actualiser</button>
-        <button class="settings-btn" onclick="forceSyncNow()" title="Envoyer toutes les données vers GitHub maintenant">☁ Sync</button>
+        <button class="settings-btn" id="syncBtn" onclick="forceSyncNow()" title="Synchroniser maintenant avec tes autres appareils">☁ Sync</button>
         <button class="settings-btn hide-mobile" id="autoSaveBtn" onclick="toggleAutoSave()" title="Activer la sauvegarde automatique sur disque">💾 Sauvegarde auto : OFF</button>
         <div style="display:flex;gap:4px" class="hide-mobile">
           <button class="settings-btn" onclick="exportData()" title="Sauvegarder mes posts dans un fichier">⬇ Export</button>
@@ -1064,7 +1072,7 @@ svg.icon{display:block}
     <div class="sp-title">Personnalisation</div>
     
     <div class="sp-section">
-      <div class="sp-section-title">📤 Publication automatique (Make.com)</div>
+      <div class="sp-section-title">📤 Envoi vers Make.com (facultatif)</div>
       <div style="margin-bottom:10px">
         <label style="font-size:12px;color:var(--day-color);display:block;margin-bottom:6px">URL Webhook Make.com</label>
         <input type="url" id="makeWebhookInput" placeholder="https://hook.eu1.make.com/..."
@@ -1804,12 +1812,9 @@ function savePosts(){
         let s={...p};delete s.images;return s;
       });
     });
-    localStorage.setItem(prof.storageKey,JSON.stringify(slim));
-    try{localStorage.setItem(prof.imagesKey,JSON.stringify(imgs));}catch(e){
-      localStorage.removeItem(prof.imagesKey);
-      try{localStorage.setItem(prof.imagesKey,JSON.stringify(imgs));}catch(e2){console.warn('Quota dépassé');}
-    }
-  }catch(e){console.warn('Erreur sauvegarde:',e);}
+    storageSetAll({[prof.storageKey]:JSON.stringify(slim),[prof.imagesKey]:JSON.stringify(imgs)});
+    _storageFull=false;
+  }catch(e){console.warn('Erreur sauvegarde:',e);if(isQuotaError(e)){_storageFull=true;alertStorageFull();}}
 }
 function loadTheme(){try{return JSON.parse(localStorage.getItem('cp_theme')||'{}')}catch{return {}}}
 function saveTheme(k,v){theme[k]=v;localStorage.setItem('cp_theme',JSON.stringify(theme))}
@@ -2271,6 +2276,7 @@ function savePost(){
     if(_changed){if(_last&&_last.date===_today)_hist[_hist.length-1]=_snap;else _hist.push(_snap);}
   }
   if(_hist.length)p.resultsHistory=_hist;
+  if(_oldP)['gcalEventId','publishedAt','_recId'].forEach(k=>{if(_oldP[k]&&p[k]===undefined)p[k]=_oldP[k];});
   if(!posts[editingDay])posts[editingDay]=[];
   if(editingIdx!==null)posts[editingDay][editingIdx]=p;
   else posts[editingDay].push(p);
@@ -2283,7 +2289,7 @@ function savePost(){
   planningIdeaIdx = null;
 
   savePosts();
-  syncPostToCalendar(p, editingDay).then(function() { savePosts(); });
+  syncPostToCalendar(p, editingDay).then(function() { saveCalendarId(p); });
   closePostModal();
   renderDayPosts(editingDay);
   renderCal();
@@ -2300,7 +2306,7 @@ function dupPost(key,pi,e){
   delete copy.gcalEventId;
   posts[key].push(copy);
   savePosts();
-  syncPostToCalendar(copy, key).then(savePosts);
+  syncPostToCalendar(copy, key).then(function() { saveCalendarId(copy); });
   renderDayPosts(key);
   renderCal();
 }
@@ -2616,11 +2622,13 @@ function confirmCopyPost(){
   const orig = posts[_copyDay][_copyIdx];
   const copy = JSON.parse(JSON.stringify(orig));
   copy.recurring = false;
+  copy.uid = newUid();
+  delete copy.results; delete copy.resultsHistory; delete copy.ideaUid; delete copy.publishedAt;
   delete copy.gcalEventId; // la copie doit avoir son propre événement Google
   if(!posts[targetDay]) posts[targetDay]=[];
   posts[targetDay].push(copy);
   savePosts();
-  syncPostToCalendar(copy, targetDay).then(savePosts);
+  syncPostToCalendar(copy, targetDay).then(function() { saveCalendarId(copy); });
   closeCopyModal();
   if(currentView==='week'||currentView==='month') renderDayPosts(targetDay);
   renderCal(); updateTodayBadge();
@@ -2635,20 +2643,24 @@ function generateRecurringPosts(){
   let changed = false;
   Object.keys(posts).forEach(day => {
     posts[day].forEach((p,i) => {
-      if(!p.recurring) return;
+      if(!p.recurring || p._recId) return;
       const baseDate = new Date(day);
-      for(let w=1;w<=4;w++){
+      const limit = fmtDate(addDays(new Date(), horizon));
+      for(let w=1;w<=520;w++){
         const target = new Date(baseDate);
         target.setDate(target.getDate() + 7*w);
         const targetKey = fmtDate(target);
-        const recId = day+'_'+i+'_w'+w;
+        if(targetKey > limit) break;
+        if(targetKey < today) continue;
+        const recId = 'r'+syncHash(p.uid+'|'+targetKey);
         if(processed.includes(recId)) continue;
         if(!posts[targetKey]) posts[targetKey]=[];
         const exists = posts[targetKey].some(x=>x._recId===recId);
         if(!exists){
           const copy = JSON.parse(JSON.stringify(p));
-          delete copy.results; delete copy.resultsHistory; delete copy.ideaUid; copy.uid=newUid();
-          delete copy.gcalEventId;
+          delete copy.results; delete copy.resultsHistory; delete copy.ideaUid; copy.uid=recId;
+          delete copy.gcalEventId; delete copy.publishedAt; delete copy.url;
+          if(copy.status===2) copy.status=0;
           copy._recId = recId;
           copy.recurring = true;
           posts[targetKey].push(copy);
@@ -2740,7 +2752,7 @@ function checkTodayNotifications(){
   Object.keys(PROFILES).forEach(pk => {
     const profPosts = loadPostsForProfile(pk);
     (profPosts[todayKey] || []).forEach((p, i) => {
-      if(!p.time) return;
+      if(!p.time || p.status === 2) return;
       const key = pk + '_' + todayKey + '_' + i + '_' + p.time;
       if(_notifFired.has(key)) return;
       if(p.time === hhmm){
@@ -3026,7 +3038,7 @@ function renderMain(){
       if(!posts[key])posts[key]=[];
       posts[key].push(moved);
       savePosts();
-      syncPostToCalendar(moved, key).then(function(){ savePosts(); });
+      syncPostToCalendar(moved, key).then(function(){ saveCalendarId(moved); });
       renderDayPosts(fromDay);
       renderDayPosts(key);
       renderCal();
@@ -3126,23 +3138,7 @@ function openSettings(){
 function closeSettings(){document.getElementById('settingsOverlay').classList.remove('open');}
 
 function exportData(){
-  const allData = {
-    influenceuse: {
-      posts: JSON.parse(localStorage.getItem('cp_posts_inf')||'{}'),
-      images: JSON.parse(localStorage.getItem('cp_images_inf')||'{}'),
-      ideas: JSON.parse(localStorage.getItem('cp_ideas_influenceuse')||'[]'),
-      fiches: JSON.parse(localStorage.getItem('cp_fiches_influenceuse')||'[]'),
-      insp: JSON.parse(localStorage.getItem('cp_insp_influenceuse')||'[]'),
-      stats: JSON.parse(localStorage.getItem('cp_stats_influenceuse')||'[]')
-    },
-    dovozo: {
-      posts: JSON.parse(localStorage.getItem('cp_posts_dov')||'{}'),
-      images: JSON.parse(localStorage.getItem('cp_images_dov')||'{}'),
-      ideas: JSON.parse(localStorage.getItem('cp_ideas_dovozo')||'[]'),
-      insp: JSON.parse(localStorage.getItem('cp_insp_dovozo')||'[]'),
-      stats: JSON.parse(localStorage.getItem('cp_stats_dovozo')||'[]')
-    }
-  };
+  const allData = collectData();
   const blob = new Blob([JSON.stringify(allData, null, 2)], {type:'application/json'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -3160,26 +3156,21 @@ function importData(e){
   reader.onload = (ev) => {
     try {
       const data = JSON.parse(ev.target.result);
-      if(data.influenceuse){
-        localStorage.setItem('cp_posts_inf', JSON.stringify(data.influenceuse.posts||{}));
-        localStorage.setItem('cp_images_inf', JSON.stringify(data.influenceuse.images||{}));
-        localStorage.setItem('cp_ideas_influenceuse', JSON.stringify(data.influenceuse.ideas||[]));
-        if(data.influenceuse.fiches) localStorage.setItem('cp_fiches_influenceuse', JSON.stringify(data.influenceuse.fiches));
-        if(data.influenceuse.insp) localStorage.setItem('cp_insp_influenceuse', JSON.stringify(data.influenceuse.insp));
-        if(data.influenceuse.stats) localStorage.setItem('cp_stats_influenceuse', JSON.stringify(mergeStatsById(localStorage.getItem('cp_stats_influenceuse'), data.influenceuse.stats)));
-      }
-      if(data.dovozo){
-        localStorage.setItem('cp_posts_dov', JSON.stringify(data.dovozo.posts||{}));
-        localStorage.setItem('cp_images_dov', JSON.stringify(data.dovozo.images||{}));
-        localStorage.setItem('cp_ideas_dovozo', JSON.stringify(data.dovozo.ideas||[]));
-        if(data.dovozo.insp) localStorage.setItem('cp_insp_dovozo', JSON.stringify(data.dovozo.insp));
-        if(data.dovozo.stats) localStorage.setItem('cp_stats_dovozo', JSON.stringify(mergeStatsById(localStorage.getItem('cp_stats_dovozo'), data.dovozo.stats)));
-      }
+      if(!data || !(data.influenceuse||data.dovozo)) throw new Error('format');
+      if(!confirm('Remplacer le contenu actuel par cette sauvegarde, sur tous tes appareils ?\n\nUne copie du contenu actuel va d’abord être téléchargée.')) return;
+      exportData();
+      const cur = syncReadLocalDoc(), next = {};
+      ['influenceuse','dovozo'].forEach(pk => { next[pk] = { ...cur[pk], ...(data[pk]||{}) }; });
+      Object.keys(SYNC_MAPS).forEach(m => { next[m] = data[m] || cur[m]; });
+      syncWriteLocalDoc(syncUnflatten(syncFlatten(next)));
+      localStorage.setItem('cp_saved_at', new Date().toISOString());
+      saveToFirestore();
       posts = loadPosts();
       renderSidebar();
       renderMain();
       alert('✅ Import réussi !');
     } catch(err) {
+      if(isQuotaError(err)) { alertStorageFull(); return; }
       alert('❌ Fichier invalide, vérifie qu\'il s\'agit bien d\'une sauvegarde de ce planificateur.');
     }
   };
@@ -4091,27 +4082,7 @@ let autoSaveFileHandle = null;
 let autoSaveEnabled = false;
 let autoSaveDebounceTimer = null;
 
-function getAllDataForSave() {
-  return {
-    influenceuse: {
-      posts: JSON.parse(localStorage.getItem('cp_posts_inf') || '{}'),
-      images: JSON.parse(localStorage.getItem('cp_images_inf') || '{}'),
-      ideas: JSON.parse(localStorage.getItem('cp_ideas_influenceuse') || '[]'),
-      fiches: JSON.parse(localStorage.getItem('cp_fiches_influenceuse') || '[]'),
-      insp: JSON.parse(localStorage.getItem('cp_insp_influenceuse') || '[]'),
-      stats: JSON.parse(localStorage.getItem('cp_stats_influenceuse') || '[]')
-    },
-    dovozo: {
-      posts: JSON.parse(localStorage.getItem('cp_posts_dov') || '{}'),
-      images: JSON.parse(localStorage.getItem('cp_images_dov') || '{}'),
-      ideas: JSON.parse(localStorage.getItem('cp_ideas_dovozo') || '[]'),
-      insp: JSON.parse(localStorage.getItem('cp_insp_dovozo') || '[]'),
-      stats: JSON.parse(localStorage.getItem('cp_stats_dovozo') || '[]')
-    },
-    theme: JSON.parse(localStorage.getItem('cp_theme') || '{}'),
-    dayColors: JSON.parse(localStorage.getItem('cp_day_colors') || '{}')
-  };
-}
+function getAllDataForSave() { return collectData(); }
 
 async function writeToFile() {
   if (!autoSaveFileHandle) return;
@@ -4179,14 +4150,25 @@ const _origSaveDayColors = saveDayColors;
 saveDayColors = function() { _origSaveDayColors(); scheduleSave(); saveToFirestore(); };
 // ─────────────────────────────────────────────────────────────────────────────
 
-// ── SYNC via GitHub API ───────────────────────────────────────────────────────
+// ── SYNC via GitHub (dépôt privé) ─────────────────────────────────────────────
+// Fusion à trois versions : dernière version commune, cet appareil, GitHub.
 function getGHToken() { return localStorage.getItem('gh_sync_token') || ''; }
-const GH_REPO  = 'addictshoppeuse/planification-contenu';
-const GH_FILE  = 'data.json';
-const GH_API   = `https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE}`;
-const GH_RAW   = `https://raw.githubusercontent.com/${GH_REPO}/main/${GH_FILE}?t=`;
+const GH_REPO   = 'addictshoppeuse/planification-contenu'; // site + images envoyées à Make (public)
+const DATA_REPO = 'addictshoppeuse/planification-donnees'; // données (privé)
+const GH_FILE   = 'data.json';
+const GH_BASE   = 'https://api.github.com/repos/' + DATA_REPO;
 let _ghSaveTimer = null;
 let _ghSaving = false;
+let _syncAgain = false;
+let _syncFails = 0;
+let _storageFull = false;
+
+const SYNC_KEYS = {
+  influenceuse: { posts:'cp_posts_inf', images:'cp_images_inf', ideas:'cp_ideas_influenceuse', fiches:'cp_fiches_influenceuse', insp:'cp_insp_influenceuse', stats:'cp_stats_influenceuse' },
+  dovozo:       { posts:'cp_posts_dov', images:'cp_images_dov', ideas:'cp_ideas_dovozo', insp:'cp_insp_dovozo', stats:'cp_stats_dovozo' }
+};
+const SYNC_MAPS = { theme:'cp_theme', dayColors:'cp_day_colors', profileColors:'cp_profile_colors', notes_inf:'cp_notes_influenceuse', notes_dov:'cp_notes_dovozo' };
+const SYNC_ID = { posts:'uid', ideas:'uid', fiches:'id', insp:'uid', stats:'id' };
 
 function showSyncStatus(msg, isError) {
   if (_quietSync && !isError) return;
@@ -4201,153 +4183,343 @@ function showSyncStatus(msg, isError) {
   el.style.background = isError ? '#ffeaea' : '#eafad4';
   el.style.color = isError ? '#c0392b' : '#3b6d11';
   el.style.opacity = '1';
-  if (!isError) setTimeout(() => { el.style.opacity = '0'; }, 3500);
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.style.opacity = '0'; }, isError ? 9000 : 3500);
+}
+function setSyncState(state) {
+  const b = document.getElementById('syncBtn'); if (!b) return;
+  b.textContent = { ok:'☁ Synchronisé', wait:'☁ En attente…', run:'⟳ Synchro…', err:'⚠ Non synchronisé', off:'☁ Connecter' }[state];
+  b.style.color = (state === 'err' || state === 'off') ? '#c0392b' : '';
 }
 
-function collectData() {
-  return {
-    influenceuse: {
-      posts:  JSON.parse(localStorage.getItem('cp_posts_inf')           || '{}'),
-      ideas:  JSON.parse(localStorage.getItem('cp_ideas_influenceuse')  || '[]'),
-      images: JSON.parse(localStorage.getItem('cp_images_inf')          || '{}'),
-      fiches: JSON.parse(localStorage.getItem('cp_fiches_influenceuse') || '[]'),
-      insp:   JSON.parse(localStorage.getItem('cp_insp_influenceuse')   || '[]'),
-      stats:  JSON.parse(localStorage.getItem('cp_stats_influenceuse')  || '[]')
-    },
-    dovozo: {
-      posts:  JSON.parse(localStorage.getItem('cp_posts_dov')           || '{}'),
-      ideas:  JSON.parse(localStorage.getItem('cp_ideas_dovozo')        || '[]'),
-      images: JSON.parse(localStorage.getItem('cp_images_dov')          || '{}'),
-      insp:   JSON.parse(localStorage.getItem('cp_insp_dovozo')         || '[]'),
-      stats:  JSON.parse(localStorage.getItem('cp_stats_dovozo')        || '[]')
-    },
-    theme:         JSON.parse(localStorage.getItem('cp_theme')          || '{}'),
-    dayColors:     JSON.parse(localStorage.getItem('cp_day_colors')     || '{}'),
-    profileColors: JSON.parse(localStorage.getItem('cp_profile_colors') || '{}'),
-    notes_inf:     JSON.parse(localStorage.getItem('cp_notes_influenceuse') || '{}'),
-    notes_dov:     JSON.parse(localStorage.getItem('cp_notes_dovozo')       || '{}'),
-    savedAt:       new Date().toISOString()
-  };
+// ── Outils ──
+function syncStable(v) {
+  if (Array.isArray(v)) return '[' + v.map(x => syncStable(x === undefined ? null : x)).join(',') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + syncStable(v[k])).join(',') + '}';
+  return JSON.stringify(v === undefined ? null : v);
 }
-
-async function ghGetSHA() {
-  try {
-    const r = await fetch(GH_API, {
-      headers: { 'Authorization': 'token ' + getGHToken(), 'Accept': 'application/vnd.github.v3+json' }
-    });
-    if (r.status === 404) return null;
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json();
-    return j.sha || null;
-  } catch(e) { return null; }
+function syncSame(a, b) { return a === b || syncStable(a) === syncStable(b); }
+function syncHash(s) {
+  let a = 5381, b = 52711;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = (a * 33 ^ c) >>> 0; b = (b * 31 + c) >>> 0; }
+  return a.toString(36) + b.toString(36);
 }
+function syncReadJson(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } }
 
-async function ghWriteFile(data, sha, retry = true) {
-  const content = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
-  const body = { message: 'sync ' + new Date().toISOString(), content };
-  if (sha) body.sha = sha;
-  const r = await fetch(GH_API, {
-    method: 'PUT',
-    headers: {
-      'Authorization': 'token ' + getGHToken(),
-      'Content-Type': 'application/json',
-      'Accept': 'application/vnd.github.v3+json'
-    },
-    body: JSON.stringify(body)
+// Donne un identifiant stable (identique sur tous les appareils) aux anciens éléments.
+function syncEnsureIds(list, kind) {
+  const f = SYNC_ID[kind], seen = new Set();
+  return list.filter(x => x && typeof x === 'object').map(x => {
+    let id = x[f];
+    if (!id || seen.has(id)) {
+      const seed = [x.__day, x.network, x.title || x.titre, x.time, x.savedAt, x.date, x.net].join('|');
+      id = (id ? id + '_' : 'h') + syncHash(seed);
+      let n = 2; const root = id;
+      while (seen.has(id)) id = root + '_' + n++;
+      x = { ...x, [f]: id };
+    }
+    seen.add(id);
+    return x;
   });
-  if (!r.ok) {
-    const err = await r.json().catch(() => ({}));
-    // SHA obsolète → on refetch et on réessaie une fois
-    if (retry && (r.status === 409 || (err.message || '').toLowerCase().includes('sha'))) {
-      const freshSha = await ghGetSHA();
-      return ghWriteFile(data, freshSha, false);
-    }
-    throw new Error(err.message || 'HTTP ' + r.status);
-  }
-  return true;
 }
 
-function saveToFirestore() {
-  if (!getGHToken()) return;
-  clearTimeout(_ghSaveTimer);
-  _ghSaveTimer = setTimeout(async () => {
-    if (_ghSaving) return;
-    _ghSaving = true;
-    try {
-      const sha  = await ghGetSHA();
-      const d = collectData();
-      await ghWriteFile(d, sha);
-      localStorage.setItem('cp_saved_at', d.savedAt);
-      showSyncStatus('✓ Synchronisé');
-    } catch(e) {
-      console.warn('Erreur sync GitHub:', e);
-      showSyncStatus('⚠ Erreur sync', true);
-    } finally { _ghSaving = false; }
-  }, 1500);
+// Format enregistré (posts par jour + images à part) ⇄ listes à plat pour la fusion
+function syncFlatten(doc) {
+  const out = {};
+  Object.keys(SYNC_KEYS).forEach(pk => {
+    const src = doc[pk] || {}, o = out[pk] = {};
+    Object.keys(SYNC_KEYS[pk]).forEach(kind => {
+      if (kind === 'images') return;
+      let list;
+      if (kind === 'posts') {
+        list = [];
+        const days = src.posts || {}, imgs = src.images || {};
+        Object.keys(days).sort().forEach(day => (days[day] || []).forEach((p, i) => {
+          if (!p) return;
+          const q = { ...p, __day: day }, im = imgs[day + '_' + i] || p.images;
+          delete q.images;
+          if (im && im.length) q.images = im;
+          list.push(q);
+        }));
+      } else list = Array.isArray(src[kind]) ? src[kind] : [];
+      o[kind] = syncEnsureIds(list, kind);
+    });
+  });
+  Object.keys(SYNC_MAPS).forEach(m => { out[m] = { ...(doc[m] || {}) }; });
+  return out;
 }
-
-async function loadFromFirestore() {
-  // Si un sync local est en attente, l'envoyer d'abord
-  if (getGHToken() && _ghSaveTimer) {
-    clearTimeout(_ghSaveTimer);
-    _ghSaveTimer = null;
-    try {
-      showSyncStatus('⟳ Sauvegarde en cours...');
-      const sha = await ghGetSHA();
-      await ghWriteFile(collectData(), sha);
-      showSyncStatus('✓ Synchronisé');
-    } catch(e) { console.warn('Pre-load save failed:', e); }
-    // Attendre que GitHub propage la mise à jour
-    await new Promise(r => setTimeout(r, 2000));
-  }
+function syncUnflatten(flat) {
+  const doc = {};
+  Object.keys(SYNC_KEYS).forEach(pk => {
+    const d = doc[pk] = { ...flat[pk], posts: {}, images: {} };
+    flat[pk].posts.forEach(p => {
+      const q = { ...p }, day = q.__day, im = q.images;
+      delete q.__day; delete q.images;
+      (d.posts[day] = d.posts[day] || []).push(q);
+      if (im && im.length) d.images[day + '_' + (d.posts[day].length - 1)] = im;
+    });
+  });
+  Object.keys(SYNC_MAPS).forEach(m => { doc[m] = flat[m]; });
+  return doc;
+}
+function syncReadLocalDoc() {
+  const doc = {};
+  Object.keys(SYNC_KEYS).forEach(pk => {
+    doc[pk] = {};
+    Object.entries(SYNC_KEYS[pk]).forEach(([kind, key]) => { doc[pk][kind] = syncReadJson(key, (kind === 'posts' || kind === 'images') ? {} : []); });
+  });
+  Object.entries(SYNC_MAPS).forEach(([m, key]) => { doc[m] = syncReadJson(key, {}); });
+  return doc;
+}
+// Tout est écrit, ou rien : si le stockage est plein, l'état précédent est remis.
+function syncWriteLocalDoc(doc) {
+  const next = {};
+  Object.keys(SYNC_KEYS).forEach(pk => Object.entries(SYNC_KEYS[pk]).forEach(([kind, key]) => {
+    next[key] = JSON.stringify((doc[pk] || {})[kind] || ((kind === 'posts' || kind === 'images') ? {} : []));
+  }));
+  Object.entries(SYNC_MAPS).forEach(([m, key]) => { next[key] = JSON.stringify(doc[m] || {}); });
+  storageSetAll(next);
+}
+function storageSetAll(next) {
+  const keys = Object.keys(next).filter(k => localStorage.getItem(k) !== next[k]);
+  const prev = keys.map(k => [k, localStorage.getItem(k)]);
   try {
-    showSyncStatus('⟳ Chargement...');
-    const r = await fetch(GH_RAW + Date.now());
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const data = await r.json();
-    if (data && (data.influenceuse || data.dovozo)) {
-      // Comparer les dates : ne pas écraser si données locales plus récentes
-      const localSavedAt = localStorage.getItem('cp_saved_at') || '0';
-      const remoteSavedAt = data.savedAt || '0';
-      if (remoteSavedAt <= localSavedAt) {
-        showSyncStatus('✓ Données locales déjà à jour');
-        return;
-      }
-      if (data.influenceuse) {
-        if (data.influenceuse.posts)  localStorage.setItem('cp_posts_inf',          JSON.stringify(data.influenceuse.posts));
-        if (data.influenceuse.ideas)  localStorage.setItem('cp_ideas_influenceuse', JSON.stringify(data.influenceuse.ideas));
-        if (data.influenceuse.images) localStorage.setItem('cp_images_inf',         JSON.stringify(data.influenceuse.images));
-        if (data.influenceuse.fiches) localStorage.setItem('cp_fiches_influenceuse',JSON.stringify(data.influenceuse.fiches));
-        if (data.influenceuse.insp)   localStorage.setItem('cp_insp_influenceuse',  JSON.stringify(data.influenceuse.insp));
-        if (data.influenceuse.stats)  localStorage.setItem('cp_stats_influenceuse', JSON.stringify(mergeStatsById(localStorage.getItem('cp_stats_influenceuse'), data.influenceuse.stats)));
-      }
-      if (data.dovozo) {
-        if (data.dovozo.posts)  localStorage.setItem('cp_posts_dov',    JSON.stringify(data.dovozo.posts));
-        if (data.dovozo.ideas)  localStorage.setItem('cp_ideas_dovozo', JSON.stringify(data.dovozo.ideas));
-        if (data.dovozo.images) localStorage.setItem('cp_images_dov',   JSON.stringify(data.dovozo.images));
-        if (data.dovozo.insp)   localStorage.setItem('cp_insp_dovozo',  JSON.stringify(data.dovozo.insp));
-        if (data.dovozo.stats)  localStorage.setItem('cp_stats_dovozo', JSON.stringify(mergeStatsById(localStorage.getItem('cp_stats_dovozo'), data.dovozo.stats)));
-      }
-      if (data.theme)         localStorage.setItem('cp_theme',              JSON.stringify(data.theme));
-      if (data.dayColors)     localStorage.setItem('cp_day_colors',         JSON.stringify(data.dayColors));
-      if (data.profileColors) localStorage.setItem('cp_profile_colors',     JSON.stringify(data.profileColors));
-      if (data.notes_inf)     localStorage.setItem('cp_notes_influenceuse', JSON.stringify(data.notes_inf));
-      if (data.notes_dov)     localStorage.setItem('cp_notes_dovozo',       JSON.stringify(data.notes_dov));
-      if (data.savedAt)   localStorage.setItem('cp_saved_at',           data.savedAt);
-      showSyncStatus('✓ Données chargées');
-    } else {
-      showSyncStatus('✓ Prêt');
-    }
-    posts = loadPosts(); theme = loadTheme(); dayColors = loadDayColors();
-    applyProfileColors(); // Réappliquer les couleurs de profil après sync
-    applyTheme(); applyDayColors(); renderSidebar();
-    switchProfile(currentProfile); // Réappliquer la couleur du profil actif
-    updateTodayBadge();
-  } catch(e) {
-    console.warn('Erreur chargement GitHub:', e);
-    showSyncStatus('⚠ Hors ligne — données locales', true);
+    keys.forEach(k => localStorage.removeItem(k));
+    keys.forEach(k => localStorage.setItem(k, next[k]));
+  } catch (e) {
+    keys.forEach(k => localStorage.removeItem(k));
+    prev.forEach(([k, v]) => { if (v !== null) localStorage.setItem(k, v); });
+    throw e;
   }
 }
+function collectData() { return { ...syncReadLocalDoc(), savedAt: new Date().toISOString() }; }
+
+// ── Fusion ──
+function syncMergeFields(base, local, remote, onBoth) {
+  const out = {};
+  new Set([...Object.keys(remote), ...Object.keys(local)]).forEach(k => {
+    const b = base ? base[k] : undefined, l = local[k], r = remote[k];
+    let v;
+    if (syncSame(l, r)) v = l;
+    else if (syncSame(l, b)) v = r;
+    else if (syncSame(r, b)) v = l;
+    else v = onBoth ? onBoth(k, l, r) : l;
+    if (v !== undefined) out[k] = v;
+  });
+  return out;
+}
+function syncMergeList(base, local, remote, idf) {
+  const map = a => new Map((a || []).map(x => [x[idf], x]));
+  const B = map(base), L = map(local), R = map(remote), kept = new Map();
+  new Set([...L.keys(), ...R.keys()]).forEach(id => {
+    const b = B.get(id), l = L.get(id), r = R.get(id);
+    if (l && r) kept.set(id, syncSame(l, r) ? l : syncMergeFields(b, l, r, (k, lv, rv) => {
+      if (k === 'status') return (lv === 2 || rv === 2) ? 2 : lv; // « Publié » l'emporte : pas de double publication
+      return lv === undefined ? rv : lv;
+    }));
+    else if (l) { if (!b || !syncSame(l, b)) kept.set(id, l); }   // supprimé ailleurs, sauf si modifié ici
+    else if (!b || !syncSame(r, b)) kept.set(id, r);              // supprimé ici, sauf si modifié ailleurs
+  });
+  // Ordre : celui de cet appareil s'il a été changé ici, sinon celui de GitHub
+  const ids = a => (a || []).map(x => x[idf]);
+  const common = ids(base).filter(i => L.has(i));
+  const moved = !syncSame(common, ids(local).filter(i => B.has(i)));
+  const first = ids(moved ? local : remote), second = ids(moved ? remote : local);
+  const order = first.filter(i => kept.has(i)), inOrder = new Set(order);
+  second.forEach((id, n) => {
+    if (!kept.has(id) || inOrder.has(id)) return;
+    let at = -1;
+    for (let j = n - 1; j >= 0 && at < 0; j--) at = order.indexOf(second[j]);
+    order.splice(at + 1, 0, id); inOrder.add(id);
+  });
+  return order.map(i => kept.get(i));
+}
+function syncMerge(base, local, remote) {
+  const out = {};
+  Object.keys(SYNC_KEYS).forEach(pk => {
+    out[pk] = {};
+    Object.keys(SYNC_KEYS[pk]).forEach(kind => {
+      if (kind !== 'images') out[pk][kind] = syncMergeList(base && base[pk][kind], local[pk][kind], remote[pk][kind], SYNC_ID[kind]);
+    });
+  });
+  Object.keys(SYNC_MAPS).forEach(m => {
+    const notes = m.startsWith('notes');
+    out[m] = syncMergeFields(base && base[m], local[m], remote[m], (k, l, r) => {
+      if (!notes) return l;
+      if (l === undefined || r === undefined) return l === undefined ? r : l;
+      return String(l).includes(r) ? l : String(r).includes(l) ? r : l + '\n' + r;
+    });
+  });
+  return syncFlatten(syncUnflatten(out)); // même rangement partout
+}
+
+// ── Dernière version commune (IndexedDB) ──
+function syncDb(mode, fn) {
+  return new Promise((ok, ko) => {
+    const o = indexedDB.open('planif_sync', 1);
+    o.onupgradeneeded = () => o.result.createObjectStore('kv');
+    o.onerror = () => ko(o.error);
+    o.onsuccess = () => {
+      const db = o.result, tx = db.transaction('kv', mode), rq = fn(tx.objectStore('kv'));
+      tx.oncomplete = () => { db.close(); ok(rq.result); };
+      tx.onerror = tx.onabort = () => { db.close(); ko(tx.error); };
+    };
+  });
+}
+async function syncGetBase() {
+  const b = await syncDb('readonly', s => s.get('base')).catch(() => null);
+  // Si le navigateur a vidé localStorage, l'ancienne base ferait croire à une suppression générale
+  return b && b.mark === localStorage.getItem('cp_sync_mark') ? b : null;
+}
+async function syncSetBase(sha, flat) {
+  const mark = newUid();
+  localStorage.removeItem('cp_sync_mark');
+  await syncDb('readwrite', s => s.put({ sha, flat, mark }, 'base'));
+  localStorage.setItem('cp_sync_mark', mark);
+}
+
+// ── Appels GitHub ──
+async function ghCall(path, opts = {}) {
+  const r = await fetch(GH_BASE + path, { cache: 'no-store', ...opts, headers: { 'Authorization': 'token ' + getGHToken(), 'Accept': 'application/vnd.github+json', ...(opts.headers || {}) } });
+  if (r.status === 401) throw new Error('Token GitHub invalide ou expiré');
+  return r;
+}
+async function ghGetSHA() {
+  const r = await ghCall('/contents/');
+  if (r.ok) { const f = (await r.json()).find(x => x.name === GH_FILE); return f ? f.sha : null; }
+  if (r.status === 404) {
+    const repo = await ghCall('');
+    if (repo.ok) return null; // dépôt vide
+    if (repo.status === 404) throw new Error('Ce token n’a pas accès à l’espace privé');
+  }
+  throw new Error('GitHub a répondu ' + r.status);
+}
+async function ghReadBlob(sha) {
+  const r = await ghCall('/git/blobs/' + sha, { headers: { 'Accept': 'application/vnd.github.raw+json' } });
+  if (!r.ok) throw new Error('GitHub a répondu ' + r.status);
+  const d = JSON.parse(await r.text());
+  if (!d || !(d.influenceuse || d.dovozo)) throw new Error('Fichier de données illisible');
+  return d;
+}
+// Renvoie le nouveau sha, ou null si quelqu'un a écrit entre-temps
+async function ghWriteFile(data, sha) {
+  const body = { message: 'sync ' + new Date().toISOString(), content: btoa(unescape(encodeURIComponent(JSON.stringify(data)))) };
+  if (sha) body.sha = sha;
+  const r = await ghCall('/contents/' + GH_FILE, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (r.status === 409 || r.status === 422) return null;
+  if (r.status === 403 || r.status === 404) throw new Error('Ce token ne peut pas écrire dans l’espace privé');
+  if (!r.ok) throw new Error('GitHub a répondu ' + r.status);
+  return (await r.json()).content.sha;
+}
+
+// ── Synchronisation ──
+function syncBlocked() {
+  if (_dragging || _storageFull) return true;
+  if (document.querySelector('.overlay.open,.idea-overlay.open,.plan-overlay.open,.copy-overlay.open,#linkPickerOv')) return true;
+  const a = document.activeElement;
+  return !!(a && a.closest && a.closest('#daysStrip') && /^(INPUT|TEXTAREA)$/.test(a.tagName));
+}
+function syncRefreshUI() {
+  posts = loadPosts(); theme = loadTheme(); dayColors = loadDayColors();
+  applyProfileColors(); applyTheme(); applyDayColors();
+  const main = document.querySelector('.scroll-area'), x = main ? main.scrollLeft : 0, y = main ? main.scrollTop : 0;
+  switchProfile(currentProfile);
+  if (main) { main.scrollLeft = x; main.scrollTop = y; }
+}
+async function syncNow() {
+  if (!getGHToken()) { setSyncState('off'); return false; }
+  if (_ghSaving) { _syncAgain = true; return false; }
+  if (syncBlocked()) { saveToFirestore(4000); return false; }
+  _ghSaving = true; _syncAgain = false;
+  clearTimeout(_ghSaveTimer); _ghSaveTimer = null;
+  setSyncState('run');
+  try {
+    let done = false;
+    for (let n = 0; n < 5 && !done; n++) {
+      const base = await syncGetBase();
+      const sha = await ghGetSHA();
+      const remoteDoc = sha === null ? null : (base && base.sha === sha) ? null : await ghReadBlob(sha);
+      const remote = remoteDoc ? syncFlatten(remoteDoc) : (sha === null ? null : base.flat);
+      const localDoc = syncReadLocalDoc(), local = syncFlatten(localDoc);
+      let merged;
+      if (!remote) {
+        // Un appareil vide ne doit jamais créer le fichier commun
+        if (!Object.keys(SYNC_KEYS).some(pk => Object.values(local[pk]).some(l => l.length))) throw new Error("Rien à synchroniser pour l’instant");
+        merged = local;
+      }
+      else if (base) merged = syncMerge(base.flat, local, remote);
+      else {
+        await syncDb('readwrite', s => s.put({ date: new Date().toISOString(), doc: localDoc }, 'avant-fusion')).catch(() => {});
+        const localAt = localStorage.getItem('cp_saved_at') || '0';
+        merged = localAt > (remoteDoc.savedAt || '0') ? syncMerge(null, local, remote) : remote;
+      }
+      let newSha = sha;
+      if (!remote || !syncSame(merged, remote)) {
+        newSha = await ghWriteFile({ ...syncUnflatten(merged), savedAt: new Date().toISOString() }, sha);
+        if (!newSha) { await new Promise(r => setTimeout(r, 300 + Math.random() * 700)); continue; }
+      }
+      // Une fenêtre a été ouverte pendant l'attente : on n'y touche pas, la prochaine synchro reprendra.
+      if (syncBlocked()) { _syncAgain = true; done = true; break; }
+      const nowDoc = syncReadLocalDoc(), now = syncFlatten(nowDoc);
+      const final = syncSame(now, local) ? merged : syncMerge(local, now, merged);
+      const finalDoc = syncUnflatten(final);
+      if (!syncSame(finalDoc, nowDoc)) {
+        syncWriteLocalDoc(finalDoc);
+        // Ne redessiner que si autre chose que les identifiants a changé
+        if (!syncSame(final, now)) syncRefreshUI(); else posts = loadPosts();
+      }
+      localStorage.setItem('cp_saved_at', new Date().toISOString());
+      await syncSetBase(newSha, merged);
+      if (!syncSame(final, merged)) _syncAgain = true;
+      done = true;
+    }
+    if (!done) throw new Error('Un autre appareil écrit en même temps, nouvel essai bientôt');
+    _syncFails = 0;
+    setSyncState(_syncAgain ? 'wait' : 'ok');
+    showSyncStatus('✓ Synchronisé');
+    return true;
+  } catch (e) {
+    console.warn('Erreur sync:', e);
+    if (isQuotaError(e)) { alertStorageFull(); }
+    else if (_syncFails++ === 0 || !_quietSync) showSyncStatus('⚠ ' + (navigator.onLine ? e.message : 'Hors ligne : tes changements partiront au retour du réseau'), true);
+    setSyncState('err');
+    return false;
+  } finally {
+    _ghSaving = false;
+    if (_syncAgain) saveToFirestore();
+  }
+}
+// Noms conservés : ils sont appelés partout dans l'outil.
+function saveToFirestore(delay) {
+  if (!getGHToken()) { setSyncState('off'); return; }
+  setSyncState('wait');
+  clearTimeout(_ghSaveTimer);
+  _ghSaveTimer = setTimeout(() => { _ghSaveTimer = null; syncNow(); }, typeof delay === 'number' ? delay : 1500);
+}
+function loadFromFirestore() { return syncNow(); }
+async function forceSyncNow() {
+  if (!getGHToken()) { showTokenModal(); return; }
+  showSyncStatus('⟳ Synchronisation…');
+  await syncNow();
+}
+
+// ── Stockage du navigateur plein ──
+function isQuotaError(e) { return !!e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED'); }
+function alertStorageFull() {
+  alert('⚠ Le stockage de ce navigateur est plein : ce dernier changement n’est PAS enregistré.\n\nRetire des photos d’anciens posts, puis enregistre à nouveau. Rien d’autre n’a été perdu.');
+}
+window.addEventListener('error', e => { if (isQuotaError(e.error)) alertStorageFull(); });
+// Outil ouvert dans deux onglets : reprendre ce que l'autre vient d'enregistrer
+window.addEventListener('storage', e => { if (/^cp_(posts|images|ideas|fiches|insp|stats|notes)_/.test(e.key || '') && !syncBlocked()) { clearTimeout(window._tabT); window._tabT = setTimeout(() => { if (!syncBlocked()) syncRefreshUI(); }, 200); } });
+window.addEventListener('online', () => saveToFirestore(500));
+
+let _dragging = false;
+document.addEventListener('dragstart', () => { _dragging = true; }, true);
+document.addEventListener('dragend', () => { setTimeout(() => { _dragging = false; dragState = null; }, 0); }, true);
+document.addEventListener('drop', () => { setTimeout(() => { _dragging = false; }, 0); }, true);
+
+// Au démarrage : identifiants stables pour les anciens éléments, avant toute modification
+try { syncWriteLocalDoc(syncUnflatten(syncFlatten(syncReadLocalDoc()))); posts = loadPosts(); } catch (e) { console.warn('Préparation des données :', e); }
 
 function showTokenModal() {
   let overlay = document.getElementById('tokenOverlay');
@@ -4358,7 +4530,7 @@ function showTokenModal() {
   overlay.innerHTML = `
     <div style="background:#fff;border-radius:14px;padding:24px 22px;max-width:400px;width:90%;box-shadow:0 30px 90px rgba(0,0,0,.3);font-family:var(--day-font);color:var(--text)">
       <h3 style="font-size:20px;font-weight:750;letter-spacing:-.025em;margin-bottom:8px;color:var(--text)">🔑 Token GitHub</h3>
-      <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;line-height:1.5">Collez votre Personal Access Token (commence par <b>ghp_</b>). Il sera sauvegardé uniquement dans ce navigateur.</p>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;line-height:1.5">Colle ton token GitHub : il donne à cet appareil l’accès à ton espace privé. Il reste uniquement dans ce navigateur.</p>
       <input id="tokenInput" type="password" placeholder="ghp_xxxxxxxxxxxx"
         style="width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line-dark);border-radius:9px;font-size:13px;outline:none;margin-bottom:14px;font-family:var(--day-font)"
         value="${getGHToken()}">
@@ -4374,8 +4546,8 @@ function showTokenModal() {
 
 function saveTokenFromModal() {
   const val = document.getElementById('tokenInput').value.trim();
-  if (!val.startsWith('ghp_')) {
-    alert('Le token doit commencer par ghp_'); return;
+  if (!/^(ghp_|github_pat_)/.test(val)) {
+    alert('Le token doit commencer par ghp_ ou github_pat_'); return;
   }
   localStorage.setItem('gh_sync_token', val);
   document.getElementById('tokenOverlay').style.display = 'none';
@@ -4388,51 +4560,8 @@ async function testFirebase() {
 }
 
 async function _doTestFirebase() {
-  const tok = getGHToken();
-  if (!tok) return;
-  showSyncStatus('⟳ Test connexion GitHub...', false);
-  try {
-    const r = await fetch(GH_API, {
-      headers: { 'Authorization': 'token ' + tok, 'Accept': 'application/vnd.github.v3+json' }
-    });
-    if (r.ok || r.status === 404) {
-      showSyncStatus('✅ Connexion GitHub OK !', false);
-    } else if (r.status === 401) {
-      showSyncStatus('❌ Token invalide — cliquez 🔬 pour le changer', true);
-      localStorage.removeItem('gh_sync_token');
-    } else {
-      showSyncStatus('❌ Erreur GitHub ' + r.status, true);
-    }
-  } catch(e) {
-    showSyncStatus('❌ Réseau : ' + e.message, true);
-  }
-}
-
-async function forceSyncNow() {
-  if (!getGHToken()) { showTokenModal(); return; }
-  showSyncStatus('⟳ Compression et envoi...', false);
-  try {
-    const compressAll = async (imgObj) => {
-      const result = {};
-      for (const key of Object.keys(imgObj)) {
-        result[key] = await Promise.all((imgObj[key] || []).map(src => compressImage(src)));
-      }
-      return result;
-    };
-    const infImgs = await compressAll(JSON.parse(localStorage.getItem('cp_images_inf') || '{}'));
-    const dovImgs = await compressAll(JSON.parse(localStorage.getItem('cp_images_dov') || '{}'));
-    localStorage.setItem('cp_images_inf', JSON.stringify(infImgs));
-    localStorage.setItem('cp_images_dov', JSON.stringify(dovImgs));
-    const data = collectData();
-    data.influenceuse.images = infImgs;
-    data.dovozo.images = dovImgs;
-    const sha = await ghGetSHA();
-    await ghWriteFile(data, sha);
-    showSyncStatus('✅ Sync complète ! Ouvrez sur votre téléphone.', false);
-  } catch(e) {
-    showSyncStatus('❌ Erreur : ' + e.message, true);
-    console.error('Sync error:', e);
-  }
+  showSyncStatus('⟳ Connexion…');
+  await syncNow();
 }
 
 // Fermer les cartes post "expanded" quand on clique ailleurs + reset scroll
@@ -4673,13 +4802,14 @@ async function sendToMake(post, dateStr, profile){
 let _autoPublishing = false;
 async function autoPublishDuePosts(manual){
   if(_autoPublishing) return;
-  _autoPublishing = true;
   const url = getMakeUrl();
   const statusEl = document.getElementById('makeStatus');
   if(!url){
     if(statusEl) statusEl.textContent = '⚠️ Colle d\'abord l\'URL webhook ci-dessus';
     return;
   }
+  _autoPublishing = true;
+  try {
   const now = new Date();
   let sent = 0;
   for(const profileKey of ['influenceuse','dovozo']){
@@ -4705,8 +4835,8 @@ async function autoPublishDuePosts(manual){
   }
   if(sent>0){ posts=loadPosts(); renderMain(); saveToFirestore(); showSyncStatus('📤 '+sent+' post(s) envoyé(s) à Make !',false); }
   else if(manual){ if(statusEl) statusEl.textContent='ℹ️ Aucun post "à publier" dont l\'heure est passée'; }
-  if(statusEl && sent>0) statusEl.textContent='✅ '+sent+' post(s) envoyé(s) à LinkedIn !';
-  _autoPublishing = false;
+  if(statusEl && sent>0) statusEl.textContent='✅ '+sent+' post(s) envoyé(s) à Make !';
+  } finally { _autoPublishing = false; }
 }
 
 // Remplir le champ URL au chargement du panneau
@@ -4717,7 +4847,7 @@ window.openSettings = function(){
   if(inp) inp.value = getMakeUrl();
 };
 
-// Publication gérée par GitHub Actions + Buffer
+// Publication : rappels « À publier » (plus d'envoi automatique GitHub/Buffer)
 // ─────────────────────────────────────────────────────────────────────────────
 
 /* ═══════════════ SUIVI DES COMPTES (abonnés, likes, engagement) ═══════════════ */
@@ -4907,12 +5037,8 @@ function mergeStatsById(localJson, remote){
 /* Rafraîchissement automatique depuis GitHub (toutes les 60 s, au retour sur la page, au focus) */
 var _quietSync = false;
 var _lastAutoRefresh = 0;
-function autoRefreshBlocked(){
-  if(_ghSaving || _ghSaveTimer || dragState) return true;
-  return [...document.querySelectorAll('.overlay,.settings-overlay,.idea-overlay,.plan-overlay,.copy-overlay')].some(o=>o.style.display==='flex');
-}
 async function autoRefreshFromGitHub(){
-  if(Date.now()-_lastAutoRefresh < 15000 || autoRefreshBlocked()) return;
+  if(Date.now()-_lastAutoRefresh < 15000 || _ghSaving || _ghSaveTimer || syncBlocked()) return;
   _lastAutoRefresh = Date.now();
   _quietSync = true;
   try { await loadFromFirestore(); } finally { _quietSync = false; }
@@ -4920,6 +5046,74 @@ async function autoRefreshFromGitHub(){
 setInterval(autoRefreshFromGitHub, 60000);
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) autoRefreshFromGitHub(); });
 window.addEventListener('focus', autoRefreshFromGitHub);
+
+/* ═══════════════ À PUBLIER : rappel qui reste tant que ce n'est pas fait ═══════════════ */
+const NET_OPEN = { tt:'https://www.tiktok.com/upload', ig:'https://www.instagram.com/', li:'https://www.linkedin.com/feed/', li_dov:'https://www.linkedin.com/feed/' };
+let dueSnooze = syncReadJson('cp_due_snooze', {});
+function listDuePosts() {
+  const now = new Date(), day = fmtDate(now), out = [];
+  Object.keys(PROFILES).forEach(pk => {
+    const all = loadPostsForProfile(pk);
+    Object.keys(all).forEach(d => all[d].forEach((p, idx) => {
+      if (p.status === 2 || d > day) return;
+      if ((p.status || 0) === 0 && d !== day) return;           // « À finaliser » : seulement le jour même
+      if (new Date(d + 'T' + (p.time || '00:00') + ':00') > now) return;
+      if ((dueSnooze[p.uid || d + idx] || 0) > Date.now()) return;
+      out.push({ pk, d, idx, p });
+    }));
+  });
+  return out.sort((a, b) => (a.d + (a.p.time || '')).localeCompare(b.d + (b.p.time || '')));
+}
+function duePostCaption(p) { return [p.desc || p.title, p.tags].filter(Boolean).join('\n\n'); }
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch {}
+  const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0';
+  document.body.appendChild(a); a.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch {}
+  a.remove(); return ok;
+}
+function duePublished(x) {
+  const all = loadPostsForProfile(x.pk);
+  const p = (all[x.d] || []).find((q, i) => x.p.uid ? q.uid === x.p.uid : i === x.idx);
+  if (!p) { renderDuePanel(); return; }
+  if (x.pk !== currentProfile) switchProfile(x.pk);
+  const q = posts[x.d].find((q, i) => x.p.uid ? q.uid === x.p.uid : i === x.idx);
+  q.status = 2; q.publishedAt = new Date().toISOString();
+  savePosts(); renderSidebar(); renderMain(); updateTodayBadge();
+  showSyncStatus('✓ Marqué comme publié');
+}
+function renderDuePanel() {
+  let box = document.getElementById('duePanel');
+  if (!box) {
+    box = document.createElement('div'); box.id = 'duePanel';
+    const area = document.querySelector('.scroll-area'); area.parentNode.insertBefore(box, area);
+  }
+  const due = listDuePosts();
+  box.style.display = due.length ? '' : 'none';
+  box.textContent = '';
+  if (!due.length) return;
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+  box.appendChild(el('div', 'due-title', due.length > 1 ? due.length + ' posts à publier' : 'Un post à publier'));
+  due.forEach(x => {
+    const row = el('div', 'due-row'), info = el('div', 'due-info');
+    info.appendChild(el('strong', '', x.p.title || 'Post sans titre'));
+    info.appendChild(el('span', '', [NET_LABELS[x.p.network] || x.p.network, new Date(x.d + 'T12:00:00').toLocaleDateString('fr-FR', { day:'numeric', month:'long' }) + (x.p.time ? ' à ' + x.p.time : ''), x.p.status === 1 ? '' : 'encore « À finaliser »'].filter(Boolean).join(' · ')));
+    row.appendChild(info);
+    const acts = el('div', 'due-acts');
+    const btn = (txt, fn, cls) => { const b = el('button', 'settings-btn ' + (cls || ''), txt); b.type = 'button'; b.onclick = fn; acts.appendChild(b); };
+    btn('Copier la légende', async e => { const b = e.currentTarget, ok = await copyText(duePostCaption(x.p)); b.textContent = ok ? 'Copié ✓' : 'Copie impossible'; });
+    if (NET_OPEN[x.p.network]) btn('Ouvrir ' + (NET_LABELS[x.p.network] || 'le réseau'), () => window.open(NET_OPEN[x.p.network], '_blank', 'noopener'));
+    btn('Dans 1 h', () => { dueSnooze[x.p.uid || x.d + x.idx] = Date.now() + 3600000; localStorage.setItem('cp_due_snooze', JSON.stringify(dueSnooze)); renderDuePanel(); });
+    btn('C’est publié', () => duePublished(x), 'due-done');
+    row.appendChild(acts); box.appendChild(row);
+  });
+}
+const _origRenderMainDue = renderMain;
+renderMain = function(...a) { const r = _origRenderMainDue(...a); renderDuePanel(); return r; };
+const _origSavePostsDue = savePosts;
+savePosts = function() { _origSavePostsDue(); renderDuePanel(); };
+setInterval(renderDuePanel, 60000);
+renderDuePanel();
 
 /* ═══════════════ PROGRESSION, GAIN & CROISEMENT JOUR × HEURE ═══════════════ */
 statsUI.xMetric=statsUI.xMetric||'eng';statsUI.xSlot=statsUI.xSlot||3;statsUI.pGran=statsUI.pGran||'week';
@@ -5215,6 +5409,12 @@ function statsResultsCsv(){
 
 /* ═══════════════ LIENS IDÉE ↔ POST ═══════════════ */
 function newUid(){return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+// La synchro a pu recharger les posts pendant l'appel à Google : on retrouve le bon par son identifiant.
+function saveCalendarId(p){
+  const f=findPostByUid(p.uid);if(!f)return;
+  if(f.p!==p&&p.gcalEventId)f.p.gcalEventId=p.gcalEventId;
+  if(p.gcalEventId)savePosts();
+}
 function findPostByUid(uid){
   if(!uid)return null;
   for(const day of Object.keys(posts)){
@@ -5508,6 +5708,8 @@ function postToCalendarEvent(post, dayKey) {
   if (typeof post.status === 'number') descParts.push('Statut: ' + (statusLabels[post.status] || ''));
 
   const ev = { summary: title, description: descParts.join('\n') };
+
+  ev.reminders = { useDefault: false, overrides: (post.time && post.status !== 2) ? [{ method: 'popup', minutes: 0 }] : [] };
 
   if (post.time) {
     const dt = dayKey + 'T' + post.time + ':00';
