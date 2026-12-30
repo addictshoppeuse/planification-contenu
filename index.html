@@ -5051,11 +5051,11 @@ window.addEventListener('focus', autoRefreshFromGitHub);
 const NET_OPEN = { tt:'https://www.tiktok.com/upload', ig:'https://www.instagram.com/', li:'https://www.linkedin.com/feed/', li_dov:'https://www.linkedin.com/feed/' };
 let dueSnooze = syncReadJson('cp_due_snooze', {});
 function listDuePosts() {
-  const now = new Date(), day = fmtDate(now), out = [];
+  const now = new Date(), day = fmtDate(now), hier = fmtDate(addDays(now, -1)), out = [];
   Object.keys(PROFILES).forEach(pk => {
     const all = loadPostsForProfile(pk);
     Object.keys(all).forEach(d => all[d].forEach((p, idx) => {
-      if (p.status === 2 || d > day) return;
+      if (p.status === 2 || d > day || d < hier) return;         // hier et aujourd’hui seulement
       if ((p.status || 0) === 0 && d !== day) return;           // « À finaliser » : seulement le jour même
       if (new Date(d + 'T' + (p.time || '00:00') + ':00') > now) return;
       if ((dueSnooze[p.uid || d + idx] || 0) > Date.now()) return;
