@@ -1056,6 +1056,19 @@ html[data-amb=bordeaux]{--page-bg:#EFE1CE;--bg:#EFE1CE;--card:#FFFDFA;--text:#3A
 html[data-amb=aqua]{--page-bg:#F4FAFA;--bg:#F4FAFA;--card:#FFFFFF;--text:#2E1236;--muted:#5B4A66;--line:#CFE4E5;--line-dark:#9FC7C9;--selected:#E3F3F3;--focus:#3E1948;--sidebar-bg:#E3F3F3;--sidebar-color:#2E1236;--cal-bg:#FFFFFF;--cal-color:#2E1236;--cal-accent:#3E1948;--week-bg:#FFFFFF;--week-color:#2E1236;--day-bg:#FFFFFF;--day-color:#2E1236;--day-header-bg:#85CED1;--status-a-finaliser:#7A4A88;--status-a-finaliser-color:#FFFFFF;--status-a-publier:#85CED1;--status-a-publier-color:#2E1236;--status-publie:#FFE18B;--status-publie-color:#2E1236;--accent:#3E1948;--border:#CFE4E5;--text-muted:#5B4A66;--title-bg:#3E1948;--title-color:#2E1236;
 --miel:#85CED1;--prune:#3E1948;--sauge:#FFE18B;--creme-fonce:#E3F3F3;--ink:#2E1236;--cream:#EFF9F9;--lilac:#D8CBE2;--etoile:#8A6410;--point-publier:#85CED1;--idee:#85CED1;--idee-texte:#2E1236;--idee-btn:#3E1948;--idee-btn-texte:#FFFFFF}
 html[data-amb=aqua] .week-btn.active .week-btn-dates{color:var(--ink);opacity:1}
+
+/* ── Ambiance « Noir, gris, blanc » : noir absolu, blanc franc, argent ── */
+html[data-amb=mono]{--page-bg:#FFFFFF;--bg:#FFFFFF;--card:#FFFFFF;--text:#000000;--muted:#4A4A4A;--line:#DADADA;--line-dark:#8F8F8F;--selected:#F2F2F2;--focus:#000000;--sidebar-bg:#FFFFFF;--sidebar-color:#000000;--cal-bg:#FFFFFF;--cal-color:#000000;--cal-accent:#000000;--week-bg:#FFFFFF;--week-color:#000000;--day-bg:#FFFFFF;--day-color:#000000;--day-header-bg:#DADADA;--status-a-finaliser:#4A4A4A;--status-a-finaliser-color:#FFFFFF;--status-a-publier:#FFFFFF;--status-a-publier-color:#000000;--status-publie:#CFCFCF;--status-publie-color:#000000;--accent:#000000;--border:#DADADA;--text-muted:#4A4A4A;--title-bg:#000000;--title-color:#000000;
+--argent:linear-gradient(120deg,#FFFFFF 0%,#C4C4C4 38%,#F7F7F7 58%,#BDBDBD 100%);--noir:linear-gradient(145deg,#000 45%,#2E2E2E 100%);
+--miel:#E6E6E6;--prune:#000000;--sauge:#D6D6D6;--creme-fonce:#F4F4F4;--ink:#000000;--cream:#FFFFFF;--lilac:#D9D9D9;--etoile:#4A4A4A;--point-publier:#FFFFFF;--idee:#DADADA;--idee-texte:#000000;--idee-btn:#000000;--idee-btn-texte:#FFFFFF}
+html[data-amb=mono] .page-title-bar{background-image:linear-gradient(90deg,#000 55%,#2E2E2E)}
+html[data-amb=mono] .home-next,html[data-amb=mono] .post-card,html[data-amb=mono] .home-day:not(.free){background-image:var(--noir)}
+html[data-amb=mono] .home-idea,html[data-amb=mono] .home-day.free.now,html[data-amb=mono] .week-btn.active,html[data-amb=mono] .home-next .home-btn.primary,html[data-amb=mono] .dcol-header:not(.today):not(.is-today){background-image:var(--argent)}
+html[data-amb=mono] .home-day.free.now{border-color:#000}
+html[data-amb=mono] .week-btn.active .week-btn-dates{color:var(--ink);opacity:1}
+html[data-amb=mono] .page-title-bar img{filter:grayscale(1)}
+html[data-amb=mono] .add-note-btn{color:var(--ink)!important}
+html[data-amb=mono] .month-post-pill.st-2::before{background:#8A8A8A}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -1707,7 +1720,8 @@ let modalStatus=0;
 const AMBIANCES = {
   prune:    { nom: 'Crème et prune',   accent: '#3E1948', jours: '#5277A2', vignette: ['#FBF6EA','#3E1948','#FFE18B','#5277A2'], reseaux: { ig:'#3E1948', tt:'#5277A2', li:'#85834A', li_dov:'#B8860B' } },
   bordeaux: { nom: 'Bordeaux et bleu', accent: '#583432', jours: '#CBD9E7', vignette: ['#EFE1CE','#583432','#CBD9E7','#FFFDFA'], reseaux: { ig:'#583432', tt:'#7296B0', li:'#B08968', li_dov:'#C08A7C' } },
-  aqua:     { nom: 'Aqua et prune',    accent: '#3E1948', jours: '#85CED1', vignette: ['#85CED1','#3E1948','#FFE18B','#F4FAFA'], reseaux: { ig:'#3E1948', tt:'#3F9A9E', li:'#B98A1E', li_dov:'#9A6BA8' } }
+  aqua:     { nom: 'Aqua et prune',    accent: '#3E1948', jours: '#85CED1', vignette: ['#85CED1','#3E1948','#FFE18B','#F4FAFA'], reseaux: { ig:'#3E1948', tt:'#3F9A9E', li:'#B98A1E', li_dov:'#9A6BA8' } },
+  mono:     { nom: 'Noir, gris, blanc', accent: '#000000', jours: '#DADADA', vignette: ['#000000','#CFCFCF','#F2F2F2','#FFFFFF'], reseaux: { ig:'#000000', tt:'#8A8A8A', li:'#555555', li_dov:'#A6A6A6' } }
 };
 const STAT_COLORS = {};
 function ambianceNom(){ let t = {}; try { t = JSON.parse(localStorage.getItem('cp_theme') || '{}'); } catch {} return AMBIANCES[t['--ambiance']] ? t['--ambiance'] : 'prune'; }
