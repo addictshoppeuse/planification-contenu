@@ -952,6 +952,30 @@ body[data-view=today] .top-bar,body[data-view=today] .sidebar-wrapper,body[data-
 @media (max-width:360px){.profile-tab{padding:0 7px;font-size:12px}.top-tools{gap:4px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* ── Barre du haut plus aérée ── */
+.brand-subtitle{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.005em;line-height:1.1;color:var(--cream)}
+.top-brand{gap:14px}
+@media (min-width:769px){
+  .page-title-bar{padding:16px 32px;gap:14px 28px}
+  .view-tabs{gap:6px}
+  .vtab{min-height:60px;padding:0 14px;gap:6px;font-size:13px;line-height:1.2;justify-content:center}
+  .top-tools{gap:12px}
+  .brand-subtitle{display:block}
+}
+@media (min-width:1640px){.view-tabs{gap:12px}.vtab{padding:0 18px}}
+/* Sous 1480 px, le menu passe sur sa propre ligne au lieu de se serrer */
+@media (min-width:769px) and (max-width:1480px){
+  .page-title-bar{grid-template-columns:auto 1fr;grid-template-rows:auto auto;padding:14px 28px 12px}
+  .top-brand{grid-column:1;grid-row:1}
+  .top-tools{grid-column:2;grid-row:1;justify-content:flex-end}
+  .top-nav-wrap{grid-column:1/-1;grid-row:2}
+  .view-tabs{gap:10px}
+  .vtab{flex-direction:row;min-height:42px;padding:0 16px;gap:9px;font-size:13.5px}
+  .vtab .icon{width:18px;height:18px}
+}
+@media (min-width:769px) and (max-width:1120px){.page-title-bar{padding:14px 20px 12px}.view-tabs{gap:4px;flex-wrap:nowrap}.vtab{padding:0 10px;gap:7px;font-size:13px}}
+@media (min-width:769px) and (max-width:960px){.vtab .icon{display:none}}
+
 /* ── Posts planifiés : même violet que le prochain post, sur l'accueil, la semaine et le mois ── */
 .post-card,.home-day:not(.free),.month-post-pill[class*=st-]{--panel:color-mix(in srgb,var(--title-bg) 32%,var(--ink));background:var(--panel);color:var(--cream);border-color:var(--panel)}
 .post-card:hover,.post-card.expanded,.home-day:not(.free):hover{border-color:var(--gold)}
@@ -990,6 +1014,7 @@ body[data-view=today] .top-bar,body[data-view=today] .sidebar-wrapper,body[data-
       <img src="https://addictshoppeuse.github.io/planification-contenu/Planif2.png" alt="" onerror="this.remove()">
     </span>
     <h1 class="page-main-title">Planification de contenu</h1>
+    <div class="brand-copy"><span class="brand-subtitle">Calendrier éditorial</span></div>
   </div>
   <div class="top-nav-wrap">
     <div class="view-tabs">
