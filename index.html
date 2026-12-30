@@ -12,7 +12,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#3E1948">
 <script>try{const a=JSON.parse(localStorage.getItem('cp_theme')||'{}')['--ambiance'];if(a)document.documentElement.dataset.amb=a}catch{}</script>
-<link rel="apple-touch-icon" href="https://addictshoppeuse.github.io/planification-contenu/Planif2.png">
+<link rel="apple-touch-icon" href="https://addictshoppeuse.github.io/planification-contenu/icone.png">
+<link rel="icon" type="image/png" href="https://addictshoppeuse.github.io/planification-contenu/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Playfair+Display:wght@600;700&display=swap">
@@ -1067,9 +1068,9 @@ html[data-amb=mono] .add-note-btn{color:var(--ink)!important}
 html[data-amb=mono] .month-post-pill.st-2::before{background:#8A8A8A}
 
 /* ── Ambiance « Bordeaux profond » ── */
-html[data-amb=profond]{--page-bg:#FBF6EF;--bg:#FBF6EF;--card:#FFFDF9;--text:#3A1518;--muted:#78595A;--line:#DFCDBB;--line-dark:#C4A98F;--selected:#F3E6D6;--focus:#451419;--sidebar-bg:#FFFDF9;--sidebar-color:#3A1518;--cal-bg:#FFFDF9;--cal-color:#3A1518;--cal-accent:#451419;--week-bg:#FFFDF9;--week-color:#3A1518;--day-bg:#FFFDF9;--day-color:#3A1518;--day-header-bg:#8FB9E4;--status-a-finaliser:#DDD3CD;--status-a-finaliser-color:#3A1518;--status-a-publier:#8FB9E4;--status-a-publier-color:#3A1518;--status-publie:#F3E6D6;--status-publie-color:#3A1518;--accent:#451419;--border:#DFCDBB;--text-muted:#78595A;--title-bg:#451419;--title-color:#3A1518;
---miel:#F3E6D6;--prune:#451419;--sauge:#8FB9E4;--creme-fonce:#F6EDE1;--ink:#3A1518;--cream:#FBF6EF;--lilac:#E3CFC4;--etoile:#D29A2E;--point-publier:#8FB9E4;--idee:#F3E6D6;--idee-texte:#3A1518;--idee-btn:#451419;--idee-btn-texte:#FFFFFF}
-html[data-amb=profond] .week-btn.active,html[data-amb=profond] .idea-filter-chip.active,html[data-amb=profond] .insp-chip.active{background:#8FB9E4;border-color:#8FB9E4;color:var(--ink)}
+html[data-amb=profond]{--page-bg:#FBF6EF;--bg:#FBF6EF;--card:#FFFDF9;--text:#3A1518;--muted:#78595A;--line:#DFCDBB;--line-dark:#C4A98F;--selected:#F3E6D6;--focus:#451419;--sidebar-bg:#FFFDF9;--sidebar-color:#3A1518;--cal-bg:#FFFDF9;--cal-color:#3A1518;--cal-accent:#451419;--week-bg:#FFFDF9;--week-color:#3A1518;--day-bg:#FFFDF9;--day-color:#3A1518;--day-header-bg:#B7B679;--status-a-finaliser:#DDD3CD;--status-a-finaliser-color:#3A1518;--status-a-publier:#B7B679;--status-a-publier-color:#3A1518;--status-publie:#F3E6D6;--status-publie-color:#3A1518;--accent:#451419;--border:#DFCDBB;--text-muted:#78595A;--title-bg:#451419;--title-color:#3A1518;
+--miel:#F3E6D6;--prune:#451419;--sauge:#B7B679;--creme-fonce:#F6EDE1;--ink:#3A1518;--cream:#FBF6EF;--lilac:#E3CFC4;--etoile:#D29A2E;--point-publier:#B7B679;--idee:#F3E6D6;--idee-texte:#3A1518;--idee-btn:#451419;--idee-btn-texte:#FFFFFF}
+html[data-amb=profond] .week-btn.active,html[data-amb=profond] .idea-filter-chip.active,html[data-amb=profond] .insp-chip.active{background:#B7B679;border-color:#B7B679;color:var(--ink)}
 html[data-amb=profond] .week-btn.active .week-btn-dates{color:var(--ink);opacity:1}
 html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
 
@@ -1745,7 +1746,7 @@ const AMBIANCES = {
   bordeaux: { nom: 'Bordeaux et bleu', accent: '#583432', jours: '#CBD9E7', vignette: ['#EFE1CE','#583432','#CBD9E7','#FFFDFA'], reseaux: { ig:'#583432', tt:'#7296B0', li:'#B08968', li_dov:'#C08A7C' } },
   aqua:     { nom: 'Aqua et prune',    accent: '#3E1948', jours: '#85CED1', vignette: ['#85CED1','#3E1948','#FFE18B','#F4FAFA'], reseaux: { ig:'#3E1948', tt:'#3F9A9E', li:'#B98A1E', li_dov:'#9A6BA8' } },
   mono:     { nom: 'Noir, gris, blanc', accent: '#000000', jours: '#DADADA', vignette: ['#000000','#CFCFCF','#F2F2F2','#FFFFFF'], reseaux: { ig:'#000000', tt:'#8A8A8A', li:'#555555', li_dov:'#A6A6A6' } },
-  profond:  { nom: 'Bordeaux profond', accent: '#451419', jours: '#8FB9E4', vignette: ['#451419','#8FB9E4','#F3E6D6','#FFFDF9'], reseaux: { ig:'#451419', tt:'#5E93C9', li:'#D29A2E', li_dov:'#78595A' } }
+  profond:  { nom: 'Bordeaux profond', accent: '#451419', jours: '#B7B679', vignette: ['#451419','#B7B679','#F3E6D6','#FFFDF9'], reseaux: { ig:'#451419', tt:'#8C8B4E', li:'#D29A2E', li_dov:'#78595A' } }
 };
 const STAT_COLORS = {};
 function ambianceNom(){ let t = {}; try { t = JSON.parse(localStorage.getItem('cp_theme') || '{}'); } catch {} const a = t['--ambiance']; return AMBIANCES[a] ? a : a ? 'profond' : 'prune'; }
