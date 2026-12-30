@@ -1129,6 +1129,13 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
   #clientOverlay .modal-footer{flex-wrap:wrap}
   .cl-actions{width:100%}.cl-actions>*,#clientOverlay .modal-footer>button{flex:1;justify-content:center}
 }
+.sp-close:hover{background:color-mix(in srgb,var(--miel) 65%,var(--day-bg));color:var(--day-color)}
+/* iPhone, ouvert depuis l’écran d’accueil : la barre commence sous l’heure et la batterie */
+.page-title-bar{padding-top:env(safe-area-inset-top)}
+@media (max-width:768px){
+  .page-title-bar{padding-top:calc(env(safe-area-inset-top) + 9px)}
+  html{background:color-mix(in srgb,var(--title-bg) 32%,var(--ink))}
+}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
