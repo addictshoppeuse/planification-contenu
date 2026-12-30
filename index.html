@@ -952,29 +952,40 @@ body[data-view=today] .top-bar,body[data-view=today] .sidebar-wrapper,body[data-
 @media (max-width:360px){.profile-tab{padding:0 7px;font-size:12px}.top-tools{gap:4px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* ── Barre du haut plus aérée ── */
-.brand-subtitle{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.005em;line-height:1.1;color:var(--cream)}
-.top-brand{gap:14px}
+/* ── Barre du haut : une seule ligne, peu de cadres ── */
+.brand-subtitle{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.005em;line-height:1.1;color:var(--cream)}
 @media (min-width:769px){
-  .page-title-bar{padding:16px 32px;gap:14px 28px}
-  .view-tabs{gap:6px}
-  .vtab{min-height:60px;padding:0 14px;gap:6px;font-size:13px;line-height:1.2;justify-content:center}
-  .top-tools{gap:12px}
+  .page-title-bar{grid-template-columns:auto 1fr auto;grid-template-rows:auto;gap:24px;min-height:80px;padding:0 28px}
+  .top-brand{grid-column:1;grid-row:1;gap:13px;padding:0}
+  .top-nav-wrap{grid-column:2;grid-row:1}
+  .top-tools{grid-column:3;grid-row:1;justify-content:flex-end;gap:8px;min-width:max-content}
   .brand-subtitle{display:block}
+  .view-tabs{flex-wrap:nowrap;gap:4px}
+  .vtab{position:relative;flex-direction:column;justify-content:center;min-height:80px;padding:0 12px;gap:7px;border-radius:0;font-size:12.5px;line-height:1.2}
+  .vtab .icon{width:20px;height:20px}
+  .vtab:hover,.vtab.active{background:none}
+  .vtab.active::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--gold)}
+  .profile-tabs-bar{border-color:transparent}
+  .sync-btn,.top-tools .top-icon-btn{background:transparent;border-color:transparent}
+  .sync-btn:hover,.top-tools .top-icon-btn:hover{background:rgba(255,255,255,.1)}
+  .sync-btn[data-state=err],.sync-btn[data-state=off]{background:#FFE3E0;color:#7C1D18}
 }
-@media (min-width:1640px){.view-tabs{gap:12px}.vtab{padding:0 18px}}
-/* Sous 1480 px, le menu passe sur sa propre ligne au lieu de se serrer */
+@media (min-width:1600px){.page-title-bar{grid-template-columns:1fr auto 1fr}.view-tabs{gap:10px}.vtab{padding:0 16px;font-size:13px}.vtab.active::after{left:16px;right:16px}}
+/* Synchro : le point suffit quand tout va bien, le texte s'affiche s'il faut agir */
 @media (min-width:769px) and (max-width:1480px){
-  .page-title-bar{grid-template-columns:auto 1fr;grid-template-rows:auto auto;padding:14px 28px 12px}
-  .top-brand{grid-column:1;grid-row:1}
-  .top-tools{grid-column:2;grid-row:1;justify-content:flex-end}
-  .top-nav-wrap{grid-column:1/-1;grid-row:2}
-  .view-tabs{gap:10px}
-  .vtab{flex-direction:row;min-height:42px;padding:0 16px;gap:9px;font-size:13.5px}
-  .vtab .icon{width:18px;height:18px}
+  .sync-btn:not([data-state=err]):not([data-state=off]){width:42px;padding:0;justify-content:center}
+  .sync-btn:not([data-state=err]):not([data-state=off]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sync-btn i{width:10px;height:10px}
 }
-@media (min-width:769px) and (max-width:1120px){.page-title-bar{padding:14px 20px 12px}.view-tabs{gap:4px;flex-wrap:nowrap}.vtab{padding:0 10px;gap:7px;font-size:13px}}
-@media (min-width:769px) and (max-width:960px){.vtab .icon{display:none}}
+@media (min-width:769px) and (max-width:1240px){.top-tools .sync-btn[data-state]{width:42px;padding:0;justify-content:center}.top-tools .sync-btn[data-state] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (min-width:769px) and (max-width:1180px){
+  .page-title-bar{gap:14px;padding:0 18px}.view-tabs{gap:0}.vtab{padding:0 9px}.vtab.active::after{left:9px;right:9px}
+  .brand-copy{display:none}
+}
+@media (min-width:769px) and (max-width:940px){
+  .page-title-bar{gap:8px;padding:0 12px}.vtab{padding:0 6px;font-size:11.5px}.vtab.active::after{left:6px;right:6px}.vtab .icon{display:block}
+  .top-tools{gap:2px}.profile-tab{padding:0 7px;font-size:12px}
+}
 
 /* ── Posts planifiés : même violet que le prochain post, sur l'accueil, la semaine et le mois ── */
 .post-card,.home-day:not(.free),.month-post-pill[class*=st-]{--panel:color-mix(in srgb,var(--title-bg) 32%,var(--ink));background:var(--panel);color:var(--cream);border-color:var(--panel)}
