@@ -1041,8 +1041,8 @@ body[data-view=today] .top-bar,body[data-view=today] .sidebar-wrapper,body[data-
 .home-idea .home-btn:hover{background:color-mix(in srgb,var(--idee-texte) 12%,transparent)}
 .home-idea .home-btn.primary,.home-idea .home-btn.primary:hover{background:var(--idee-btn);border-color:var(--idee-btn);color:var(--idee-btn-texte)}
 [class*=isrc-]{background:var(--creme-fonce)!important;color:var(--ink)!important}
-.amb-choix{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.amb-btn{display:grid;gap:8px;padding:10px;border:2px solid var(--border);border-radius:10px;background:var(--day-bg);color:var(--day-color);font-size:13px;font-weight:600;text-align:left}
+.amb-choix{display:grid;gap:8px}
+.amb-btn{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px;padding:10px;border:2px solid var(--border);border-radius:10px;background:var(--day-bg);color:var(--day-color);font-size:13px;font-weight:600;text-align:left}
 .amb-btn:hover{border-color:var(--line-dark)}
 .amb-btn[aria-pressed=true]{border-color:var(--accent)}
 .amb-btn span{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--border)}
@@ -1051,6 +1051,11 @@ body[data-view=today] .top-bar,body[data-view=today] .sidebar-wrapper,body[data-
 /* ── Ambiance « Bordeaux et bleu » (l'ambiance « Crème et prune » est dans :root) ── */
 html[data-amb=bordeaux]{--page-bg:#EFE1CE;--bg:#EFE1CE;--card:#FFFDFA;--text:#3A1F1E;--muted:#6A4E4A;--line:#DDCDB6;--line-dark:#C4AE93;--selected:#F6EEE1;--focus:#583432;--sidebar-bg:#F6EEE1;--sidebar-color:#3A1F1E;--cal-bg:#FFFDFA;--cal-color:#3A1F1E;--cal-accent:#583432;--week-bg:#FFFDFA;--week-color:#3A1F1E;--day-bg:#FFFDFA;--day-color:#3A1F1E;--day-header-bg:#CBD9E7;--status-a-finaliser:#8A5450;--status-a-finaliser-color:#FFFFFF;--status-a-publier:#EFE1CE;--status-a-publier-color:#3A1F1E;--status-publie:#CBD9E7;--status-publie-color:#3A1F1E;--accent:#583432;--border:#DDCDB6;--text-muted:#6A4E4A;--title-bg:#583432;--title-color:#3A1F1E;
 --miel:#CBD9E7;--prune:#583432;--sauge:#CBD9E7;--creme-fonce:#F6EEE1;--ink:#3A1F1E;--cream:#FBF3E8;--lilac:#E6D3C5;--etoile:#8A5450;--point-publier:#EFE1CE;--idee:#CBD9E7;--idee-texte:#583432;--idee-btn:#583432;--idee-btn-texte:#FFFFFF}
+
+/* ── Ambiance « Aqua et prune » : PANTONE 14-4812 Aqua Splash ── */
+html[data-amb=aqua]{--page-bg:#F4FAFA;--bg:#F4FAFA;--card:#FFFFFF;--text:#2E1236;--muted:#5B4A66;--line:#CFE4E5;--line-dark:#9FC7C9;--selected:#E3F3F3;--focus:#3E1948;--sidebar-bg:#E3F3F3;--sidebar-color:#2E1236;--cal-bg:#FFFFFF;--cal-color:#2E1236;--cal-accent:#3E1948;--week-bg:#FFFFFF;--week-color:#2E1236;--day-bg:#FFFFFF;--day-color:#2E1236;--day-header-bg:#85CED1;--status-a-finaliser:#7A4A88;--status-a-finaliser-color:#FFFFFF;--status-a-publier:#85CED1;--status-a-publier-color:#2E1236;--status-publie:#FFE18B;--status-publie-color:#2E1236;--accent:#3E1948;--border:#CFE4E5;--text-muted:#5B4A66;--title-bg:#3E1948;--title-color:#2E1236;
+--miel:#85CED1;--prune:#3E1948;--sauge:#FFE18B;--creme-fonce:#E3F3F3;--ink:#2E1236;--cream:#EFF9F9;--lilac:#D8CBE2;--etoile:#8A6410;--point-publier:#85CED1;--idee:#85CED1;--idee-texte:#2E1236;--idee-btn:#3E1948;--idee-btn-texte:#FFFFFF}
+html[data-amb=aqua] .week-btn.active .week-btn-dates{color:var(--ink);opacity:1}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -1701,7 +1706,8 @@ let modalStatus=0;
 // ── AMBIANCES ── le choix est rangé avec le thème, il suit donc la synchronisation
 const AMBIANCES = {
   prune:    { nom: 'Crème et prune',   accent: '#3E1948', jours: '#5277A2', vignette: ['#FBF6EA','#3E1948','#FFE18B','#5277A2'], reseaux: { ig:'#3E1948', tt:'#5277A2', li:'#85834A', li_dov:'#B8860B' } },
-  bordeaux: { nom: 'Bordeaux et bleu', accent: '#583432', jours: '#CBD9E7', vignette: ['#EFE1CE','#583432','#CBD9E7','#FFFDFA'], reseaux: { ig:'#583432', tt:'#7296B0', li:'#B08968', li_dov:'#C08A7C' } }
+  bordeaux: { nom: 'Bordeaux et bleu', accent: '#583432', jours: '#CBD9E7', vignette: ['#EFE1CE','#583432','#CBD9E7','#FFFDFA'], reseaux: { ig:'#583432', tt:'#7296B0', li:'#B08968', li_dov:'#C08A7C' } },
+  aqua:     { nom: 'Aqua et prune',    accent: '#3E1948', jours: '#85CED1', vignette: ['#85CED1','#3E1948','#FFE18B','#F4FAFA'], reseaux: { ig:'#3E1948', tt:'#3F9A9E', li:'#B98A1E', li_dov:'#9A6BA8' } }
 };
 const STAT_COLORS = {};
 function ambianceNom(){ let t = {}; try { t = JSON.parse(localStorage.getItem('cp_theme') || '{}'); } catch {} return AMBIANCES[t['--ambiance']] ? t['--ambiance'] : 'prune'; }
