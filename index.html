@@ -10,8 +10,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Planification">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#6d4fa3">
+<meta name="theme-color" content="#2D1B4E">
 <link rel="apple-touch-icon" href="https://addictshoppeuse.github.io/planification-contenu/Planif2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Playfair+Display:wght@600;700&display=swap">
 <title>Planification de Contenu – Dovozo & Influenceuse</title>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -20,47 +23,47 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
   /* Jetons du CRM Dovozo clients */
-  --page-bg: #f7f8fa;
+  --page-bg: #F7F4FC;
   --card: #ffffff;
   --text: #171a21;
   --muted: #657083;
   --line: #e3e6eb;
   --line-dark: #d5d9e0;
-  --selected: #f7f0fb;
-  --focus: #6d4fa3;
+  --selected: #EFE7FB;
+  --focus: #7B4FBF;
   --radius: 12px;
   --danger: #9a2525;
-  --font: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font: "DM Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --topbar-h: 76px;
 
   /* Variables personnalisables (panneau « Personnaliser ») */
-  --bg: #f7f8fa;
+  --bg: #F7F4FC;
   --sidebar-bg: #ffffff;
   --sidebar-font: var(--font);
   --sidebar-color: #171a21;
   --cal-bg: #ffffff;
   --cal-font: var(--font);
   --cal-color: #171a21;
-  --cal-accent: #6d4fa3;
+  --cal-accent: #7B4FBF;
   --week-bg: #ffffff;
   --week-font: var(--font);
   --week-color: #171a21;
   --day-bg: #ffffff;
   --day-font: var(--font);
   --day-color: #171a21;
-  --day-header-bg: #f7f0fb;
+  --day-header-bg: #EFE7FB;
   --status-a-finaliser: #fff0df;
   --status-a-finaliser-color: #8c4400;
   --status-a-publier: #f3e5f5;
   --status-a-publier-color: #4a235a;
   --status-publie: #eaf3ef;
   --status-publie-color: #346654;
-  --accent: #6d4fa3;
+  --accent: #7B4FBF;
   --accent-text: #ffffff;
   --border: #e3e6eb;
   --text-muted: #657083;
   --shadow: 0 1px 3px rgba(20,26,38,.04), 0 8px 30px rgba(20,26,38,.035);
-  --title-bg: #6d4fa3;
+  --title-bg: #7B4FBF;
   --title-color: #171a21;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -700,25 +703,6 @@ svg.icon{display:block}
 .month-more{font-size:11px;color:var(--text-muted);font-style:italic;padding:1px 4px}
 
 /* TODAY VIEW */
-.today-view{display:flex;flex-direction:column;gap:16px;width:100%}
-.today-profile-section{background:var(--day-bg);border:1px solid var(--border);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
-.today-profile-title{font-size:20px;font-weight:750;letter-spacing:-.025em;font-family:var(--week-font);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--accent)}
-.today-cards-grid{display:flex;flex-direction:column;gap:14px}
-.today-post-card{display:flex;gap:14px;background:#fafbfc;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:box-shadow .15s,border-color .15s}
-.today-post-card:hover{box-shadow:0 8px 22px rgba(20,26,38,.10);border-color:#c9cdd5}
-.today-post-img{width:160px;min-width:160px;height:auto;min-height:120px;background:#f2f3f5;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;position:relative}
-.today-post-img img{display:block;width:100%;height:auto;max-height:320px;object-fit:contain}
-.today-post-img-placeholder{font-size:13px;color:var(--text-muted);text-align:center;padding:10px}
-.today-post-img-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:1px solid var(--border);border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;z-index:5;color:var(--text)}
-.today-post-img-nav.left{left:5px}.today-post-img-nav.right{right:5px}
-.today-post-img-count{position:absolute;bottom:5px;right:6px;font-size:10px;font-weight:700;background:rgba(23,26,33,.55);color:#fff;padding:2px 7px;border-radius:999px}
-.today-post-content{flex:1;padding:14px 14px 14px 0;display:flex;flex-direction:column;gap:6px;min-width:0}
-.today-post-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.today-post-time-badge{font-size:12px;font-weight:750;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,#fff 90%);padding:3px 9px;border-radius:999px}
-.today-post-title-main{font-size:15px;font-weight:750;line-height:1.3;color:var(--day-color)}
-.today-post-desc{font-size:13px;color:var(--text-muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.today-post-tags{font-size:12px;font-weight:600;color:var(--accent)}
-.today-empty{font-size:13px;color:var(--text-muted);text-align:center;padding:24px}
 
 /* QUICK NOTE */
 .quick-note-card{background:#fff4e1;border:1px solid #f6ddaf;border-radius:8px;padding:9px 11px;margin-bottom:6px;font-size:12px;color:#704613;cursor:pointer;transition:box-shadow .15s;position:relative;line-height:1.45}
@@ -794,10 +778,6 @@ svg.icon{display:block}
 .st-tile .d{font-size:12px;color:var(--text-muted);line-height:1.4}
 .st-ph{font-size:13px;font-weight:750;margin:14px 0 8px;color:var(--day-color)}
 .st-stale{color:#a33;font-weight:650}
-/* Navigation : icônes seules (le nom reste visible au survol grâce à l'attribut title) */
-.vtab .nav-label{display:none!important}
-.vtab{padding:0 12px!important;gap:0!important}
-
 /* ── Défilement propre : en-têtes de jour fixes, cartes qui passent dessous ── */
 .scroll-area{scrollbar-width:thin;scrollbar-color:var(--border) transparent;scrollbar-gutter:stable;background:var(--bg)}
 .scroll-area::-webkit-scrollbar{width:8px;height:8px}
@@ -841,6 +821,159 @@ svg.icon{display:block}
 
 /* ── Idées liées aux posts ── */
 .idea-link{font-size:12px;color:var(--text-muted);margin-bottom:6px}
+
+/* ═══════════════ IDENTITÉ SULABOOKS : violet dominant, doré en accent ═══════════════ */
+:root{--night:#2D1B4E;--ink:#1C1028;--gold:#D4AF37;--gold-soft:#E8CC6A;--cream:#F3ECFC;--lilac:#CDBDE6;--serif:"Playfair Display",Georgia,serif}
+::selection{background:var(--gold);color:var(--ink)}
+.page-title-bar{background:color-mix(in srgb,var(--title-bg) 32%,var(--ink));border-bottom:0;box-shadow:0 6px 20px rgba(28,16,40,.18)}
+.page-main-title{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;color:var(--cream)}
+.brand-subtitle{color:var(--lilac)}
+.page-title-bar *:focus-visible,.bottom-nav *:focus-visible,.home-next *:focus-visible{outline-color:var(--gold-soft)}
+.view-tabs{background:none;border:0;box-shadow:none;gap:2px;padding:0}
+.vtab{flex-direction:column;gap:4px;min-height:50px;padding:0 13px;border-radius:10px;color:var(--lilac);font-size:12px;font-weight:600}
+.vtab .icon{width:20px;height:20px}
+.vtab:hover{background:rgba(255,255,255,.08);color:#fff}
+.vtab.active{color:var(--gold-soft);background:rgba(255,255,255,.1);box-shadow:none}
+.profile-tabs-bar,.top-icon-btn,.sync-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);box-shadow:none;color:var(--cream)}
+.profile-tab{color:var(--lilac);font-size:13px}
+.profile-tab:not(.active-inf):not(.active-dov):hover{background:rgba(255,255,255,.08);color:#fff}
+.profile-tab.active-inf,.profile-tab.active-dov{color:var(--ink);background:var(--cream);box-shadow:none}
+.top-icon-btn:hover,.sync-btn:hover{background:rgba(255,255,255,.18);color:#fff}
+.quick-add-btn{background:var(--gold);color:var(--ink);box-shadow:none;border-radius:12px}
+.quick-add-btn:hover{background:var(--gold-soft);transform:none}
+.quick-add-btn svg{width:20px;height:20px}
+.sync-btn{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 12px;border-radius:12px;font-size:13px;font-weight:600;white-space:nowrap}
+.sync-btn i{width:8px;height:8px;border-radius:50%;background:var(--lilac);flex:none}
+.sync-btn[data-state=ok] i{background:#7FD6A8}
+.sync-btn[data-state=wait] i,.sync-btn[data-state=run] i{background:var(--gold-soft)}
+.sync-btn[data-state=err],.sync-btn[data-state=off]{background:#FFE3E0;color:#7C1D18;border-color:#FFE3E0}
+.sync-btn[data-state=err] i,.sync-btn[data-state=off] i{background:#B3261E}
+.main-title,.sp-title,.modal-header h3,.today-big,.home h2,.home h3{font-variant-numeric:lining-nums;font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
+.data-tools{display:grid;gap:8px}
+.data-tools .settings-btn{display:inline-flex!important;width:100%;min-height:40px}
+.data-tools p{font-size:12px;line-height:1.45;color:var(--text-muted)}
+body:not([data-view=week]):not([data-view=month]) .filter-bar{display:none}
+body[data-view=today] .top-bar,body[data-view=today] .sidebar-wrapper,body[data-view=today] .sidebar:not(.open){display:none}
+.bottom-nav{display:none}
+
+/* ── ACCUEIL ── */
+.home{width:100%;max-width:1240px;margin:0 auto;padding:10px 0 32px;color:var(--day-color)}
+.home h2{font-family:var(--serif);font-size:32px;font-weight:700;letter-spacing:-.015em;line-height:1.15;text-wrap:balance}
+.home h3{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.25}
+.home-sub{margin-top:6px;font-size:15px;color:var(--text-muted);line-height:1.5}
+.home-top{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:36px;margin-top:24px;align-items:start}
+.home-next{display:flex;min-height:240px;border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--title-bg) 32%,var(--ink));color:var(--cream)}
+.home-cover{flex:0 0 40%;min-width:0;background:var(--ink)}
+.home-cover img{display:block;width:100%;height:100%;max-height:440px;object-fit:cover}
+.home-next-text{flex:1;min-width:0;padding:28px;display:flex;flex-direction:column;gap:12px}
+.home-when{font-size:15px;font-weight:600;color:var(--gold-soft)}
+.home-next h3{font-size:28px;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
+.home-next p{font-size:14px;line-height:1.55;color:var(--lilac);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.home-meta{font-size:13px;color:var(--lilac)}
+.home-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.home-btn{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line-dark);background:var(--day-bg);color:var(--day-color);font-size:14px;font-weight:600;transition:background .15s,border-color .15s}
+.home-btn:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,#fff)}
+.home-next .home-btn{background:transparent;border-color:rgba(255,255,255,.3);color:var(--cream)}
+.home-next .home-btn:hover{background:rgba(255,255,255,.1)}
+.home-next .home-btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.home-next .home-btn.gold:hover{background:var(--gold-soft)}
+.home-list{list-style:none;margin-top:10px}
+.home-list li{border-top:1px solid var(--border)}
+.home-list li:first-child{border-top:0}
+.home-task{display:flex;align-items:flex-start;gap:12px;width:100%;padding:12px 0;border:0;background:none;color:inherit;text-align:left;font-size:14px;line-height:1.4;cursor:pointer}
+.home-task:hover b{color:var(--accent)}
+.home-task b{display:block;font-weight:600}
+.home-task small{display:block;font-size:12.5px;color:var(--text-muted);margin-top:2px}
+.home-task input{appearance:none;width:20px;height:20px;margin-top:1px;border:1.5px solid var(--accent);border-radius:6px;flex:none;cursor:pointer;background:var(--day-bg)}
+.home-task input:hover{background:color-mix(in srgb,var(--accent) 18%,#fff)}
+.home-task svg{width:20px;height:20px;margin-top:1px;flex:none;color:var(--accent)}
+.home-empty{margin-top:10px;font-size:14px;line-height:1.5;color:var(--text-muted)}
+.home-sec{margin-top:40px}
+.home-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.home-sec-head span{font-size:14px;color:var(--text-muted)}
+.home-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:14px}
+.home-day{position:relative;display:flex;flex-direction:column;gap:6px;min-height:112px;padding:9px 10px;border:1px solid var(--border);border-radius:10px;background:var(--day-bg);color:var(--day-color);text-align:left;overflow:hidden;transition:border-color .15s,background .15s}
+.home-day:hover{border-color:var(--accent)}
+.home-day.free{background:transparent;border-style:dashed;border-color:#C3B5DA}
+.home-day.free:hover{background:color-mix(in srgb,var(--accent) 6%,#fff)}
+.home-day.now{border:2px solid var(--accent);padding:8px 9px}
+.home-day-d{font-size:12.5px;color:var(--text-muted)}
+.home-day-d b{color:var(--day-color);font-size:15px;font-variant-numeric:tabular-nums}
+.home-day-t{font-size:12.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.home-day-n{font-size:12px;color:var(--text-muted);margin-top:auto}
+.home-day.free svg{width:18px;height:18px;margin-top:auto;color:var(--accent)}
+.home-idea{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:end;margin-top:14px;padding:22px 24px;border-radius:14px;background:color-mix(in srgb,var(--accent) 11%,#fff)}
+.home-idea p{font-size:14px;line-height:1.55;max-width:68ch;color:color-mix(in srgb,var(--accent) 35%,var(--day-color));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.home-idea .home-acts{margin:0;padding:0}
+.home-idea .home-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.home-idea .home-btn.primary:hover{filter:brightness(.92)}
+.home-other{margin-top:28px;font-size:14px;color:var(--text-muted)}
+.home-other button{border:0;background:none;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
+
+@media (max-width:1250px){.vtab{flex-direction:row;gap:8px;min-height:40px}.vtab .icon{width:18px;height:18px}}
+@media (max-width:980px){.home-top{grid-template-columns:1fr;gap:32px}}
+@media (max-width:860px){.vtab .nav-label{display:inline}}
+@media (max-width:860px) and (min-width:769px){.page-title-bar{grid-template-columns:auto 1fr;grid-template-rows:auto auto}.top-tools{grid-column:2;justify-content:flex-end}.top-nav-wrap{grid-column:1/-1;grid-row:2}.vtab{padding:0 8px;font-size:11.5px}.vtab .icon{display:none}}
+@media (max-width:768px){
+  .page-title-bar{grid-template-columns:auto 1fr;grid-template-rows:auto}
+  .top-tools{grid-column:2;justify-content:flex-end}
+  .top-nav-wrap{display:none}
+  .top-icon-btn,.quick-add-btn{width:40px;min-width:40px;height:40px}
+  .sync-btn{width:40px;height:40px;padding:0;justify-content:center}
+  .sync-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sync-btn i{width:12px;height:12px}
+  .app{height:calc(100dvh - var(--topbar-h) - 60px - env(safe-area-inset-bottom))}
+  .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:150;padding-bottom:env(safe-area-inset-bottom);background:var(--day-bg);border-top:1px solid var(--border)}
+  .bottom-nav button{height:60px;border:0;background:none;color:var(--text-muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600}
+  .bottom-nav svg{width:22px;height:22px}
+  .bottom-nav button.active{color:var(--accent)}
+  .more-menu{position:fixed;right:8px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:151;min-width:210px;padding:6px;background:var(--day-bg);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 32px rgba(28,16,40,.22)}
+  .more-menu button{display:block;width:100%;min-height:46px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--day-color);text-align:left;font-size:15px;font-weight:600}
+  .more-menu button:hover{background:color-mix(in srgb,var(--accent) 9%,#fff)}
+  #syncStatus{bottom:calc(72px + env(safe-area-inset-bottom))!important}
+  #notifBanner{bottom:calc(72px + env(safe-area-inset-bottom))}
+  #duePanel{margin:12px 10px 0}
+  .scroll-area{padding:0 14px 14px}
+  .home{padding-top:0}
+  .home h2{font-size:27px}
+  .home-next{flex-direction:column;min-height:0}
+  .home-cover{flex:none}
+  .home-cover img{height:300px}
+  .home-next-text{padding:20px}
+  .home-next h3{font-size:24px}
+  .home-days{gap:5px}
+  .home-day{min-height:78px;padding:6px 4px;align-items:center;text-align:center}
+  .home-day.now{padding:5px 3px}
+  .home-day-d span{display:block;font-size:11px}
+  .home-day-t{display:none}
+  .home-day-n{font-size:11px}
+  .home-idea{grid-template-columns:1fr;gap:14px;padding:18px}
+}
+@media (min-width:769px){.more-menu{display:none}}
+@media (max-width:360px){.profile-tab{padding:0 7px;font-size:12px}.top-tools{gap:4px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── Posts planifiés : même violet que le prochain post, sur l'accueil, la semaine et le mois ── */
+.post-card,.home-day:not(.free),.month-post-pill[class*=st-]{--panel:color-mix(in srgb,var(--title-bg) 32%,var(--ink));background:var(--panel);color:var(--cream);border-color:var(--panel)}
+.post-card:hover,.post-card.expanded,.home-day:not(.free):hover{border-color:var(--gold)}
+.home-day:not(.free):hover{background:color-mix(in srgb,var(--title-bg) 48%,var(--ink))}
+.home-day:not(.free).now{border-color:var(--gold)}
+.home-day:not(.free) .home-day-d,.home-day:not(.free) .home-day-n{color:var(--lilac)}
+.home-day:not(.free) .home-day-d b{color:var(--gold-soft)}
+.post-card .pc-img{background:var(--ink)}
+.post-card .pc-title{color:var(--cream);font-size:14px}
+.post-card .pc-desc{color:var(--lilac);font-size:12px}
+.post-card .pc-no-img,.post-card .todo-row.done span{color:var(--lilac)}
+.post-card .pc-tags{color:var(--lilac);font-size:11px}
+.post-card .pc-time,.post-card .pc-url,.post-card .pc-url a{color:var(--gold-soft)}
+.post-card .pc-url{font-size:12px}
+.post-card .todo-row{font-size:12px}
+.post-card .todo-cb{background:transparent;border-color:var(--lilac)}
+.post-card .todo-cb.chk{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.post-card *:focus-visible,.home-day:not(.free):focus-visible{outline-color:var(--gold)}
+.month-post-pill[class*=st-]::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;vertical-align:1px;background:var(--gold)}
+.month-post-pill.st-0::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--gold-soft)}
+.month-post-pill.st-2::before{background:#7FD6A8}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -864,23 +997,24 @@ svg.icon{display:block}
   </div>
   <div class="top-nav-wrap">
     <div class="view-tabs">
-      <button class="vtab" onclick="setView('today',this)" title="Aujourd'hui"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg><span class="nav-label">Aujourd'hui</span></button>
-      <button class="vtab active" onclick="setView('week',this)" title="Semaine"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 10v11M15 10v11"/></svg><span class="nav-label">Semaine</span></button>
-      <button class="vtab" onclick="setView('month',this)" title="Mois"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="nav-label">Mois</span></button>
-      <button class="vtab" onclick="setView('recap',this)" title="Récap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span class="nav-label">Récap</span></button>
-      <button class="vtab" onclick="setView('ideas',this)" title="Idées"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span class="nav-label">Idées</span></button>
-      <button class="vtab" id="vtabFiches" onclick="setView('fiches',this)" style="display:none" title="Fiches"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V4.5M20 18v4H6.5a2.5 2.5 0 0 1 0-5"/></svg><span class="nav-label">Fiches</span></button>
-      <button class="vtab" onclick="setView('inspirations',this)" title="Inspirations"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg><span class="nav-label">Inspirations</span></button>
-      <button class="vtab" onclick="setView('stats',this)" title="Suivi des comptes"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span class="nav-label">Suivi</span></button>
+      <button class="vtab" data-view="today" onclick="goView('today')" title="Accueil"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span class="nav-label">Accueil</span></button>
+      <button class="vtab active" data-view="week" onclick="goView('week')" title="Semaine"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 10v11M15 10v11"/></svg><span class="nav-label">Semaine</span></button>
+      <button class="vtab" data-view="month" onclick="goView('month')" title="Mois"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="nav-label">Mois</span></button>
+      <button class="vtab" data-view="recap" onclick="goView('recap')" title="Récap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span class="nav-label">Récap</span></button>
+      <button class="vtab" data-view="ideas" onclick="goView('ideas')" title="Idées"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span class="nav-label">Idées</span></button>
+      <button class="vtab" id="vtabFiches" data-view="fiches" onclick="goView('fiches')" style="display:none" title="Fiches"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V4.5M20 18v4H6.5a2.5 2.5 0 0 1 0-5"/></svg><span class="nav-label">Fiches</span></button>
+      <button class="vtab" data-view="inspirations" onclick="goView('inspirations')" title="Inspirations"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg><span class="nav-label">Inspirations</span></button>
+      <button class="vtab" data-view="stats" onclick="goView('stats')" title="Suivi des comptes"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span class="nav-label">Suivi</span></button>
     </div>
   </div>
   <div class="top-tools">
     <div class="profile-tabs-bar">
-      <button class="profile-tab active-inf" id="tabInf" onclick="switchProfile('influenceuse')" title="Addictshoppeuse / Sulabooks">🌸 <span class="nav-label">Addictshoppeuse / Sulabooks</span></button>
-      <button class="profile-tab" id="tabDov" onclick="switchProfile('dovozo')" title="Dovozo">💼 <span class="nav-label">Dovozo</span></button>
+      <button class="profile-tab active-inf" id="tabInf" onclick="switchProfile('influenceuse')" title="Addictshoppeuse / Sulabooks">Sulabooks</button>
+      <button class="profile-tab" id="tabDov" onclick="switchProfile('dovozo')" title="Dovozo">Dovozo</button>
     </div>
-    <button type="button" class="top-icon-btn" onclick="openSettings()" title="Personnaliser" aria-label="Personnaliser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9.5 3-.6 2.4-2 .9-2.2-.7-2.5 4.3 1.7 1.7v2.3l-1.7 1.7 2.5 4.3 2.2-.7 2 .9.6 2.4h5l.6-2.4 2-.9 2.2.7 2.5-4.3-1.7-1.7v-2.3l1.7-1.7-2.5-4.3-2.2.7-2-.9L14.5 3z"/><circle cx="12" cy="12" r="3"/></svg></button>
-    <button type="button" class="quick-add-btn" onclick="openPostModal(fmtDate(new Date()))" title="Nouveau post (aujourd'hui)" aria-label="Nouveau post">+</button>
+    <button type="button" class="sync-btn" id="syncBtn" onclick="forceSyncNow()" title="Synchroniser maintenant avec tes autres appareils"><i></i><span aria-live="polite">Synchro</span></button>
+    <button type="button" class="top-icon-btn" onclick="openSettings()" title="Réglages" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9.5 3-.6 2.4-2 .9-2.2-.7-2.5 4.3 1.7 1.7v2.3l-1.7 1.7 2.5 4.3 2.2-.7 2 .9.6 2.4h5l.6-2.4 2-.9 2.2.7 2.5-4.3-1.7-1.7v-2.3l1.7-1.7-2.5-4.3-2.2.7-2-.9L14.5 3z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button type="button" class="quick-add-btn" onclick="openPostModal(fmtDate(new Date()))" title="Nouveau post (aujourd'hui)" aria-label="Nouveau post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   </div>
 </div>
 <div id="dragWeekIndicator" class="drag-week-indicator"></div>
@@ -889,7 +1023,6 @@ svg.icon{display:block}
   <div class="sidebar-wrapper" id="sidebarWrapper">
   <div class="sidebar" id="sidebar">
     <button type="button" class="sidebar-close-btn" onclick="closeSidebar()">✕ Fermer</button>
-    <button type="button" class="settings-btn" style="margin:8px 12px 0;width:calc(100% - 24px)" onclick="closeSidebar();openSettings()">⚙ Personnaliser</button>
     <div class="s-block">
       <div class="s-label">Aujourd'hui</div>
       <div class="today-big" id="todayBig"></div>
@@ -934,16 +1067,6 @@ svg.icon{display:block}
             <option value="2">Publié</option>
           </select>
         </div>
-        <button class="settings-btn" onclick="testFirebase()" title="Tester la connexion et configurer le token">🔑 Token</button>
-        <button class="settings-btn" onclick="loadFromFirestore()" title="Recharger les données depuis GitHub">↺ Actualiser</button>
-        <button class="settings-btn" id="syncBtn" onclick="forceSyncNow()" title="Synchroniser maintenant avec tes autres appareils">☁ Sync</button>
-        <button class="settings-btn hide-mobile" id="autoSaveBtn" onclick="toggleAutoSave()" title="Activer la sauvegarde automatique sur disque">💾 Sauvegarde auto : OFF</button>
-        <div style="display:flex;gap:4px" class="hide-mobile">
-          <button class="settings-btn" onclick="exportData()" title="Sauvegarder mes posts dans un fichier">⬇ Export</button>
-          <button class="settings-btn" onclick="document.getElementById('importInput').click()" title="Recharger des posts depuis un fichier">⬆ Import</button>
-        </div>
-        <input type="file" id="importInput" accept=".json" style="display:none" onchange="importData(event)">
-        <span id="autoSaveStatus" style="font-size:11px;color:var(--text-muted);display:none"></span>
       </div>
     </div>
     <div class="scroll-area">
@@ -951,6 +1074,14 @@ svg.icon{display:block}
     </div>
   </div>
 </div>
+
+<nav class="bottom-nav" aria-label="Navigation">
+  <button type="button" data-view="today" onclick="goView('today')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Accueil</button>
+  <button type="button" data-view="week" onclick="goView('week')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Semaine</button>
+  <button type="button" data-view="ideas" onclick="goView('ideas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Idées</button>
+  <button type="button" data-view="stats" onclick="goView('stats')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Suivi</button>
+  <button type="button" data-view="more" id="moreBtn" aria-expanded="false" onclick="toggleMoreMenu(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>Plus</button>
+</nav>
 
 <div class="overlay" id="postOverlay">
   <div class="modal">
@@ -1069,7 +1200,18 @@ svg.icon{display:block}
 <div class="settings-overlay" id="settingsOverlay" onclick="overlayClick(event,'settingsOverlay')">
   <div class="settings-panel">
     <button class="sp-close" onclick="closeSettings()">✕ Fermer</button>
-    <div class="sp-title">Personnalisation</div>
+    <div class="sp-title">Réglages</div>
+    <div class="sp-section">
+      <div class="sp-section-title">Données et synchronisation</div>
+      <div class="data-tools">
+        <button class="settings-btn" onclick="testFirebase()">Connecter cet appareil (token)</button>
+        <button class="settings-btn" onclick="exportData()">Télécharger une sauvegarde</button>
+        <button class="settings-btn" onclick="document.getElementById('importInput').click()">Restaurer une sauvegarde</button>
+        <button class="settings-btn hide-mobile" id="autoSaveBtn" onclick="toggleAutoSave()">Sauvegarde auto sur ce PC : non</button>
+        <span id="autoSaveStatus" style="font-size:12px;color:var(--text-muted);display:none"></span>
+        <input type="file" id="importInput" accept=".json" style="display:none" onchange="importData(event)">
+      </div>
+    </div>
     
     <div class="sp-section">
       <div class="sp-section-title">📤 Envoi vers Make.com (facultatif)</div>
@@ -1339,9 +1481,9 @@ const PROFILES = {
     ],
     storageKey: 'cp_posts_inf',
     imagesKey: 'cp_images_inf',
-    accentColor: '#6d4fa3',
-    titleBg: '#6d4fa3',
-    dayHeaderBg: '#e5dfee'
+    accentColor: '#7B4FBF',
+    titleBg: '#7B4FBF',
+    dayHeaderBg: '#E9DFF8'
   },
   dovozo: {
     label: 'Dovozo',
@@ -1458,7 +1600,13 @@ function updateTodayBadge() {
 let today=new Date();today.setHours(0,0,0,0);
 let viewMonth=new Date(today.getFullYear(),today.getMonth(),1);
 let selectedWeek=getMonday(today);
-let currentView='week';
+let currentView='today';
+const HOME_DAYS = 14;
+let homeIdeaIdx = 0;
+const HICON = {
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>'
+};
 let posts=loadPosts();
 let theme=loadTheme();
 
@@ -1657,9 +1805,9 @@ function renderSettingsColors() {
     resetBtn.textContent = '↺';
     resetBtn.title = 'Réinitialiser';
     resetBtn.style.cssText = 'background:none;border:1px solid var(--border);border-radius:5px;cursor:pointer;font-size:12px;padding:2px 6px;color:var(--text-muted)';
-    const defaults = {influenceuse:'#6d4fa3', dovozo:'#4a235a'};
+    const defaults = {influenceuse:'#7B4FBF', dovozo:'#4a235a'};
     resetBtn.addEventListener('click', () => {
-      const def = defaults[pk] || '#6d4fa3';
+      const def = defaults[pk] || '#7B4FBF';
       input.value = def;
       hexLabel.textContent = def;
       PROFILES[pk].accentColor = def;
@@ -1742,7 +1890,7 @@ function renderSettingsColors() {
     const input = document.createElement('input');
     input.type = 'color';
     const existing = dayColors[dayIndex];
-    input.value = existing || '#f7f0fb';
+    input.value = existing || '#EFE7FB';
     if(!existing) input.style.opacity = '0.45';
 
     input.addEventListener('input', (e) => {
@@ -1759,7 +1907,7 @@ function renderSettingsColors() {
     resetBtn.addEventListener('click', () => {
       delete dayColors[dayIndex];
       saveDayColors();
-      input.value = '#f7f0fb';
+      input.value = '#EFE7FB';
       input.style.opacity = '0.45';
       applyDayColors();
     });
@@ -1825,17 +1973,17 @@ function applyTheme(){
   });
 }
 
-const UI_FONT="Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+const UI_FONT="'DM Sans', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 const DEFAULT_THEME={
-  '--bg':'#f7f8fa','--sidebar-bg':'#ffffff','--sidebar-font':UI_FONT,
+  '--bg':'#F7F4FC','--sidebar-bg':'#ffffff','--sidebar-font':UI_FONT,
   '--sidebar-color':'#171a21','--cal-bg':'#ffffff','--cal-font':UI_FONT,
-  '--cal-color':'#171a21','--cal-accent':'#6d4fa3','--week-font':UI_FONT,
+  '--cal-color':'#171a21','--cal-accent':'#7B4FBF','--week-font':UI_FONT,
   '--week-color':'#171a21','--day-bg':'#ffffff','--day-font':UI_FONT,
-  '--day-color':'#171a21','--day-header-bg':'#f7f0fb','--accent':'#6d4fa3',
+  '--day-color':'#171a21','--day-header-bg':'#EFE7FB','--accent':'#7B4FBF',
   '--status-a-finaliser':'#fff0df','--status-a-finaliser-color':'#8c4400',
   '--status-a-publier':'#f3e5f5','--status-a-publier-color':'#4a235a',
   '--status-publie':'#eaf3ef','--status-publie-color':'#346654',
-  '--title-bg':'#6d4fa3','--title-color':'#171a21','--border':'#e3e6eb','--text-muted':'#657083'
+  '--title-bg':'#7B4FBF','--title-color':'#171a21','--border':'#e3e6eb','--text-muted':'#657083'
 };
 function resetTheme(){
   theme={};localStorage.removeItem('cp_theme');
@@ -2311,13 +2459,6 @@ function dupPost(key,pi,e){
   renderCal();
 }
 
-function setView(v,el){
-  currentView=v;
-  document.querySelectorAll('.vtab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-  renderMain();
-}
-
 // ── VUE MOIS GRILLE ──────────────────────────────────────────────────────────
 function renderMonthGrid(strip){
   const y = viewMonth.getFullYear(), m = viewMonth.getMonth();
@@ -2420,180 +2561,6 @@ function createMonthCell(d, otherMonth){
 }
 
 // ── VUE AUJOURD'HUI ──────────────────────────────────────────────────────────
-function renderTodayView(strip) {
-  strip.style.flexDirection='column';
-  strip.style.minWidth='unset';
-  document.getElementById('mainTitle').textContent = '📅 ' + today.getDate() + ' ' + MONTHS[today.getMonth()];
-  const todayKey = fmtDate(today);
-  const wrap = document.createElement('div');
-  wrap.className = 'today-view';
-
-  let hasAny = false;
-  Object.keys(PROFILES).forEach(profileKey => {
-    const prof = PROFILES[profileKey];
-    const allPosts = loadPostsForProfile(profileKey);
-    const todayPosts = allPosts[todayKey] || [];
-    if (todayPosts.length === 0) return;
-    hasAny = true;
-
-    const section = document.createElement('div');
-    section.className = 'today-profile-section';
-    section.style.setProperty('--accent', prof.accentColor);
-
-    const title = document.createElement('div');
-    title.className = 'today-profile-title';
-    title.textContent = (profileKey==='influenceuse'?'🌸 ':'💼 ') + prof.label;
-    title.style.borderBottomColor = prof.accentColor;
-    section.appendChild(title);
-
-    const grid = document.createElement('div');
-    grid.className = 'today-cards-grid';
-
-    const sorted = [...todayPosts].sort((a,b)=>(a.time||'').localeCompare(b.time||''));
-    sorted.forEach((p, pi) => {
-      const card = document.createElement('div');
-      card.className = 'today-post-card';
-
-      const ctLabel = {reel:'🎬',story:'⭕',carrousel:'🎠',photo:'📷',video:'🎥',article:'📝'}[p.contentType]||'';
-      const stColors = ['#faeeda','#fbeaf0','#eaf3de'];
-      const stTextColors = ['#854f0b','#993556','#3b6d11'];
-      const stLabel = STATUS_LABELS[p.status||0];
-
-      // Zone image
-      const imgZone = document.createElement('div');
-      imgZone.className = 'today-post-img';
-      imgZone.id = 'today_img_' + profileKey + '_' + pi;
-      const imgs = p.images || [];
-      const hasVideo = !!p.videoUrl;
-      let imgIdx = p.imgIdx || 0;
-
-      function renderTodayImg() {
-        imgZone.innerHTML = '';
-        if (imgs.length) {
-          const im = document.createElement('img');
-          im.src = imgs[imgIdx];
-          im.alt = '';
-          imgZone.appendChild(im);
-          if (hasVideo) {
-            const pl = document.createElement('a');
-            pl.className = 'pc-play';
-            pl.href = p.videoUrl;
-            pl.target = '_blank';
-            pl.innerHTML = '▶';
-            pl.onclick = e => e.stopPropagation();
-            imgZone.appendChild(pl);
-          }
-          if (imgs.length > 1) {
-            const navL = document.createElement('button');
-            navL.className = 'today-post-img-nav left';
-            navL.textContent = '‹';
-            navL.onclick = e => { e.stopPropagation(); imgIdx=(imgIdx-1+imgs.length)%imgs.length; renderTodayImg(); };
-            const navR = document.createElement('button');
-            navR.className = 'today-post-img-nav right';
-            navR.textContent = '›';
-            navR.onclick = e => { e.stopPropagation(); imgIdx=(imgIdx+1)%imgs.length; renderTodayImg(); };
-            const cnt = document.createElement('div');
-            cnt.className = 'today-post-img-count';
-            cnt.textContent = (imgIdx+1)+'/'+imgs.length;
-            imgZone.appendChild(navL);
-            imgZone.appendChild(navR);
-            imgZone.appendChild(cnt);
-          }
-        } else if (hasVideo) {
-          imgZone.style.background = '#1c1c22';
-          const pl = document.createElement('a');
-          pl.className = 'pc-play';
-          pl.href = p.videoUrl;
-          pl.target = '_blank';
-          pl.innerHTML = '▶';
-          pl.onclick = e => e.stopPropagation();
-          const lbl = document.createElement('span');
-          lbl.className = 'pc-video-label';
-          lbl.textContent = 'Vidéo';
-          imgZone.appendChild(pl);
-          imgZone.appendChild(lbl);
-        } else {
-          const ph = document.createElement('div');
-          ph.className = 'today-post-img-placeholder';
-          ph.textContent = '📷\nAucun visuel';
-          imgZone.appendChild(ph);
-        }
-      }
-      renderTodayImg();
-      card.appendChild(imgZone);
-
-      // Contenu texte
-      const content = document.createElement('div');
-      content.className = 'today-post-content';
-
-      const top = document.createElement('div');
-      top.className = 'today-post-top';
-      if (p.time) {
-        const timeBadge = document.createElement('span');
-        timeBadge.className = 'today-post-time-badge';
-        timeBadge.style.color = prof.accentColor;
-        timeBadge.style.background = prof.accentColor + '18';
-        timeBadge.textContent = '🕐 ' + p.time;
-        top.appendChild(timeBadge);
-      }
-      const netBadge = document.createElement('span');
-      netBadge.className = 'pc-net net-' + p.network;
-      netBadge.textContent = NET_LABELS[p.network] || p.network || '';
-      top.appendChild(netBadge);
-      if (p.contentType) {
-        const ctClasses={reel:'ct-reel',story:'ct-story',carrousel:'ct-carrousel',photo:'ct-photo',video:'ct-video',article:'ct-article'};
-        const ctBadge = document.createElement('span');
-        ctBadge.className = 'ct-badge ' + (ctClasses[p.contentType]||'');
-        ctBadge.textContent = ctLabel + ' ' + (p.contentType.charAt(0).toUpperCase()+p.contentType.slice(1));
-        top.appendChild(ctBadge);
-      }
-      const stBadge = document.createElement('span');
-      stBadge.style.cssText = `font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;background:${stColors[p.status||0]};color:${stTextColors[p.status||0]}`;
-      stBadge.textContent = stLabel;
-      top.appendChild(stBadge);
-      content.appendChild(top);
-
-      const titleEl = document.createElement('div');
-      titleEl.className = 'today-post-title-main';
-      titleEl.textContent = p.title || 'Post sans titre';
-      content.appendChild(titleEl);
-
-      if (p.desc) {
-        const descEl = document.createElement('div');
-        descEl.className = 'today-post-desc';
-        descEl.textContent = p.desc;
-        content.appendChild(descEl);
-      }
-      if (p.tags) {
-        const tagsEl = document.createElement('div');
-        tagsEl.className = 'today-post-tags';
-        tagsEl.textContent = p.tags;
-        content.appendChild(tagsEl);
-      }
-      if (p.url) {
-        const urlEl = document.createElement('div');
-        urlEl.style.cssText = 'font-size:11px;margin-top:2px';
-        urlEl.innerHTML = `<a href="${p.url}" target="_blank" style="color:#2471c8;text-decoration:none">🔗 Voir le post publié</a>`;
-        content.appendChild(urlEl);
-      }
-
-      card.appendChild(content);
-      grid.appendChild(card);
-    });
-
-    section.appendChild(grid);
-    wrap.appendChild(section);
-  });
-
-  if (!hasAny) {
-    const empty = document.createElement('div');
-    empty.className = 'today-empty';
-    empty.innerHTML = '✨ Aucun post planifié aujourd\'hui !';
-    wrap.appendChild(empty);
-  }
-  strip.appendChild(wrap);
-}
-
 function loadPostsForProfile(profileKey) {
   try {
     const prof = PROFILES[profileKey];
@@ -3453,7 +3420,7 @@ function confirmPlanIdea() {
   viewMonth = new Date(target.getFullYear(), target.getMonth(), 1);
 
   // Pré-remplir la modale post avec les données de l'idée
-  setView('week', document.querySelector('.vtab'));
+  currentView = 'week';
   document.querySelectorAll('.vtab').forEach(t => {
     t.classList.toggle('active', t.textContent.includes('Semaine'));
   });
@@ -4117,7 +4084,7 @@ async function toggleAutoSave() {
   if (autoSaveEnabled) {
     autoSaveEnabled = false;
     autoSaveFileHandle = null;
-    document.getElementById('autoSaveBtn').textContent = '💾 Sauvegarde auto : OFF';
+    document.getElementById('autoSaveBtn').textContent = 'Sauvegarde auto sur ce PC : non';
     document.getElementById('autoSaveBtn').style.borderColor = '';
     document.getElementById('autoSaveBtn').style.color = '';
     document.getElementById('autoSaveStatus').style.display = 'none';
@@ -4131,7 +4098,7 @@ async function toggleAutoSave() {
     autoSaveFileHandle = handle;
     autoSaveEnabled = true;
     const btn = document.getElementById('autoSaveBtn');
-    btn.textContent = '💾 Sauvegarde auto : ON';
+    btn.textContent = 'Sauvegarde auto sur ce PC : oui';
     btn.style.borderColor = '#3b6d11';
     btn.style.color = '#3b6d11';
     document.getElementById('autoSaveStatus').style.display = 'inline';
@@ -4188,8 +4155,10 @@ function showSyncStatus(msg, isError) {
 }
 function setSyncState(state) {
   const b = document.getElementById('syncBtn'); if (!b) return;
-  b.textContent = { ok:'☁ Synchronisé', wait:'☁ En attente…', run:'⟳ Synchro…', err:'⚠ Non synchronisé', off:'☁ Connecter' }[state];
-  b.style.color = (state === 'err' || state === 'off') ? '#c0392b' : '';
+  b.dataset.state = state;
+  const t = { ok:'Synchronisé', wait:'En attente', run:'Synchro…', err:'Non synchronisé', off:'Connecter' }[state];
+  b.querySelector('span').textContent = t;
+  b.title = t + (state === 'off' ? ' cet appareil' : ' : toucher pour synchroniser');
 }
 
 // ── Outils ──
@@ -4921,10 +4890,10 @@ function statsChart(rows,metric){
   let g='';
   for(let i=0;i<=4;i++){const v=v0+(v1-v0)*i/4,yy=y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--border)"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--text-muted)">${statFmt(v,metric)}</text>`;}
   g+=`<text x="${L}" y="${H-8}" font-size="11" fill="var(--text-muted)">${statDate(t0)}</text><text x="${W-R}" y="${H-8}" text-anchor="end" font-size="11" fill="var(--text-muted)">${statDate(t1)}</text>`;
-  series.forEach(s=>{const c=STAT_COLORS[s.n.value]||'#6d4fa3';
+  series.forEach(s=>{const c=STAT_COLORS[s.n.value]||'#7B4FBF';
     g+=`<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" points="${s.pts.map(p=>x(p.t).toFixed(1)+','+y(p.v).toFixed(1)).join(' ')}"/>`;
     s.pts.forEach(p=>{g+=`<circle cx="${x(p.t).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4" fill="${c}"><title>${s.n.label} · ${statDate(p.t)} · ${statFmt(p.v,metric)}</title></circle>`;});});
-  return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg><div class="st-legend">${series.map(s=>`<span><i style="background:${STAT_COLORS[s.n.value]||'#6d4fa3'}"></i>${s.n.label}</span>`).join('')}</div>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg><div class="st-legend">${series.map(s=>`<span><i style="background:${STAT_COLORS[s.n.value]||'#7B4FBF'}"></i>${s.n.label}</span>`).join('')}</div>`;
 }
 
 function statsAdd(){
@@ -5047,6 +5016,162 @@ setInterval(autoRefreshFromGitHub, 60000);
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) autoRefreshFromGitHub(); });
 window.addEventListener('focus', autoRefreshFromGitHub);
 
+/* ═══════════════ ACCUEIL ═══════════════ */
+function hEl(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function hBtn(txt, fn, cls) { const b = hEl('button', 'home-btn ' + (cls || ''), txt); b.type = 'button'; b.onclick = fn; return b; }
+function homeDate(d) { return new Date(d + 'T12:00:00'); }
+function homeWhen(d, time) {
+  const n = Math.round((homeDate(d) - homeDate(fmtDate(new Date()))) / 86400000);
+  const day = n === 0 ? 'aujourd’hui' : n === 1 ? 'demain' : homeDate(d).toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' }).replace(' 1 ', ' 1er ');
+  return day + (time ? ' à ' + time.replace(':', ' h ').replace(/ h 00$/, ' h') : '');
+}
+function homeCap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+// Posts non publiés à venir, dans l'ordre
+function homeUpcoming(all) {
+  const now = new Date(), day = fmtDate(now), hhmm = pad(now.getHours()) + ':' + pad(now.getMinutes()), out = [];
+  Object.keys(all).sort().forEach(d => {
+    if (d < day) return;
+    all[d].map((p, idx) => ({ d, idx, p })).filter(x => x.p.status !== 2 && !(d === day && x.p.time && x.p.time < hhmm))
+      .sort((a, b) => (a.p.time || '99').localeCompare(b.p.time || '99')).forEach(x => out.push(x));
+  });
+  return out;
+}
+// Ce qui manque aux posts des 14 prochains jours : tâches écrites, puis visuel / légende / heure
+function homeTasks(up) {
+  const max = fmtDate(addDays(new Date(), HOME_DAYS - 1)), out = [];
+  up.filter(x => x.d <= max).forEach(x => {
+    (x.p.todos || []).forEach((t, ti) => { if (!t.done) out.push({ ...x, ti, txt: t.text }); });
+    const miss = [];
+    if (!(x.p.images || []).length && !x.p.videoUrl) miss.push('le visuel');
+    if (!x.p.desc) miss.push('la légende');
+    if (!x.p.time) miss.push('l’heure');
+    if (miss.length) out.push({ ...x, txt: 'Ajouter ' + (miss.length > 1 ? miss.slice(0, -1).join(', ') + ' et ' + miss[miss.length - 1] : miss[0]) });
+  });
+  return out;
+}
+function homeFreeDay() {
+  for (let i = 1; i < 60; i++) { const k = fmtDate(addDays(new Date(), i)); if (!(posts[k] || []).length) return k; }
+  return fmtDate(new Date());
+}
+function homeOpen(x, e) { const f = x.p.uid && findPostByUid(x.p.uid); openEditModal(f ? f.day : x.d, f ? f.idx : x.idx, e); }
+
+function renderTodayView(strip) {
+  const now = new Date(), up = homeUpcoming(posts), next = up[0], tasks = homeTasks(up);
+  document.getElementById('mainTitle').textContent = 'Accueil';
+  const home = hEl('div', 'home');
+  home.appendChild(hEl('h2', '', homeCap(now.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' }).replace(' 1 ', ' 1er '))));
+  home.appendChild(hEl('p', 'home-sub', (next ? 'Prochain post ' + homeWhen(next.d, next.p.time) : 'Aucun post prévu') + (tasks.length ? ', ' + tasks.length + (tasks.length > 1 ? ' choses à préparer.' : ' chose à préparer.') : '.')));
+
+  // Prochain post
+  const top = hEl('div', 'home-top'), box = hEl('section', 'home-next'), txt = hEl('div', 'home-next-text');
+  if (next) {
+    const p = next.p;
+    if ((p.images || []).length) { const c = hEl('div', 'home-cover'), im = hEl('img'); im.src = p.images[p.imgIdx || 0] || p.images[0]; im.alt = ''; c.appendChild(im); box.appendChild(c); }
+    txt.appendChild(hEl('div', 'home-when', homeCap(homeWhen(next.d, p.time))));
+    txt.appendChild(hEl('h3', '', p.title || 'Post sans titre'));
+    txt.appendChild(hEl('div', 'home-meta', [NET_LABELS[p.network] || p.network, p.contentType && homeCap(p.contentType), STATUS_LABELS[p.status || 0]].filter(Boolean).join(' · ')));
+    if (p.desc) txt.appendChild(hEl('p', '', p.desc));
+    const a = hEl('div', 'home-acts');
+    a.appendChild(hBtn('Ouvrir le post', e => homeOpen(next, e), 'gold'));
+    if (p.desc) a.appendChild(hBtn('Copier la légende', async e => { const b = e.currentTarget; b.textContent = await copyText(duePostCaption(p)) ? 'Légende copiée' : 'Copie impossible'; }));
+    txt.appendChild(a);
+  } else {
+    txt.appendChild(hEl('h3', '', 'Ton prochain post reste à choisir'));
+    txt.appendChild(hEl('p', '', 'Planifie-le sur le premier jour libre, ou pars d’une de tes idées.'));
+    const a = hEl('div', 'home-acts'); a.appendChild(hBtn('Planifier un post', () => openPostModal(homeFreeDay()), 'gold')); txt.appendChild(a);
+  }
+  box.appendChild(txt); top.appendChild(box);
+
+  // À préparer
+  const prep = hEl('section'); prep.appendChild(hEl('h3', '', 'À préparer'));
+  if (tasks.length) {
+    const ul = hEl('ul', 'home-list');
+    tasks.slice(0, 6).forEach(t => {
+      const li = hEl('li'), row = hEl(t.ti != null ? 'label' : 'button', 'home-task'), c = hEl('span');
+      c.appendChild(hEl('b', '', t.txt)); c.appendChild(hEl('small', '', (t.p.title || 'Post sans titre') + ', ' + homeWhen(t.d)));
+      if (t.ti != null) {
+        const cb = hEl('input'); cb.type = 'checkbox';
+        cb.onchange = () => { t.p.todos[t.ti].done = true; savePosts(); };
+        row.appendChild(cb);
+      } else { row.type = 'button'; row.innerHTML = HICON.edit; row.onclick = e => homeOpen(t, e); }
+      row.appendChild(c); li.appendChild(row); ul.appendChild(li);
+    });
+    prep.appendChild(ul);
+    if (tasks.length > 6) prep.appendChild(hEl('p', 'home-empty', 'Et ' + (tasks.length - 6) + ' de plus dans les posts suivants.'));
+  } else prep.appendChild(hEl('p', 'home-empty', next ? 'Tout est prêt pour les 14 prochains jours.' : 'Les tâches de tes prochains posts s’afficheront ici.'));
+  top.appendChild(prep); home.appendChild(top);
+
+  // 14 prochains jours
+  const sec = hEl('section', 'home-sec'), head = hEl('div', 'home-sec-head'), grid = hEl('div', 'home-days'); let free = 0;
+  for (let i = 0; i < HOME_DAYS; i++) {
+    const dt = addDays(now, i), k = fmtDate(dt), l = posts[k] || [];
+    const b = hEl('button', 'home-day' + (l.length ? '' : ' free') + (i ? '' : ' now')); b.type = 'button';
+    const d = hEl('div', 'home-day-d'); d.appendChild(hEl('span', '', dt.toLocaleDateString('fr-FR', { weekday:'short' }).replace('.', '') + ' ')); d.appendChild(hEl('b', '', dt.getDate())); b.appendChild(d);
+    const full = homeCap(homeWhen(k));
+    if (l.length) {
+      b.appendChild(hEl('div', 'home-day-t', l[0].title || 'Post sans titre'));
+      b.appendChild(hEl('div', 'home-day-n', l.length > 1 ? l.length + ' posts' : l[0].status === 2 ? 'Publié' : l[0].time || '1 post'));
+      b.setAttribute('aria-label', full + ' : ' + l.map(p => p.title).join(', '));
+      b.onclick = e => { if (l.length === 1) return homeOpen({ d: k, idx: 0, p: l[0] }, e); selectedWeek = getMonday(homeDate(k)); selectedWeek.setHours(0,0,0,0); goView('week'); };
+    } else { free++; b.insertAdjacentHTML('beforeend', HICON.plus); b.title = 'Planifier un post'; b.setAttribute('aria-label', full + ' : libre, planifier un post'); b.onclick = () => openPostModal(k); }
+    grid.appendChild(b);
+  }
+  head.appendChild(hEl('h3', '', 'Tes 14 prochains jours'));
+  head.appendChild(hEl('span', '', free ? free + (free > 1 ? ' jours libres' : ' jour libre') : 'Aucun jour libre'));
+  sec.appendChild(head); sec.appendChild(grid); home.appendChild(sec);
+
+  // Une idée à planifier
+  const ideas = loadIdeas(currentProfile), todo = ideas.map((it, i) => ({ it, i })).filter(x => ideaStatus(x.it) === 'todo');
+  const is = hEl('section', 'home-sec'); is.appendChild(hEl('h3', '', 'Une idée à planifier'));
+  if (todo.length) {
+    const { it, i } = todo[homeIdeaIdx % todo.length], card = hEl('div', 'home-idea'), left = hEl('div'), a = hEl('div', 'home-acts');
+    const plain = new DOMParser().parseFromString((it.desc || '').replace(/<(br|\/p|\/div|\/li|\/h\d)[^>]*>/gi, ' $&'), 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+    left.appendChild(hEl('h3', '', it.title || 'Idée sans titre'));
+    if (plain) { const p = hEl('p', '', plain); p.style.marginTop = '6px'; left.appendChild(p); }
+    if (todo.length > 1) a.appendChild(hBtn('Une autre idée', () => { homeIdeaIdx = (homeIdeaIdx + 1) % todo.length; const s = document.querySelector('.scroll-area'), y = s.scrollTop; renderMain(); s.scrollTop = y; }));
+    a.appendChild(hBtn('Planifier', () => { openPlanOverlay(currentProfile, i); document.getElementById('plan_date').value = homeFreeDay(); }, 'primary'));
+    card.appendChild(left); card.appendChild(a); is.appendChild(card);
+  } else { is.appendChild(hEl('p', 'home-empty', 'Aucune idée en attente. Note la prochaine dès qu’elle te vient.')); const a = hEl('div', 'home-acts'); a.appendChild(hBtn('Ajouter une idée', () => openIdeaModal(currentProfile))); is.appendChild(a); }
+  home.appendChild(is);
+
+  // L'autre compte
+  const ok = Object.keys(PROFILES).find(k => k !== currentProfile), other = homeUpcoming(loadPostsForProfile(ok))[0];
+  if (other) {
+    const name = ok === 'dovozo' ? 'Dovozo' : 'Sulabooks', o = hEl('p', 'home-other', name + ' : prochain post ' + homeWhen(other.d, other.p.time) + '. '), b = hEl('button', '', 'Voir ' + name);
+    b.type = 'button'; b.onclick = () => switchProfile(ok); o.appendChild(b); home.appendChild(o);
+  }
+  strip.appendChild(home);
+}
+
+// ── Navigation : une seule source pour l'onglet actif (haut, bas, menu « Plus ») ──
+function goView(v) { closeMoreMenu(); currentView = v; renderSidebar(); renderMain(); document.querySelector('.scroll-area').scrollTop = 0; }
+function syncNav() {
+  document.body.dataset.view = currentView;
+  document.querySelectorAll('.vtab').forEach(t => { const on = t.dataset.view === currentView; t.classList.toggle('active', on); if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
+  const main = ['today', 'week', 'ideas', 'stats'];
+  document.querySelectorAll('.bottom-nav button').forEach(b => { const on = b.dataset.view === currentView || (b.dataset.view === 'more' && !main.includes(currentView)); b.classList.toggle('active', on); });
+}
+function closeMoreMenu() { const m = document.getElementById('moreMenu'); if (m) m.remove(); const b = document.getElementById('moreBtn'); if (b) b.setAttribute('aria-expanded', 'false'); }
+function toggleMoreMenu(e) {
+  e.stopPropagation();
+  if (document.getElementById('moreMenu')) return closeMoreMenu();
+  const m = hEl('div', 'more-menu'); m.id = 'moreMenu';
+  [['month', 'Mois'], ['recap', 'Récap'], ...(currentProfile === 'influenceuse' ? [['fiches', 'Fiches de lecture']] : []), ['inspirations', 'Inspirations']].forEach(([v, l]) => { const b = hEl('button', '', l); b.type = 'button'; b.onclick = () => goView(v); m.appendChild(b); });
+  document.body.appendChild(m); document.getElementById('moreBtn').setAttribute('aria-expanded', 'true'); m.firstChild.focus();
+}
+document.addEventListener('click', e => { if (!e.target.closest('#moreMenu')) closeMoreMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMoreMenu(); });
+const _origRenderMainNav = renderMain;
+renderMain = function(...a) { syncNav(); return _origRenderMainNav(...a); };
+// L'accueil se met à jour après chaque enregistrement
+let _homeT = null;
+function homeRefreshSoon() { if (currentView !== 'today') return; clearTimeout(_homeT); _homeT = setTimeout(() => { if (currentView !== 'today') return; const s = document.querySelector('.scroll-area'), y = s.scrollTop; renderMain(); s.scrollTop = y; }, 0); }
+const _origSavePostsHome = savePosts;
+savePosts = function() { _origSavePostsHome(); homeRefreshSoon(); };
+const _origSaveIdeasHome = saveIdeas;
+saveIdeas = function(...a) { _origSaveIdeasHome(...a); homeRefreshSoon(); };
+renderMain();
+
 /* ═══════════════ À PUBLIER : rappel qui reste tant que ce n'est pas fait ═══════════════ */
 const NET_OPEN = { tt:'https://www.tiktok.com/upload', ig:'https://www.instagram.com/', li:'https://www.linkedin.com/feed/', li_dov:'https://www.linkedin.com/feed/' };
 let dueSnooze = syncReadJson('cp_due_snooze', {});
@@ -5134,7 +5259,7 @@ function statsSelHtml(id,opts,cur){return `<select onchange="statsSet('${id}',th
 function statsGranSel(){return statsSelHtml('pGran',[['week','Par semaine'],['month','Par mois']],statsUI.pGran);}
 
 /* ── Séries PAR RÉSEAU : gain d'abonnés et progression des publications ── */
-const NET_FALLBACK=['#6d4fa3','#e0a100','#17a2b8','#8b5e3c','#5c7c3a'];
+const NET_FALLBACK=['#7B4FBF','#e0a100','#17a2b8','#8b5e3c','#5c7c3a'];
 function netLabel(v){const n=(PROFILES[currentProfile].networks||[]).find(x=>x.value===v);return n?n.label:v;}
 function netColorFor(v){const i=(PROFILES[currentProfile].networks||[]).findIndex(x=>x.value===v);return STAT_COLORS[v]||NET_FALLBACK[Math.max(0,i)%NET_FALLBACK.length];}
 function netsInOrder(values){
