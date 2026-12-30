@@ -52,12 +52,12 @@
   --day-bg: #FFFFFF;
   --day-font: var(--font);
   --day-color: #2E1236;
-  --day-header-bg: #526A92;
-  --status-a-finaliser: #F6DA8F;
+  --day-header-bg: #5277A2;
+  --status-a-finaliser: #FFE18B;
   --status-a-finaliser-color: #3E1948;
-  --status-a-publier: #526A92;
+  --status-a-publier: #5277A2;
   --status-a-publier-color: #FFFFFF;
-  --status-publie: #B3B179;
+  --status-publie: #B7B679;
   --status-publie-color: #2E1236;
   --accent: #3E1948;
   --accent-text: #ffffff;
@@ -824,7 +824,7 @@ svg.icon{display:block}
 .idea-link{font-size:12px;color:var(--text-muted);margin-bottom:6px}
 
 /* ═══════════════ IDENTITÉ SULABOOKS ═══════════════ */
-:root{--miel:#F6DA8F;--prune:#3E1948;--bleu:#5F78A2;--bleu-fonce:#526A92;--sauge:#B3B179;--creme-fonce:#F5ECD6;--deep:var(--title-bg);--etoile:#A87A12;--point-publier:#8FA9D3;--idee:#526A92;--idee-texte:#FFFFFF;--idee-btn:#F6DA8F;--idee-btn-texte:#3E1948;--day-header-text:#fff;--night:#3E1948;--ink:#2E1236;--gold:var(--miel);--gold-soft:var(--miel);--cream:#FFF4D6;--lilac:#E4D2B4;--serif:"Playfair Display",Georgia,serif}
+:root{--miel:#FFE18B;--prune:#3E1948;--bleu:#5277A2;--bleu-fonce:#5277A2;--sauge:#B7B679;--creme-fonce:#F5ECD6;--deep:var(--title-bg);--etoile:#A87A12;--point-publier:#8FA9D3;--idee:#5277A2;--idee-texte:#FFFFFF;--idee-btn:#FFE18B;--idee-btn-texte:#3E1948;--day-header-text:#fff;--night:#3E1948;--ink:#2E1236;--gold:var(--miel);--gold-soft:var(--miel);--cream:#FFF4D6;--lilac:#E4D2B4;--serif:"Playfair Display",Georgia,serif}
 ::selection{background:var(--gold);color:var(--ink)}
 .page-title-bar{background:color-mix(in srgb,var(--title-bg) 32%,var(--ink));border-bottom:0;box-shadow:0 6px 20px rgba(28,16,40,.18)}
 .page-main-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -1049,8 +1049,8 @@ body[data-view=today] .top-bar,body[data-view=today] .sidebar-wrapper,body[data-
 .amb-btn i{flex:1}.amb-btn i:first-child{flex:2}
 
 /* ── Ambiance « Bordeaux et bleu » (l'ambiance « Crème et prune » est dans :root) ── */
-html[data-amb=bordeaux]{--page-bg:#EEE2CF;--bg:#EEE2CF;--card:#FFFDFA;--text:#3A1F1E;--muted:#6A4E4A;--line:#DDCDB6;--line-dark:#C4AE93;--selected:#F6EEE1;--focus:#583433;--sidebar-bg:#F6EEE1;--sidebar-color:#3A1F1E;--cal-bg:#FFFDFA;--cal-color:#3A1F1E;--cal-accent:#583433;--week-bg:#FFFDFA;--week-color:#3A1F1E;--day-bg:#FFFDFA;--day-color:#3A1F1E;--day-header-bg:#CBDAE5;--status-a-finaliser:#8A5450;--status-a-finaliser-color:#FFFFFF;--status-a-publier:#EEE2CF;--status-a-publier-color:#3A1F1E;--status-publie:#CBDAE5;--status-publie-color:#3A1F1E;--accent:#583433;--border:#DDCDB6;--text-muted:#6A4E4A;--title-bg:#583433;--title-color:#3A1F1E;
---miel:#CBDAE5;--prune:#583433;--sauge:#CBDAE5;--creme-fonce:#F6EEE1;--ink:#3A1F1E;--cream:#FBF3E8;--lilac:#E6D3C5;--etoile:#8A5450;--point-publier:#EEE2CF;--idee:#CBDAE5;--idee-texte:#583433;--idee-btn:#583433;--idee-btn-texte:#FFFFFF}
+html[data-amb=bordeaux]{--page-bg:#EFE1CE;--bg:#EFE1CE;--card:#FFFDFA;--text:#3A1F1E;--muted:#6A4E4A;--line:#DDCDB6;--line-dark:#C4AE93;--selected:#F6EEE1;--focus:#583432;--sidebar-bg:#F6EEE1;--sidebar-color:#3A1F1E;--cal-bg:#FFFDFA;--cal-color:#3A1F1E;--cal-accent:#583432;--week-bg:#FFFDFA;--week-color:#3A1F1E;--day-bg:#FFFDFA;--day-color:#3A1F1E;--day-header-bg:#CBD9E7;--status-a-finaliser:#8A5450;--status-a-finaliser-color:#FFFFFF;--status-a-publier:#EFE1CE;--status-a-publier-color:#3A1F1E;--status-publie:#CBD9E7;--status-publie-color:#3A1F1E;--accent:#583432;--border:#DDCDB6;--text-muted:#6A4E4A;--title-bg:#583432;--title-color:#3A1F1E;
+--miel:#CBD9E7;--prune:#583432;--sauge:#CBD9E7;--creme-fonce:#F6EEE1;--ink:#3A1F1E;--cream:#FBF3E8;--lilac:#E6D3C5;--etoile:#8A5450;--point-publier:#EFE1CE;--idee:#CBD9E7;--idee-texte:#583432;--idee-btn:#583432;--idee-btn-texte:#FFFFFF}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -1561,7 +1561,7 @@ const PROFILES = {
     imagesKey: 'cp_images_inf',
     accentColor: '#3E1948',
     titleBg: '#3E1948',
-    dayHeaderBg: '#526A92'
+    dayHeaderBg: '#5277A2'
   },
   dovozo: {
     label: 'Dovozo',
@@ -1575,7 +1575,7 @@ const PROFILES = {
     imagesKey: 'cp_images_dov',
     accentColor: '#3E1948',
     titleBg: '#3E1948',
-    dayHeaderBg: '#526A92'
+    dayHeaderBg: '#5277A2'
   }
 };
 
@@ -1700,8 +1700,8 @@ let modalStatus=0;
 
 // ── AMBIANCES ── le choix est rangé avec le thème, il suit donc la synchronisation
 const AMBIANCES = {
-  prune:    { nom: 'Crème et prune',   accent: '#3E1948', jours: '#526A92', vignette: ['#FBF6EA','#3E1948','#F6DA8F','#526A92'], reseaux: { ig:'#3E1948', tt:'#5F78A2', li:'#85834A', li_dov:'#B8860B' } },
-  bordeaux: { nom: 'Bordeaux et bleu', accent: '#583433', jours: '#CBDAE5', vignette: ['#EEE2CF','#583433','#CBDAE5','#FFFDFA'], reseaux: { ig:'#583433', tt:'#7296B0', li:'#B08968', li_dov:'#C08A7C' } }
+  prune:    { nom: 'Crème et prune',   accent: '#3E1948', jours: '#5277A2', vignette: ['#FBF6EA','#3E1948','#FFE18B','#5277A2'], reseaux: { ig:'#3E1948', tt:'#5277A2', li:'#85834A', li_dov:'#B8860B' } },
+  bordeaux: { nom: 'Bordeaux et bleu', accent: '#583432', jours: '#CBD9E7', vignette: ['#EFE1CE','#583432','#CBD9E7','#FFFDFA'], reseaux: { ig:'#583432', tt:'#7296B0', li:'#B08968', li_dov:'#C08A7C' } }
 };
 const STAT_COLORS = {};
 function ambianceNom(){ let t = {}; try { t = JSON.parse(localStorage.getItem('cp_theme') || '{}'); } catch {} return AMBIANCES[t['--ambiance']] ? t['--ambiance'] : 'prune'; }
@@ -2100,10 +2100,10 @@ const DEFAULT_THEME={
   '--sidebar-color':'#2E1236','--cal-bg':'#FFFFFF','--cal-font':UI_FONT,
   '--cal-color':'#2E1236','--cal-accent':'#3E1948','--week-font':UI_FONT,
   '--week-color':'#2E1236','--day-bg':'#FFFFFF','--day-font':UI_FONT,
-  '--day-color':'#2E1236','--day-header-bg':'#526A92','--accent':'#3E1948',
-  '--status-a-finaliser':'#F6DA8F','--status-a-finaliser-color':'#3E1948',
-  '--status-a-publier':'#526A92','--status-a-publier-color':'#FFFFFF',
-  '--status-publie':'#B3B179','--status-publie-color':'#2E1236',
+  '--day-color':'#2E1236','--day-header-bg':'#5277A2','--accent':'#3E1948',
+  '--status-a-finaliser':'#FFE18B','--status-a-finaliser-color':'#3E1948',
+  '--status-a-publier':'#5277A2','--status-a-publier-color':'#FFFFFF',
+  '--status-publie':'#B7B679','--status-publie-color':'#2E1236',
   '--title-bg':'#3E1948','--title-color':'#2E1236','--border':'#E4D9C0','--text-muted':'#654A5E'
 };
 function resetTheme(){
@@ -5375,7 +5375,7 @@ function statsSelHtml(id,opts,cur){return `<select onchange="statsSet('${id}',th
 function statsGranSel(){return statsSelHtml('pGran',[['week','Par semaine'],['month','Par mois']],statsUI.pGran);}
 
 /* ── Séries PAR RÉSEAU : gain d'abonnés et progression des publications ── */
-const NET_FALLBACK=['#3E1948','#5F78A2','#85834A','#B8860B','#8A5A7D'];
+const NET_FALLBACK=['#3E1948','#5277A2','#85834A','#B8860B','#8A5A7D'];
 function netLabel(v){const n=(PROFILES[currentProfile].networks||[]).find(x=>x.value===v);return n?n.label:(NET_LABELS[v]||v);}
 function netColorFor(v){const i=(PROFILES[currentProfile].networks||[]).findIndex(x=>x.value===v);return STAT_COLORS[v]||NET_FALLBACK[Math.max(0,i)%NET_FALLBACK.length];}
 function netsInOrder(values){
