@@ -826,8 +826,7 @@ svg.icon{display:block}
 :root{--night:#2D1B4E;--ink:#1C1028;--gold:#D4AF37;--gold-soft:#E8CC6A;--cream:#F3ECFC;--lilac:#CDBDE6;--serif:"Playfair Display",Georgia,serif}
 ::selection{background:var(--gold);color:var(--ink)}
 .page-title-bar{background:color-mix(in srgb,var(--title-bg) 32%,var(--ink));border-bottom:0;box-shadow:0 6px 20px rgba(28,16,40,.18)}
-.page-main-title{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;color:var(--cream)}
-.brand-subtitle{color:var(--lilac)}
+.page-main-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .page-title-bar *:focus-visible,.bottom-nav *:focus-visible,.home-next *:focus-visible{outline-color:var(--gold-soft)}
 .view-tabs{background:none;border:0;box-shadow:none;gap:2px;padding:0}
 .vtab{flex-direction:column;gap:4px;min-height:50px;padding:0 13px;border-radius:10px;color:var(--lilac);font-size:12px;font-weight:600}
@@ -990,10 +989,7 @@ body[data-view=today] .top-bar,body[data-view=today] .sidebar-wrapper,body[data-
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
       <img src="https://addictshoppeuse.github.io/planification-contenu/Planif2.png" alt="" onerror="this.remove()">
     </span>
-    <div class="brand-copy">
-      <h1 class="page-main-title">Planification de contenu</h1>
-      <span class="brand-subtitle">Calendrier éditorial</span>
-    </div>
+    <h1 class="page-main-title">Planification de contenu</h1>
   </div>
   <div class="top-nav-wrap">
     <div class="view-tabs">
@@ -1475,7 +1471,6 @@ const PROFILES = {
   influenceuse: {
     label: 'Influenceuse',
     networks: [
-      {value:'bl', label:'Blog'},
       {value:'ig', label:'Instagram'},
       {value:'tt', label:'TikTok'}
     ],
@@ -1537,11 +1532,15 @@ function switchProfile(profileKey) {
   updateTodayBadge();
 }
 
+// Un ancien post garde son réseau (ex. Blog), même s'il n'est plus proposé aux nouveaux
+function netChoices(prof, val) {
+  return !val || prof.networks.some(n => n.value === val) ? prof.networks : [...prof.networks, { value: val, label: NET_LABELS[val] || val }];
+}
 function updateNetworkOptions(selectedVal) {
   const sel = document.getElementById('f_net');
   const prof = PROFILES[currentProfile];
   sel.innerHTML = '';
-  prof.networks.forEach(n => {
+  netChoices(prof, selectedVal).forEach(n => {
     const opt = document.createElement('option');
     opt.value = n.value;
     opt.textContent = n.label;
@@ -3331,7 +3330,7 @@ function openIdeaModal(profileKey, idx) {
   // Remplir le select réseau
   const sel = document.getElementById('idea_net');
   sel.innerHTML = '<option value="">— Aucun —</option>';
-  prof.networks.forEach(n => {
+  netChoices(prof, editingIdeaIdx !== null ? (loadIdeas(profileKey)[editingIdeaIdx] || {}).network : '').forEach(n => {
     const opt = document.createElement('option');
     opt.value = n.value; opt.textContent = n.label;
     sel.appendChild(opt);
@@ -3431,7 +3430,7 @@ function confirmPlanIdea() {
   planningFromIdea = true; // marquer que ça vient d'une idée
   openPostModal(dateVal);
   fillIdeaSelect(idea.uid);
-  updateNetworkOptions(idea.network || '');
+  updateNetworkOptions(PROFILES[currentProfile].networks.some(n => n.value === idea.network) ? idea.network : '');
   document.getElementById('f_title').value = idea.title || '';
   const _tmp = document.createElement('div'); _tmp.innerHTML = idea.desc || '';
   document.getElementById('f_desc').value = (_tmp.textContent || '').trim();
@@ -4981,7 +4980,7 @@ function statsGroupHtml(title,rows){
 }
 function statsPostsCard(){
   const list=statsPostList(),nets=statsNets(),sort=statsUI.postSort;
-  const netName=v=>(nets.find(n=>n.value===v)||PROFILES[currentProfile].networks.find(n=>n.value===v)||{label:v||''}).label;
+  const netName=v=>(nets.find(n=>n.value===v)||PROFILES[currentProfile].networks.find(n=>n.value===v)||{label:NET_LABELS[v]||v||''}).label;
   const sel=(id,opts,cur)=>`<select onchange="statsSet('${id}',this.value)">${opts.map(([v,l])=>`<option value="${v}"${v===cur?' selected':''}>${l}</option>`).join('')}</select>`;
   const head=`<div class="st-toolbar" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">Performance des publications</h3><div class="st-toolbar"><button class="st-btn" onclick="statsResultsCsv()">⬇ CSV</button>${sel('postNet',[['','Tous les réseaux'],...nets.map(n=>[n.value,n.label])],statsUI.postNet)}${sel('postSort',[['eng',"Trier par engagement"],['views','Trier par vues'],['likes','Trier par likes'],['comments','Trier par commentaires'],['shares','Trier par partages'],['saves','Trier par enregistrements']],sort)}</div></div>`;
   if(!list.length)return `<div class="st-card">${head}<div class="st-empty">Aucune publication avec résultats sur cette période.<br>Ouvre un post dans le planning et remplis la section « Résultats du post ».</div></div>`;
@@ -5260,7 +5259,7 @@ function statsGranSel(){return statsSelHtml('pGran',[['week','Par semaine'],['mo
 
 /* ── Séries PAR RÉSEAU : gain d'abonnés et progression des publications ── */
 const NET_FALLBACK=['#7B4FBF','#e0a100','#17a2b8','#8b5e3c','#5c7c3a'];
-function netLabel(v){const n=(PROFILES[currentProfile].networks||[]).find(x=>x.value===v);return n?n.label:v;}
+function netLabel(v){const n=(PROFILES[currentProfile].networks||[]).find(x=>x.value===v);return n?n.label:(NET_LABELS[v]||v);}
 function netColorFor(v){const i=(PROFILES[currentProfile].networks||[]).findIndex(x=>x.value===v);return STAT_COLORS[v]||NET_FALLBACK[Math.max(0,i)%NET_FALLBACK.length];}
 function netsInOrder(values){
   const order=(PROFILES[currentProfile].networks||[]).map(n=>n.value);
