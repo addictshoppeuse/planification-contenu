@@ -253,7 +253,11 @@ svg.icon{display:block}
 .todo-list{margin-top:10px;display:flex;flex-direction:column;gap:6px}
 .todo-edit-row{display:flex;align-items:center;gap:8px;font-size:13px}
 .todo-edit-row .todo-cb{cursor:pointer;width:16px;height:16px}
-.todo-edit-del{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:12px;margin-left:auto}
+.todo-edit-txt{flex:1;min-width:0;min-height:36px;padding:8px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;font:inherit;line-height:1.4;resize:none;overflow:hidden;field-sizing:content}
+.todo-edit-txt:hover{border-color:var(--line-dark)}
+.todo-edit-txt:focus{border-color:var(--accent);background:var(--day-bg);outline:none}
+.todo-edit-txt.fait{text-decoration:line-through;color:var(--text-muted)}
+.todo-edit-del{min-width:32px;min-height:32px;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:12px;margin-left:auto}
 .modal-footer{padding:14px 22px 20px;display:flex;gap:9px;justify-content:flex-end;align-items:center;border-top:1px solid var(--border)}
 .btn-cancel{min-height:40px;padding:9px 14px;border:1px solid var(--line-dark);border-radius:8px;background:var(--day-bg);font-size:14px;font-weight:650;cursor:pointer;font-family:var(--day-font);color:var(--text);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .btn-cancel:hover{background:var(--creme-fonce)}
@@ -1094,8 +1098,15 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
 .client-menu button{border:0;background:none;color:inherit;font-family:inherit;cursor:pointer;border-radius:8px}
 .client-menu button:hover{background:color-mix(in srgb,var(--miel) 65%,var(--day-bg))}
 .cm-l{display:flex;align-items:center;gap:2px}
-.cm-nom{flex:1;min-width:0;display:grid;grid-template-columns:22px 1fr;align-items:center;gap:0 12px;min-height:52px;padding:6px 10px;text-align:left}
-.cm-nom i{grid-row:1/3;width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.cm-nom{flex:1;min-width:0;display:grid;grid-template-columns:34px 1fr;align-items:center;gap:0 12px;min-height:52px;padding:6px 10px;text-align:left}
+.cl-logo{object-fit:contain;border-radius:6px;flex:none}
+.client-btn .cl-logo{width:26px;height:26px}
+.client-btn:has(.cl-logo){padding-left:9px}
+.cm-nom .cl-logo{grid-row:1/3;width:34px;height:34px}
+.home-other .cl-logo{width:22px;height:22px;margin-right:8px;vertical-align:-6px}
+.cl-logo-champ{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.cl-logo-champ .cl-logo{width:56px;height:56px;border-radius:9px}
+.cm-nom i{grid-row:1/3;justify-self:center;width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 .cm-nom b{font-size:14px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cm-nom small{font-size:12px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cm-nom[aria-current=true]{background:color-mix(in srgb,var(--miel) 45%,var(--day-bg))}
@@ -1430,6 +1441,15 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
         <label for="cl_nom">Nom du client</label>
         <input type="text" id="cl_nom" maxlength="40" autocomplete="off" onkeydown="if(event.key==='Enter')saveClient()">
       </div>
+      <fieldset class="frow cl-champ">
+        <legend>Logo</legend>
+        <div class="cl-logo-champ">
+          <span id="cl_logoVue" style="display:contents"></span>
+          <button type="button" class="btn-cancel" id="cl_logoBtn" onclick="document.getElementById('cl_logoFile').click()">Choisir une image</button>
+          <button type="button" class="btn-cancel" id="cl_logoSans" onclick="clientLogo('')">Retirer</button>
+          <input type="file" accept="image/*" id="cl_logoFile" onchange="clientLogoFichier(event)" style="display:none">
+        </div>
+      </fieldset>
       <div class="frow" id="cl_modeleRow">
         <label for="cl_modele">Partir de</label>
         <select id="cl_modele" onchange="clientModele(this.value)"></select>
@@ -1756,6 +1776,7 @@ const STATUS_LABELS=['À finaliser','À publier','Publié'];
 
 // ── CLIENTS ── la liste est privée (données synchronisées) : aucun nom ajouté n'est écrit dans ce fichier
 const CLIENTS_KEY = 'cp_clients', CLIENT_ID = /^c_[a-z0-9]+$/;
+const LOGO_OK = /^image\/(png|webp|jpeg);base64,[A-Za-z0-9+\/=]+$/; // logo d’un client, voir logoImg
 const CLIENTS_BASE = [
   { id: 'influenceuse', nom: 'Sulabooks', reseaux: ['ig','tt'], fiches: true },
   { id: 'dovozo', nom: 'Dovozo', reseaux: ['li','li_dov','ig','tt'], fiches: false }
@@ -1784,7 +1805,7 @@ function rebuildProfiles() {
   (on.length ? on : all.slice(0, 1)).forEach(c => {
     const nets = (Array.isArray(c.reseaux) ? c.reseaux : []).filter(v => NET_LABELS[v]);
     PROFILES[c.id] = {
-      label: c.nom || 'Sans nom', fiches: !!c.fiches,
+      label: c.nom || 'Sans nom', fiches: !!c.fiches, logo: c.logo || '',
       networks: (nets.length ? nets : ['ig']).map(value => ({ value, label: NET_LABELS[value] })),
       storageKey: 'cp_posts_' + clientSuffix(c.id), imagesKey: 'cp_images_' + clientSuffix(c.id),
       accentColor: '#3E1948', titleBg: '#3E1948', dayHeaderBg: '#5277A2'
@@ -1813,6 +1834,8 @@ function switchProfile(profileKey) {
   ideasActiveFilter = 'all'; ideasActiveNetwork = 'all';
   const prof = PROFILES[profileKey];
   document.getElementById('clientNom').textContent = prof.label;
+  document.querySelectorAll('#clientBtn .cl-logo').forEach(i => i.remove());
+  const logo = logoImg(prof.logo); if (logo) document.getElementById('clientBtn').prepend(logo);
   document.getElementById('clientBtn').title = 'Client : ' + prof.label;
   document.documentElement.style.setProperty('--accent', prof.accentColor);
   document.documentElement.style.setProperty('--cal-accent', prof.accentColor);
@@ -2746,7 +2769,15 @@ function renderTodoList(){
   let c=document.getElementById('todoList');c.innerHTML='';
   modalTodos.forEach((t,i)=>{
     let row=document.createElement('div');row.className='todo-edit-row';
-    row.innerHTML=`<div class="todo-cb ${t.done?'chk':''}" onclick="toggleModalTodo(${i})">${t.done?'✓':''}</div><span style="${t.done?'text-decoration:line-through;color:var(--text-muted)':''}">${t.text}</span><button class="todo-edit-del" onclick="removeTodo(${i})">×</button>`;
+    row.innerHTML=`<div class="todo-cb ${t.done?'chk':''}" onclick="toggleModalTodo(${i})">${t.done?'✓':''}</div><textarea class="todo-edit-txt${t.done?' fait':''}" rows="1" aria-label="Modifier la tâche" title="Clique pour modifier"></textarea><button type="button" class="todo-edit-del" onclick="removeTodo(${i})" aria-label="Supprimer la tâche">×</button>`;
+    const z=row.querySelector('textarea');z.value=t.text;
+    // Chaque frappe est retenue ; une tâche vidée par erreur retrouve son texte (× pour supprimer)
+    let avant=t.text;
+    const ajuste=()=>{if(CSS.supports('field-sizing','content'))return;z.style.height='auto';z.style.height=z.scrollHeight+2+'px';};
+    z.onfocus=()=>{avant=t.text;ajuste();};
+    z.oninput=()=>{t.text=z.value.replace(/\s+/g,' ').trim()||avant;ajuste();};
+    z.onblur=()=>{z.value=t.text;ajuste();};
+    z.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();z.blur();}};
     c.appendChild(row);
   });
 }
@@ -2800,6 +2831,22 @@ function savePost(){
   renderCal();
   updateTodayBadge();
   if(currentView==='stats')renderMain();
+  showSyncStatus('✓ Post enregistré pour '+homeWhen(editingDay));
+  calendrierAujourdhui();
+}
+
+// Après l'enregistrement d'un post, le calendrier se replace sur aujourd'hui (sans changer d'onglet)
+function calendrierAujourdhui(){
+  today=new Date();today.setHours(0,0,0,0);
+  selectedWeek=getMonday(today);
+  viewMonth=new Date(today.getFullYear(),today.getMonth(),1);
+  renderSidebar();
+  if(currentView!=='week'&&currentView!=='month')return;
+  renderMain();
+  setTimeout(()=>{
+    const el=document.querySelector('#daysStrip .is-today');
+    if(el)el.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  },80);
 }
 
 function dupPost(key,pi,e){
@@ -5464,13 +5511,41 @@ function renderTodayView(strip) {
     .sort((a, b) => (a.n.d + (a.n.p.time || '')).localeCompare(b.n.d + (b.n.p.time || ''))).slice(0, 4).forEach(({ k, n }, i) => {
       const name = PROFILES[k].label, o = hEl('p', 'home-other', name + ' : prochain post ' + homeWhen(n.d, n.p.time) + '. '), b = hEl('button', '', 'Voir ' + name);
       if (i) o.style.marginTop = '4px';
+      const logo = logoImg(PROFILES[k].logo); if (logo) o.prepend(logo);
       b.type = 'button'; b.onclick = () => switchProfile(k); o.appendChild(b); home.appendChild(o);
     });
   strip.appendChild(home);
 }
 
 // ── CLIENTS : menu, fiche, copie, archivage ──
-let clientEdite = null, clientAmb = 'prune';
+let clientEdite = null, clientAmb = 'prune', clientLogoVal = '';
+// Logo : petite image gardée dans la fiche du client, SANS le préfixe « data: ». Avec lui, le rangement des
+// images le remplacerait par une référence « img@… », qu'une page restée sur l'ancienne version enverrait sur GitHub.
+function logoImg(logo) {
+  if (!LOGO_OK.test(logo || '')) return null;
+  const i = hEl('img', 'cl-logo'); i.src = 'data:' + logo; i.alt = ''; return i;
+}
+function clientLogo(logo) {
+  clientLogoVal = logo;
+  const v = document.getElementById('cl_logoVue'), i = logoImg(logo); v.textContent = ''; if (i) v.appendChild(i);
+  document.getElementById('cl_logoBtn').textContent = i ? 'Changer' : 'Choisir une image';
+  document.getElementById('cl_logoSans').style.display = i ? '' : 'none';
+}
+function clientLogoFichier(e) {
+  const f = e.target.files[0], err = document.getElementById('cl_erreur'), pour = clientEdite; e.target.value = '';
+  if (!f) return;
+  err.textContent = '';
+  const url = URL.createObjectURL(f), img = new Image();
+  img.onload = () => {
+    const w = img.naturalWidth || 160, h = img.naturalHeight || 160, k = 160 / Math.max(w, h), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    if (clientEdite === pour) clientLogo(c.toDataURL('image/webp', .9).slice(5)); // PNG si le navigateur ne sait pas faire
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); err.textContent = 'Cette image ne peut pas être lue. Essaie un fichier PNG ou JPG.'; err.scrollIntoView({ block: 'nearest' }); };
+  img.src = url;
+}
 const clientReseaux = c => (c.reseaux || []).map(v => NET_LABELS[v]).filter(Boolean).join(', ');
 function closeClientMenu(focus) { const m = document.getElementById('clientMenu'); if (!m) return; m.remove(); const b = document.getElementById('clientBtn'); b.setAttribute('aria-expanded', 'false'); if (focus) b.focus(); }
 function toggleClientMenu(e) {
@@ -5482,7 +5557,7 @@ function toggleClientMenu(e) {
   all.filter(c => PROFILES[c.id]).forEach(c => {
     const l = hEl('div', 'cm-l'), b = bt('cm-nom', () => { closeClientMenu(true); if (c.id !== currentProfile) switchProfile(c.id); }), i = hEl('i'), ed = bt('cm-ico', () => openClientModal(c.id));
     i.style.background = `linear-gradient(135deg,${PROFILES[c.id].accentColor} 55%,${PROFILES[c.id].dayHeaderBg} 55%)`;
-    b.append(i, hEl('b', '', c.nom), hEl('small', '', clientReseaux(c)));
+    b.append(logoImg(c.logo) || i, hEl('b', '', c.nom), hEl('small', '', clientReseaux(c)));
     if (c.id === currentProfile) b.setAttribute('aria-current', 'true');
     ed.innerHTML = HICON.edit; ed.title = 'Modifier ' + c.nom; ed.setAttribute('aria-label', ed.title);
     l.append(b, ed); m.appendChild(l);
@@ -5527,7 +5602,7 @@ function openClientModal(id, modele) {
   closeClientMenu(); clientEdite = id;
   const g = x => document.getElementById(x), c = id && getClient(id);
   g('clientTitre').textContent = c ? 'Modifier ' + c.nom : 'Nouveau client';
-  g('cl_nom').value = c ? c.nom : ''; g('cl_erreur').textContent = '';
+  g('cl_nom').value = c ? c.nom : ''; clientLogo(c && c.logo || ''); g('cl_erreur').textContent = '';
   g('cl_modeleRow').style.display = c ? 'none' : ''; g('cl_actions').style.display = c ? '' : 'none';
   g('cl_ok').textContent = c ? 'Enregistrer' : 'Créer le client';
   if (c) {
@@ -5552,6 +5627,7 @@ function saveClient() {
     if (nom !== c.nom) p.nom = nom;
     if (!syncSame(reseaux, c.reseaux) && !syncSame([...reseaux].sort(), [...c.reseaux].sort())) p.reseaux = reseaux;
     if (fiches !== !!c.fiches) p.fiches = fiches;
+    if (clientLogoVal !== (c.logo || '')) p.logo = clientLogoVal;
     if (Object.keys(p).length) updateClient(id, p);
     if (clientAmb !== ambianceNom(id)) setClientAmbiance(id, clientAmb);
     closeClientModal(); switchProfile(currentProfile);
@@ -5559,7 +5635,7 @@ function saveClient() {
     return;
   }
   const neuf = 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), modele = g('cl_modele').value;
-  updateClient(neuf, { nom, reseaux, ambiance: clientAmb, fiches, cree: new Date().toISOString() });
+  updateClient(neuf, { nom, reseaux, ambiance: clientAmb, fiches, ...(clientLogoVal && { logo: clientLogoVal }), cree: new Date().toISOString() });
   if (modele && clientAmb === ambianceNom(modele)) { // ses retouches de couleurs suivent
     ecrireCouleurs('cp_theme', Object.fromEntries(Object.entries(lireCouleurs('cp_theme', modele)).filter(([k]) => k !== '--ambiance')), neuf);
     ecrireCouleurs(DAY_COLORS_KEY, lireCouleurs(DAY_COLORS_KEY, modele), neuf);
