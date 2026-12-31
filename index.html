@@ -597,6 +597,29 @@ svg.icon{display:block}
 .fiche-card-actions button{background:var(--day-bg);border:1px solid var(--line-dark);border-radius:7px;width:28px;height:28px;font-size:12px;cursor:pointer;color:var(--text);display:flex;align-items:center;justify-content:center;padding:0}
 .fiche-card-actions button:hover{border-color:var(--accent);color:var(--accent)}
 .fiche-card-actions button.del:hover{border-color:#8b2020;color:#8b2020}
+.fiche-contenus{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:6px;cursor:default}
+.fiche-contenus>span{font-size:12px;color:var(--text-muted)}
+.fiche-post{display:block;width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:none;color:var(--day-color);font-size:12.5px;line-height:1.35;text-align:left;cursor:pointer}
+.fiche-post:hover{border-color:var(--accent)}
+.fiche-creer{min-height:40px;border:0;border-radius:9px;background:var(--accent);color:var(--accent-text);font-size:13px;font-weight:650;cursor:pointer}
+.fiche-creer:hover{filter:brightness(.92)}
+.relier{padding:16px 18px;border:1px solid var(--border);border-radius:12px;background:var(--day-bg);color:var(--day-color)}
+.relier h3{font-size:16px;font-weight:700}
+.relier-l{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;font-size:14px;line-height:1.4}
+.relier-l+.relier-l{border-top:1px solid var(--border)}
+.relier-l>span{flex:1;min-width:200px}
+.relier-l small,.res-l small{display:block;font-size:12.5px;color:var(--text-muted)}
+.relier-l div{display:flex;gap:8px}
+.plan-modal select{width:100%;min-height:42px;padding:8px 12px;border:1px solid var(--line-dark);border-radius:9px;background:var(--day-bg);color:var(--text);font-size:14px}
+.res-l{padding:14px 0}
+.res-l+.res-l{border-top:1px solid var(--border)}
+.res-l>b{font-size:14.5px;font-weight:600}
+.res-champs{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin-top:10px}
+.res-champs label{display:grid;gap:4px;flex:1 1 96px;max-width:150px;font-size:12px;font-weight:600;color:var(--text-muted)}
+.res-champs input{width:100%;min-height:42px;padding:0 10px;border:1px solid var(--line-dark);border-radius:9px;background:var(--day-bg);color:var(--day-color);font-size:16px}
+.res-champs input:focus{border-color:var(--accent);outline:none}
+.res-champs .home-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+@media(max-width:768px){.res-champs label{flex-basis:28%;max-width:none}.res-champs .home-btn{flex:1 1 40%}}
 .fc-cover-row{display:flex;align-items:center;gap:14px}
 .fc-cover-box{width:84px;height:120px;border:1px dashed var(--line-dark);border-radius:8px;background:var(--creme-fonce);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;cursor:pointer;color:var(--text-muted);font-size:11px;text-align:center;padding:4px;box-sizing:border-box}
 .fc-cover-box:hover{border-color:var(--accent);color:var(--accent)}
@@ -730,6 +753,7 @@ svg.icon{display:block}
 .recap-period-btn.active{background:var(--accent);color:var(--accent-text,#fff);border-color:var(--accent)}
 /* ── SUIVI DES COMPTES ── */
 .st-wrap{padding:18px 20px 40px;display:grid;gap:16px;max-width:1100px;width:100%;margin:0 auto;overflow-y:auto}
+.st-wrap>*{min-width:0}
 .st-card{background:var(--day-bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
 .st-card h3{font-size:14px;font-weight:750;margin-bottom:10px;color:var(--day-color)}
 .st-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -1542,6 +1566,20 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
   </div>
 </div>
 
+<!-- CRÉER UN CONTENU DEPUIS UNE FICHE -->
+<div class="plan-overlay" id="contenuOverlay" onclick="overlayClick(event,'contenuOverlay')">
+  <div class="plan-modal" role="dialog" aria-modal="true" aria-labelledby="contenuTitre">
+    <h3 id="contenuTitre">Créer un contenu</h3>
+    <div class="frow"><label for="ct_format">Format</label><select id="ct_format"></select></div>
+    <div class="frow"><label for="ct_net">Réseau</label><select id="ct_net"></select></div>
+    <div class="frow"><label for="ct_date">Jour</label><input type="date" id="ct_date"></div>
+    <div class="plan-modal-footer">
+      <button type="button" class="btn-cancel" onclick="closeContenu()">Annuler</button>
+      <button type="button" class="btn-save" onclick="confirmContenu()">Préparer le post</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODALE COPIER VERS UNE DATE -->
 <div class="copy-overlay" id="copyOverlay">
   <div class="copy-modal">
@@ -1773,6 +1811,7 @@ const DAYS_SHORT=['L','M','M','J','V','S','D'];
 const NET_LABELS={ig:'Instagram',li:'LinkedIn Perso',li_dov:'LinkedIn Dovozo',lp:'LinkedIn Page',tt:'TikTok',fb:'Facebook',yt:'YouTube',pi:'Pinterest',th:'Threads',x:'X',bl:'Blog'};
 const NET_CHOIX=['ig','tt','li','lp','fb','yt','pi','th','x'];
 const STATUS_LABELS=['À finaliser','À publier','Publié'];
+const POST_TYPES={reel:'Reel',story:'Story',carrousel:'Carrousel',photo:'Photo',video:'Vidéo',article:'Article','':'Non précisé'};
 
 // ── CLIENTS ── la liste est privée (données synchronisées) : aucun nom ajouté n'est écrit dans ce fichier
 const CLIENTS_KEY = 'cp_clients', CLIENT_ID = /^c_[a-z0-9]+$/;
@@ -1929,6 +1968,9 @@ let selectedWeek=getMonday(today);
 let currentView='today';
 const HOME_DAYS = 14;
 let homeIdeaIdx = 0;
+// Résultats à noter : de 3 à 14 jours après la publication, puis le rappel disparaît
+const RES_DES = 3, RES_MAX = 14, RES_CHAMPS = [['views','Vues'],['likes','Likes'],['comments','Comm.'],['shares','Partages'],['saves','Enreg.']];
+const resBrouillons = {}; // chiffres tapés mais pas encore validés : l'accueil peut se redessiner entre-temps
 const HICON = {
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
   edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>'
@@ -2785,6 +2827,18 @@ function renderTodoList(){
 function toggleModalTodo(i){modalTodos[i].done=!modalTodos[i].done;renderTodoList();}
 function removeTodo(i){modalTodos.splice(i,1);renderTodoList();}
 
+// Enregistre des résultats sur un post, avec leur date (sert aux courbes J+1, J+7, J+30)
+function ajouterReleve(p,res,ancien){
+  const hist=Array.isArray(ancien)?[...ancien]:[];
+  if(Object.keys(res).length){
+    p.results=res;
+    const auj=fmtDate(new Date()),snap={date:auj,...res},last=hist[hist.length-1];
+    const change=!last||Object.keys(res).some(k=>String(last[k]??'')!==String(res[k]));
+    if(change){if(last&&last.date===auj)hist[hist.length-1]=snap;else hist.push(snap);}
+  }
+  if(hist.length)p.resultsHistory=hist;
+}
+
 function savePost(){
   let p={
     network:document.getElementById('f_net').value,
@@ -2804,15 +2858,8 @@ function savePost(){
   };
   const _res={};['views','likes','comments','shares','saves'].forEach(k=>{const v=document.getElementById('f_r_'+k).value;if(v!=='')_res[k]=+v;});
   const _oldP=(editingIdx!==null&&posts[editingDay]&&posts[editingDay][editingIdx])?posts[editingDay][editingIdx]:null;
-  let _hist=(_oldP&&Array.isArray(_oldP.resultsHistory))?[..._oldP.resultsHistory]:[];
-  if(Object.keys(_res).length){
-    p.results=_res;
-    const _today=fmtDate(new Date()),_snap={date:_today,..._res},_last=_hist[_hist.length-1];
-    const _changed=!_last||Object.keys(_res).some(k=>String(_last[k]??'')!==String(_res[k]));
-    if(_changed){if(_last&&_last.date===_today)_hist[_hist.length-1]=_snap;else _hist.push(_snap);}
-  }
-  if(_hist.length)p.resultsHistory=_hist;
-  if(_oldP)['gcalEventId','publishedAt','_recId'].forEach(k=>{if(_oldP[k]&&p[k]===undefined)p[k]=_oldP[k];});
+  ajouterReleve(p,_res,_oldP&&_oldP.resultsHistory);
+  if(_oldP)['gcalEventId','publishedAt','_recId','resSkip','ficheNon'].forEach(k=>{if(_oldP[k]&&p[k]===undefined)p[k]=_oldP[k];});
   if(!posts[editingDay])posts[editingDay]=[];
   if(editingIdx!==null)posts[editingDay][editingIdx]=p;
   else posts[editingDay].push(p);
@@ -2830,7 +2877,7 @@ function savePost(){
   renderDayPosts(editingDay);
   renderCal();
   updateTodayBadge();
-  if(currentView==='stats')renderMain();
+  if(currentView==='stats'||currentView==='fiches')renderMain();
   showSyncStatus('✓ Post enregistré pour '+homeWhen(editingDay));
   calendrierAujourdhui();
 }
@@ -2854,7 +2901,7 @@ function dupPost(key,pi,e){
   let orig=posts[key][pi];
   let copy=JSON.parse(JSON.stringify(orig));
   copy.title=(copy.title||'Post sans titre')+' (copie)';
-  delete copy.results; delete copy.resultsHistory; delete copy.ideaUid; copy.uid=newUid();
+  delete copy.results; delete copy.resultsHistory; delete copy.ideaUid; delete copy.resSkip; copy.uid=newUid();
   delete copy.gcalEventId;
   posts[key].push(copy);
   savePosts();
@@ -2994,7 +3041,7 @@ function confirmCopyPost(){
   const copy = JSON.parse(JSON.stringify(orig));
   copy.recurring = false;
   copy.uid = newUid();
-  delete copy.results; delete copy.resultsHistory; delete copy.ideaUid; delete copy.publishedAt;
+  delete copy.results; delete copy.resultsHistory; delete copy.ideaUid; delete copy.publishedAt; delete copy.resSkip;
   delete copy.gcalEventId; // la copie doit avoir son propre événement Google
   if(!posts[targetDay]) posts[targetDay]=[];
   posts[targetDay].push(copy);
@@ -3029,7 +3076,7 @@ function generateRecurringPosts(){
         const exists = posts[targetKey].some(x=>x._recId===recId);
         if(!exists){
           const copy = JSON.parse(JSON.stringify(p));
-          delete copy.results; delete copy.resultsHistory; delete copy.ideaUid; copy.uid=recId;
+          delete copy.results; delete copy.resultsHistory; delete copy.ideaUid; delete copy.resSkip; copy.uid=recId;
           delete copy.gcalEventId; delete copy.publishedAt; delete copy.url;
           if(copy.status===2) copy.status=0;
           copy._recId = recId;
@@ -3802,6 +3849,7 @@ function renderFichesView(strip){
   addBtn.onclick=()=>openFicheModal();
   wrap.appendChild(addBtn);
   const fiches=loadFiches();
+  const aRelier=blocRelier(fiches); if(aRelier) wrap.appendChild(aRelier);
   if(fiches.length===0){
     const empty=document.createElement('div'); empty.style.cssText='text-align:center;color:var(--text-muted);font-size:13px;padding:30px 0';
     empty.textContent='Aucune fiche pour le moment. Crée ta première fiche de lecture !';
@@ -3810,7 +3858,7 @@ function renderFichesView(strip){
     const grid=document.createElement('div'); grid.className='fiches-grid';
     fiches.forEach(f=>{
       const card=document.createElement('div'); card.className='fiche-card';
-      card.onclick=(e)=>{ if(!e.target.closest('.fiche-card-actions')) openFicheModal(f.id); };
+      card.onclick=(e)=>{ if(!e.target.closest('.fiche-card-actions,.fiche-contenus')) openFicheModal(f.id); };
       const stars = f.note ? fcStarsHtml(f.note) : '';
       card.innerHTML=`
         <div class="fiche-card-actions">
@@ -3827,6 +3875,7 @@ function renderFichesView(strip){
             <div class="fiche-card-meta">${f.genre?`<span>${escFc(f.genre)}</span>`:''}${f.annee?`<span>${escFc(f.annee)}</span>`:''}</div>
           </div>
         </div>`;
+      card.appendChild(ficheContenus(f));
       grid.appendChild(card);
     });
     wrap.appendChild(grid);
@@ -4512,6 +4561,131 @@ function syncReadJson(k, d) { try { const v = syncParse(store.get(k)); return v 
 function syncParse(raw) {
   if (!raw || !raw.includes('"img@')) return JSON.parse(raw);
   return JSON.parse(raw, (k, v) => typeof v === 'string' && /^img@[0-9a-z]+$/.test(v) ? undefined : v);
+}
+
+// ── FICHES ⇄ POSTS ⇄ RÉSULTATS ── le lien est « ficheId », enregistré sur le post
+const datePost = d => homeDate(d).toLocaleDateString('fr-FR', { day:'numeric', month:'short', ...(d.slice(0, 4) !== fmtDate(new Date()).slice(0, 4) && { year:'numeric' }) });
+function postsDeFiche(id) {
+  return Object.keys(posts).sort().reverse().flatMap(d => (posts[d] || []).map((p, idx) => ({ d, idx, p }))).filter(x => x.p.ficheId === id);
+}
+function ficheContenus(f) {
+  const z = hEl('div', 'fiche-contenus'), l = postsDeFiche(f.id), max = 3;
+  z.appendChild(hEl('span', '', l.length ? l.length + (l.length > 1 ? ' contenus' : ' contenu') : 'Aucun contenu pour ce livre'));
+  l.slice(0, max).forEach(x => {
+    const r = postRes(x.p), b = hEl('button', 'fiche-post', (x.p.title || 'Post sans titre') + ' · ' + datePost(x.d) + ' · ' + (r && r.views != null ? statFmt(r.views) + ' vues' : STATUS_LABELS[x.p.status || 0]));
+    b.type = 'button'; b.onclick = e => homeOpen(x, e); z.appendChild(b);
+  });
+  if (l.length > max) z.appendChild(hEl('span', '', 'Et ' + (l.length - max) + ' de plus'));
+  const c = hEl('button', 'fiche-creer', 'Créer un contenu'); c.type = 'button'; c.onclick = () => openContenu(f.id); z.appendChild(c);
+  return z;
+}
+
+let contenuFiche = null;
+function openContenu(id) {
+  contenuFiche = id;
+  const g = x => document.getElementById(x), fo = g('ct_format'), ne = g('ct_net');
+  fo.textContent = ''; [['photo','Avis en photo'],['carrousel','Carrousel'],['reel','Reel ou vidéo'],['story','Story']].forEach(([v, l]) => fo.add(new Option(l, v)));
+  ne.textContent = ''; PROFILES[currentProfile].networks.forEach(n => ne.add(new Option(n.label, n.value)));
+  g('ct_date').value = homeFreeDay();
+  g('contenuOverlay').classList.add('open'); fo.focus();
+}
+function closeContenu() { document.getElementById('contenuOverlay').classList.remove('open'); }
+// Début de l'avis, coupé à la fin d'une phrase (sinon d'un mot)
+function debutAvis(t, max = 500) {
+  t = (t || '').trim();
+  if (t.length <= max) return t;
+  const bout = t.slice(0, max), fin = Math.max(...['. ', '! ', '? ', '… ', '.\n', '!\n', '?\n'].map(s => bout.lastIndexOf(s)));
+  return fin > 80 ? bout.slice(0, fin + 1) : bout.replace(/\s+\S*$/, '') + '…';
+}
+function confirmContenu() {
+  const g = x => document.getElementById(x), f = getFicheById(contenuFiche), jour = g('ct_date').value, net = g('ct_net').value, format = g('ct_format').value;
+  if (!f || !jour) { g('ct_date').focus(); return; }
+  closeContenu();
+  openPostModal(jour);
+  updateNetworkOptions(net);
+  const noms = { photo:'Avis', carrousel:'Carrousel', reel:'Vidéo', story:'Story' };
+  if (format === 'reel' && ['ig','fb'].includes(net)) noms.reel = 'Reel';
+  g('f_ctype').value = noms[format] === 'Vidéo' ? 'video' : format;
+  g('f_title').value = noms[format] + ' : ' + (f.titre || 'Sans titre');
+  g('f_desc').value = [(f.titre || '') + (f.auteur ? ', de ' + f.auteur : ''), f.note ? 'Ma note : ' + fcFmtNote(f.note) + '/5' : '', format === 'story' ? '' : debutAvis(f.avis)].filter(Boolean).join('\n\n');
+  g('f_tags').value = (f.genre || '').split(/[,;\/]/).map(s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')).filter(Boolean).map(s => '#' + s).join(' ');
+  if (f.cover) { modalImages = [f.cover]; renderImgPreviews(); }
+  populateFicheSelect(f.id);
+  selectStatus(0); renderTodoList();
+}
+
+// Posts dont le titre contient celui d'un livre : lien proposé, jamais posé tout seul
+const sansAccent = s => ' ' + (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+function liensProposes(fiches) {
+  const t = fiches.map(f => ({ f, k: sansAccent(f.titre) })).filter(x => x.k.length > 5).sort((a, b) => b.k.length - a.k.length), out = [];
+  Object.keys(posts).sort().reverse().forEach(d => (posts[d] || []).forEach((p, idx) => {
+    if (p.ficheId) return;
+    const k = sansAccent(p.title), x = t.find(x => k.includes(x.k) && !(p.ficheNon || []).includes(x.f.id));
+    if (x) out.push({ d, idx, p, f: x.f });
+  }));
+  return out;
+}
+function blocRelier(fiches) {
+  const l = liensProposes(fiches); if (!l.length) return null;
+  const z = hEl('section', 'relier'); z.appendChild(hEl('h3', '', l.length > 1 ? 'Ces posts parlent-ils de tes livres ?' : 'Ce post parle-t-il de ton livre ?'));
+  l.slice(0, 5).forEach(x => {
+    const r = hEl('div', 'relier-l'), t = hEl('span', '', x.p.title), a = hEl('div');
+    t.appendChild(hEl('small', '', datePost(x.d) + ', fiche « ' + (x.f.titre || '') + ' »'));
+    const choix = fn => () => { const q = findPostByUid(x.p.uid); if (q) { fn(q.p); savePosts(); } renderMain(); };
+    a.append(hBtn('Relier', choix(p => { p.ficheId = x.f.id; })), hBtn('Non', choix(p => { p.ficheNon = [...(p.ficheNon || []), x.f.id]; })));
+    r.append(t, a); z.appendChild(r);
+  });
+  return z;
+}
+
+// Accueil : résultats à noter
+function resultatsANoter() {
+  const auj = fmtDate(new Date()), out = [];
+  Object.keys(posts).sort().forEach(d => {
+    const n = dayDiff(auj, d); if (n < RES_DES || n > RES_MAX) return;
+    (posts[d] || []).forEach(p => { if (p.status === 2 && p.uid && !p.resSkip && !postRes(p)) out.push({ d, p }); });
+  });
+  return out;
+}
+function homeResultats() {
+  const l = resultatsANoter(); if (!l.length) return null;
+  const s = hEl('section', 'home-sec'); s.appendChild(hEl('h3', '', 'Résultats à noter'));
+  l.slice(0, 5).forEach(({ d, p }) => {
+    const r = hEl('div', 'res-l'), c = hEl('form', 'res-champs'), b = resBrouillons[p.uid] = resBrouillons[p.uid] || {};
+    r.append(hEl('b', '', p.title || 'Post sans titre'), hEl('small', '', [NET_LABELS[p.network], POST_TYPES[p.contentType || ''] !== 'Non précisé' && POST_TYPES[p.contentType || ''], 'publié ' + homeWhen(d)].filter(Boolean).join(', ')));
+    RES_CHAMPS.forEach(([k, nom]) => {
+      const lb = hEl('label', '', nom), i = hEl('input'); i.type = 'number'; i.min = 0; i.step = 1; i.inputMode = 'numeric'; i.value = b[k] ?? '';
+      i.oninput = () => { b[k] = i.value; }; lb.appendChild(i); c.appendChild(lb);
+    });
+    const fin = (fn, msg) => { const q = findPostByUid(p.uid); if (q) { fn(q.p); savePosts(); showSyncStatus(msg); } delete resBrouillons[p.uid]; };
+    const ok = hBtn('OK', null, 'primary'); ok.type = 'submit';
+    c.onsubmit = e => {
+      e.preventDefault();
+      const res = {}; RES_CHAMPS.forEach(([k]) => { if ((b[k] ?? '') !== '') res[k] = +b[k]; });
+      if (!Object.keys(res).length) { c.querySelector('input').focus(); return; }
+      fin(q => ajouterReleve(q, res, q.resultsHistory), '✓ Résultats notés');
+    };
+    c.append(ok, hBtn('Passer', () => fin(q => { q.resSkip = true; }, 'Rappel retiré. Tu peux toujours les noter dans le post.')));
+    r.appendChild(c); s.appendChild(r);
+  });
+  if (l.length > 5) s.appendChild(hEl('p', 'home-empty', 'Et ' + (l.length - 5) + ' de plus ensuite.'));
+  return s;
+}
+
+// Suivi : ce que donnent les livres et les genres
+function statsLivresCard() {
+  if (!PROFILES[currentProfile].fiches) return '';
+  const fiches = new Map(loadFiches().map(f => [f.id, f])), all = statsPostListAllNets().filter(i => fiches.has(i.p.ficheId));
+  const head = '<h3 style="margin:0 0 6px">Tes livres</h3>';
+  if (!all.length) return `<div class="st-card">${head}<div class="st-empty">Aucun post relié à une fiche n’a encore de résultats sur cette période.<br>Crée un contenu depuis une fiche, ou choisis la fiche dans un post existant.<br><button class="st-btn" style="margin-top:12px" onclick="goView('fiches')">Voir mes fiches</button></div></div>`;
+  const table = (nom, cle) => {
+    const g = new Map(); all.forEach(i => { new Set(cle(fiches.get(i.p.ficheId))).forEach(k => { if (!g.has(k)) g.set(k, []); g.get(k).push(i.r); }); });
+    if (!g.size) return '';
+    const moy = (a, m) => sAvg(a.map(r => r[m]).filter(v => v != null));
+    const l = [...g].map(([k, a]) => ({ k, n: a.length, v: moy(a, 'views'), e: moy(a, 'eng'), s: moy(a, 'saves') })).sort((a, b) => (b.v ?? -1) - (a.v ?? -1));
+    return `<div class="st-table-wrap" style="margin-top:10px"><table class="st-table"><thead><tr><th>${nom}</th><th>Posts</th><th>Vues</th><th>Engag.</th><th>Enreg.</th></tr></thead><tbody>${l.map(r => `<tr><td style="white-space:normal">${escFc(r.k)}</td><td>${r.n}</td><td><b>${statFmt(r.v)}</b></td><td>${statFmt(r.e, 'eng')}</td><td>${statFmt(r.s)}</td></tr>`).join('')}</tbody></table></div>`;
+  };
+  return `<div class="st-card">${head}<p class="st-hint">Moyennes par post, du plus vu au moins vu. Un seul post ne suffit pas pour juger un livre.</p>${table('Livre', f => [f.titre || 'Sans titre'])}${table('Genre', f => (f.genre || '').split(/[,;\/]/).map(s => s.trim().toLowerCase()).filter(Boolean).map(homeCap))}</div>`;
 }
 
 // Donne un identifiant stable (identique sur tous les appareils) aux anciens éléments.
@@ -5219,7 +5393,7 @@ function renderStats(strip){
     <div class="st-card"><div class="st-toolbar">${sel('metric',Object.entries(STAT_METRICS),m)}${sel('period',[[30,'30 jours'],[90,'3 mois'],[365,'12 mois'],[0,'Tout']],statsUI.period)}</div></div>
     ${statsCompletenessHtml()}${statsHighlightsHtml()}${statsOverviewHtml()}
     <div class="st-card st-chart"><h3>${STAT_METRICS[m]}</h3>${statsChart(inP,m)}</div>
-    ${statsGainCard()}${statsPostsCard()}${statsProgressCard()}${statsCrossCard()}${statsVolumeCard()}${statsFormatCard()}${statsHashtagCard()}${statsSnapshotCard()}${statsJCard()}
+    ${statsGainCard()}${statsPostsCard()}${statsLivresCard()}${statsProgressCard()}${statsCrossCard()}${statsVolumeCard()}${statsFormatCard()}${statsHashtagCard()}${statsSnapshotCard()}${statsJCard()}
     <div class="st-card"><h3>Ajouter une mesure</h3>
       <div class="st-form" onkeydown="if(event.key==='Enter')statsAdd()">
         <label>Date<input type="date" id="stDate" value="${statsUI.lastDate||today}"></label>
@@ -5310,7 +5484,6 @@ function statsImportCsv(input){
 }
 
 /* ═══════════════ PERFORMANCE PAR PUBLICATION ═══════════════ */
-const POST_TYPES={reel:'Reel',story:'Story',carrousel:'Carrousel',photo:'Photo',video:'Vidéo',article:'Article','':'Non précisé'};
 statsUI.postNet='';statsUI.postSort='eng';
 function postRes(p){
   const r=p.results;if(!r)return null;
@@ -5491,6 +5664,7 @@ function renderTodayView(strip) {
   head.appendChild(hEl('span', '', free ? free + (free > 1 ? ' jours libres' : ' jour libre') : 'Aucun jour libre'));
   sec.appendChild(head); sec.appendChild(grid);
   const bas = hEl('div', 'rg-bas'); bas.appendChild(sec); bas.appendChild(prep); home.appendChild(bas);
+  const res = homeResultats(); if (res) home.appendChild(res);
 
   // Une idée à planifier
   const ideas = loadIdeas(currentProfile), todo = ideas.map((it, i) => ({ it, i })).filter(x => ideaStatus(x.it) === 'todo');
