@@ -603,6 +603,23 @@ svg.icon{display:block}
 .fiche-post:hover{border-color:var(--accent)}
 .fiche-creer{min-height:40px;border:0;border-radius:9px;background:var(--accent);color:var(--accent-text);font-size:13px;font-weight:650;cursor:pointer}
 .fiche-creer:hover{filter:brightness(.92)}
+.fiche-relier{min-height:40px;border:1px solid var(--line-dark);border-radius:9px;background:none;color:var(--day-color);font-size:13px;font-weight:650;cursor:pointer}
+.fiche-relier:hover{border-color:var(--accent)}
+#linkPickerOv.choix{position:fixed;inset:0;z-index:260;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(22,25,31,.48)}
+.choix-boite{display:flex;flex-direction:column;width:min(560px,100%);max-height:82vh;overflow:hidden;border-radius:14px;background:var(--day-bg);color:var(--day-color);font-family:var(--day-font)}
+.choix-tete{padding:18px 20px 14px;border-bottom:1px solid var(--border)}
+.choix-tete h3{font-size:18px;font-weight:700;line-height:1.3}
+.choix-tete p{margin-top:4px;font-size:13px;color:var(--text-muted)}
+.choix-liste{flex:1;min-height:0;overflow-y:auto;padding:6px 12px}
+.choix-l{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px;border-radius:9px;font-size:14px;line-height:1.35;cursor:pointer}
+.choix-l:hover{background:color-mix(in srgb,var(--miel) 45%,var(--day-bg))}
+.choix-l input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+.choix-l small{display:block;font-size:12.5px;color:var(--text-muted)}
+.fiches-choix{max-height:212px;overflow-y:auto;padding:4px;border:1px solid var(--line-dark);border-radius:9px;background:var(--day-bg)}
+.frow .choix-l{display:flex;min-height:44px;margin:0;padding:6px 8px;font-size:14px;font-weight:500;color:var(--day-color)}
+.frow .choix-l input{width:20px;height:20px;min-height:0;margin:0;padding:0}
+#contenuOverlay .plan-modal{width:min(440px,100%);max-height:100%;overflow-y:auto}
+.choix-pied{display:flex;justify-content:flex-end;padding:12px 20px;border-top:1px solid var(--border)}
 .relier{padding:16px 18px;border:1px solid var(--border);border-radius:12px;background:var(--day-bg);color:var(--day-color)}
 .relier h3{font-size:16px;font-weight:700}
 .relier-l{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;font-size:14px;line-height:1.4}
@@ -1355,8 +1372,8 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
         </div>
       </div>
       <div class="frow" id="ficheLinkRow" style="display:none">
-        <label>📚 Fiche de lecture liée</label>
-        <select id="f_fiche"><option value="">— Aucune —</option></select>
+        <label id="f_fichesLbl">📚 Livres dont parle ce post</label>
+        <div class="fiches-choix" id="f_fiches" role="group" aria-labelledby="f_fichesLbl"></div>
       </div>
       <div class="frow">
         <label>Statut</label>
@@ -1570,6 +1587,7 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
 <div class="plan-overlay" id="contenuOverlay" onclick="overlayClick(event,'contenuOverlay')">
   <div class="plan-modal" role="dialog" aria-modal="true" aria-labelledby="contenuTitre">
     <h3 id="contenuTitre">Créer un contenu</h3>
+    <div class="frow"><label id="ct_livresLbl">Livres</label><div class="fiches-choix" id="ct_livres" role="group" aria-labelledby="ct_livresLbl"></div></div>
     <div class="frow"><label for="ct_format">Format</label><select id="ct_format"></select></div>
     <div class="frow"><label for="ct_net">Réseau</label><select id="ct_net"></select></div>
     <div class="frow"><label for="ct_date">Jour</label><input type="date" id="ct_date"></div>
@@ -2631,7 +2649,8 @@ function createPostCard(p,key,pi){
   let ctHTML=p.contentType?`<span class="ct-badge ${ctClasses[p.contentType]||''}">${ctLabels[p.contentType]||''}</span>`:'';
   let recurringHTML=p.recurring?`<div class="recurring-badge">🔁 Récurrent</div>`:'';
   let ficheHTML='';
-  if(p.ficheId){ const fc=getFicheById(p.ficheId); if(fc) ficheHTML=`<button class="pc-fiche" onclick="openFicheFromPost('${p.ficheId}',event)" title="Ouvrir la fiche de lecture">📚 ${escFc(fc.titre||'Fiche')}</button>`; }
+  const livres=fichesDuPost(p).map(getFicheById).filter(Boolean);
+  if(livres.length) ficheHTML='<div style="display:flex;flex-wrap:wrap;gap:0 4px">'+livres.slice(0,3).map(fc=>`<button class="pc-fiche" onclick="openFicheFromPost('${fc.id}',event)" title="Ouvrir la fiche de lecture">📚 ${escFc(fc.titre||'Fiche')}</button>`).join('')+(livres.length>3?`<span class="pc-fiche" style="cursor:default">+ ${livres.length-3}</span>`:'')+'</div>';
 
   card.innerHTML=`
     ${recurringHTML}
@@ -2708,7 +2727,7 @@ function openPostModal(day){
   document.getElementById('todoList').innerHTML='';
   document.getElementById('todoInput').value='';
   document.getElementById('todosSection').style.display='none';
-  populateFicheSelect('');
+  populateFicheSelect([]);
   resetStatusBtns(-1);
   document.getElementById('postOverlay').classList.add('open');
 }
@@ -2734,7 +2753,7 @@ function openEditModal(key,pi,e){
   renderImgPreviews();
   renderTodoList();
   document.getElementById('todosSection').style.display=modalStatus===0?'block':'none';
-  populateFicheSelect(p.ficheId||'');
+  populateFicheSelect(fichesDuPost(p));
   resetStatusBtns(modalStatus);
   document.getElementById('postOverlay').classList.add('open');
 }
@@ -2851,7 +2870,7 @@ function savePost(){
     time:document.getElementById('f_time').value||'',
     url:document.getElementById('f_url').value||'',
     videoUrl:document.getElementById('f_video').value||'',
-    ficheId:document.getElementById('f_fiche').value||'',
+    ficheIds:fichesCochees('f_fiches'),
     todos:modalTodos,
     status:modalStatus,
     recurring:document.getElementById('f_recurring').checked
@@ -4037,14 +4056,23 @@ function printCurrentFiche(){ printFicheObj(buildFicheFromForm()); }
 // Lien fiche ↔ post
 function populateFicheSelect(selectedId){
   const row=document.getElementById('ficheLinkRow');
-  const sel=document.getElementById('f_fiche');
-  if(!row||!sel) return;
-  if(!PROFILES[currentProfile].fiches){ row.style.display='none'; sel.value=''; return; }
-  row.style.display='';
-  const fiches=loadFiches();
-  sel.innerHTML='<option value="">— Aucune —</option>'+fiches.map(f=>`<option value="${f.id}">${escFc(f.titre||'Sans titre')}${f.auteur?' — '+escFc(f.auteur):''}</option>`).join('');
-  sel.value=selectedId||'';
+  // La liste reste remplie même masquée : un client sans rubrique Fiches garde ses anciens liens
+  listeFiches('f_fiches',selectedId);
+  row.style.display=PROFILES[currentProfile].fiches?'':'none';
 }
+// Cases à cocher, les livres déjà choisis en premier
+function listeFiches(zone,coches){
+  const z=document.getElementById(zone);z.textContent='';
+  const l=loadFiches().slice().reverse().sort((a,b)=>coches.includes(b.id)-coches.includes(a.id));
+  l.forEach(f=>{
+    const lb=hEl('label','choix-l'),c=hEl('input'),t=hEl('span','',f.titre||'Sans titre');
+    c.type='checkbox';c.value=f.id;c.checked=coches.includes(f.id);
+    if(f.auteur)t.appendChild(hEl('small','',f.auteur));
+    lb.append(c,t);z.appendChild(lb);
+  });
+  if(!l.length)z.appendChild(hEl('p','home-empty','Aucune fiche de lecture pour le moment.'));
+}
+const fichesCochees=zone=>[...document.querySelectorAll('#'+zone+' input:checked')].map(c=>c.value);
 function openFicheFromPost(id,e){ if(e)e.stopPropagation(); openFicheModal(id); }
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -4563,10 +4591,15 @@ function syncParse(raw) {
   return JSON.parse(raw, (k, v) => typeof v === 'string' && /^img@[0-9a-z]+$/.test(v) ? undefined : v);
 }
 
-// ── FICHES ⇄ POSTS ⇄ RÉSULTATS ── le lien est « ficheId », enregistré sur le post
+// ── FICHES ⇄ POSTS ⇄ RÉSULTATS ── les livres d'un post sont dans « ficheIds » (avant : un seul, « ficheId »)
+function fichesDuPost(p) { return Array.isArray(p.ficheIds) ? p.ficheIds : p.ficheId ? [p.ficheId] : []; }
+function lierFiche(p, id, oui) {
+  const l = fichesDuPost(p).filter(x => x !== id); if (oui) l.push(id);
+  p.ficheIds = l; delete p.ficheId;
+}
 const datePost = d => homeDate(d).toLocaleDateString('fr-FR', { day:'numeric', month:'short', ...(d.slice(0, 4) !== fmtDate(new Date()).slice(0, 4) && { year:'numeric' }) });
 function postsDeFiche(id) {
-  return Object.keys(posts).sort().reverse().flatMap(d => (posts[d] || []).map((p, idx) => ({ d, idx, p }))).filter(x => x.p.ficheId === id);
+  return Object.keys(posts).sort().reverse().flatMap(d => (posts[d] || []).map((p, idx) => ({ d, idx, p }))).filter(x => fichesDuPost(x.p).includes(id));
 }
 function ficheContenus(f) {
   const z = hEl('div', 'fiche-contenus'), l = postsDeFiche(f.id), max = 3;
@@ -4577,12 +4610,37 @@ function ficheContenus(f) {
   });
   if (l.length > max) z.appendChild(hEl('span', '', 'Et ' + (l.length - max) + ' de plus'));
   const c = hEl('button', 'fiche-creer', 'Créer un contenu'); c.type = 'button'; c.onclick = () => openContenu(f.id); z.appendChild(c);
+  const l2 = hEl('button', 'fiche-relier', 'Relier un post existant'); l2.type = 'button'; l2.onclick = () => openRelier(f.id); z.appendChild(l2);
   return z;
 }
 
-let contenuFiche = null;
+// Liste des posts à cocher : cocher relie, décocher retire le lien (un livre peut avoir plusieurs posts, et un post plusieurs livres)
+function openRelier(id) {
+  const f = getFicheById(id); if (!f) return;
+  const ov = hEl('div', 'choix'), bo = hEl('div', 'choix-boite'), te = hEl('div', 'choix-tete'), li = hEl('div', 'choix-liste'), pi = hEl('div', 'choix-pied');
+  ov.id = 'linkPickerOv'; bo.setAttribute('role', 'dialog'); bo.setAttribute('aria-modal', 'true'); bo.setAttribute('aria-label', 'Relier des posts à ' + (f.titre || 'cette fiche'));
+  te.append(hEl('h3', '', 'Quels posts parlent de « ' + (f.titre || 'Sans titre') + ' » ?'), hEl('p', '', 'Coche un ou plusieurs posts. C’est enregistré tout de suite.'));
+  Object.keys(posts).sort().reverse().forEach(d => (posts[d] || []).forEach(p => {
+    if (!p.uid) p.uid = newUid();
+    const l = hEl('label', 'choix-l'), c = hEl('input'), t = hEl('span', '', p.title || 'Post sans titre'), s = hEl('small');
+    const infos = q => { const a = fichesDuPost(q).filter(x => x !== id).map(getFicheById).filter(Boolean); s.textContent = [datePost(d), NET_LABELS[q.network] || q.network, a.length && 'parle aussi de ' + a.map(x => x.titre).join(', ')].filter(Boolean).join(' · '); };
+    c.type = 'checkbox'; c.checked = fichesDuPost(p).includes(id); infos(p);
+    c.onchange = () => {
+      const q = findPostByUid(p.uid); if (!q) return;
+      lierFiche(q.p, id, c.checked); savePosts(); infos(q.p);
+    };
+    t.appendChild(s); l.append(c, t); li.appendChild(l);
+  }));
+  if (!li.children.length) li.appendChild(hEl('p', 'home-empty', 'Aucun post dans le calendrier.'));
+  const fermer = () => { ov.remove(); document.removeEventListener('keydown', echap); renderMain(); }, echap = e => { if (e.key === 'Escape') fermer(); };
+  const ok = hBtn('Terminé', fermer); ok.className = 'btn-save'; pi.appendChild(ok);
+  ov.onclick = e => { if (e.target === ov) fermer(); };
+  document.addEventListener('keydown', echap);
+  bo.append(te, li, pi); ov.appendChild(bo); document.body.appendChild(ov); ok.focus();
+}
+
 function openContenu(id) {
-  contenuFiche = id;
+  listeFiches('ct_livres', [id]);
   const g = x => document.getElementById(x), fo = g('ct_format'), ne = g('ct_net');
   fo.textContent = ''; [['photo','Avis en photo'],['carrousel','Carrousel'],['reel','Reel ou vidéo'],['story','Story']].forEach(([v, l]) => fo.add(new Option(l, v)));
   ne.textContent = ''; PROFILES[currentProfile].networks.forEach(n => ne.add(new Option(n.label, n.value)));
@@ -4598,19 +4656,22 @@ function debutAvis(t, max = 500) {
   return fin > 80 ? bout.slice(0, fin + 1) : bout.replace(/\s+\S*$/, '') + '…';
 }
 function confirmContenu() {
-  const g = x => document.getElementById(x), f = getFicheById(contenuFiche), jour = g('ct_date').value, net = g('ct_net').value, format = g('ct_format').value;
-  if (!f || !jour) { g('ct_date').focus(); return; }
+  const g = x => document.getElementById(x), livres = fichesCochees('ct_livres').map(getFicheById).filter(Boolean), jour = g('ct_date').value, net = g('ct_net').value, format = g('ct_format').value;
+  if (!livres.length) { g('ct_livres').querySelector('input').focus(); return; }
+  if (!jour) { g('ct_date').focus(); return; }
   closeContenu();
   openPostModal(jour);
   updateNetworkOptions(net);
-  const noms = { photo:'Avis', carrousel:'Carrousel', reel:'Vidéo', story:'Story' };
+  const titres = livres.map(f => f.titre || 'Sans titre'), noms = { photo:'Avis', carrousel:'Carrousel', reel:'Vidéo', story:'Story' };
   if (format === 'reel' && ['ig','fb'].includes(net)) noms.reel = 'Reel';
   g('f_ctype').value = noms[format] === 'Vidéo' ? 'video' : format;
-  g('f_title').value = noms[format] + ' : ' + (f.titre || 'Sans titre');
-  g('f_desc').value = [(f.titre || '') + (f.auteur ? ', de ' + f.auteur : ''), f.note ? 'Ma note : ' + fcFmtNote(f.note) + '/5' : '', format === 'story' ? '' : debutAvis(f.avis)].filter(Boolean).join('\n\n');
-  g('f_tags').value = (f.genre || '').split(/[,;\/]/).map(s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')).filter(Boolean).map(s => '#' + s).join(' ');
-  if (f.cover) { modalImages = [f.cover]; renderImgPreviews(); }
-  populateFicheSelect(f.id);
+  g('f_title').value = noms[format] + ' : ' + (livres.length > 3 ? livres.length + ' livres' : titres.slice(0, -1).join(', ') + (titres.length > 1 ? ' et ' : '') + titres[titres.length - 1]);
+  const f = livres[0];
+  // Plusieurs livres : une ligne par livre. Un seul : sa note et le début de l'avis
+  g('f_desc').value = livres.length > 1 ? livres.map(f => (f.titre || 'Sans titre') + (f.auteur ? ', de ' + f.auteur : '') + (f.note ? ' : ' + fcFmtNote(f.note) + '/5' : '')).join('\n') : [(f.titre || '') + (f.auteur ? ', de ' + f.auteur : ''), f.note ? 'Ma note : ' + fcFmtNote(f.note) + '/5' : '', format === 'story' ? '' : debutAvis(f.avis)].filter(Boolean).join('\n\n');
+  g('f_tags').value = [...new Set(livres.flatMap(f => (f.genre || '').split(/[,;\/]/)).map(s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')).filter(Boolean))].map(s => '#' + s).join(' ');
+  modalImages = livres.map(f => f.cover).filter(Boolean); renderImgPreviews();
+  populateFicheSelect(livres.map(f => f.id));
   selectStatus(0); renderTodoList();
 }
 
@@ -4619,9 +4680,8 @@ const sansAccent = s => ' ' + (s || '').normalize('NFD').replace(/[\u0300-\u036f
 function liensProposes(fiches) {
   const t = fiches.map(f => ({ f, k: sansAccent(f.titre) })).filter(x => x.k.length > 5).sort((a, b) => b.k.length - a.k.length), out = [];
   Object.keys(posts).sort().reverse().forEach(d => (posts[d] || []).forEach((p, idx) => {
-    if (p.ficheId) return;
-    const k = sansAccent(p.title), x = t.find(x => k.includes(x.k) && !(p.ficheNon || []).includes(x.f.id));
-    if (x) out.push({ d, idx, p, f: x.f });
+    const k = sansAccent(p.title), deja = [...fichesDuPost(p), ...(p.ficheNon || [])];
+    t.filter(x => k.includes(x.k) && !deja.includes(x.f.id)).forEach(x => out.push({ d, idx, p, f: x.f }));
   }));
   return out;
 }
@@ -4632,7 +4692,7 @@ function blocRelier(fiches) {
     const r = hEl('div', 'relier-l'), t = hEl('span', '', x.p.title), a = hEl('div');
     t.appendChild(hEl('small', '', datePost(x.d) + ', fiche « ' + (x.f.titre || '') + ' »'));
     const choix = fn => () => { const q = findPostByUid(x.p.uid); if (q) { fn(q.p); savePosts(); } renderMain(); };
-    a.append(hBtn('Relier', choix(p => { p.ficheId = x.f.id; })), hBtn('Non', choix(p => { p.ficheNon = [...(p.ficheNon || []), x.f.id]; })));
+    a.append(hBtn('Relier', choix(p => lierFiche(p, x.f.id, true))), hBtn('Non', choix(p => { p.ficheNon = [...(p.ficheNon || []), x.f.id]; })));
     r.append(t, a); z.appendChild(r);
   });
   return z;
@@ -4675,17 +4735,17 @@ function homeResultats() {
 // Suivi : ce que donnent les livres et les genres
 function statsLivresCard() {
   if (!PROFILES[currentProfile].fiches) return '';
-  const fiches = new Map(loadFiches().map(f => [f.id, f])), all = statsPostListAllNets().filter(i => fiches.has(i.p.ficheId));
+  const fiches = new Map(loadFiches().map(f => [f.id, f])), all = statsPostListAllNets().filter(i => fichesDuPost(i.p).some(id => fiches.has(id)));
   const head = '<h3 style="margin:0 0 6px">Tes livres</h3>';
-  if (!all.length) return `<div class="st-card">${head}<div class="st-empty">Aucun post relié à une fiche n’a encore de résultats sur cette période.<br>Crée un contenu depuis une fiche, ou choisis la fiche dans un post existant.<br><button class="st-btn" style="margin-top:12px" onclick="goView('fiches')">Voir mes fiches</button></div></div>`;
+  if (!all.length) return `<div class="st-card">${head}<div class="st-empty">Aucun post relié à une fiche n’a encore de résultats sur cette période.<br>Crée un contenu depuis une fiche, ou relie-la à un post existant.<br><button class="st-btn" style="margin-top:12px" onclick="goView('fiches')">Voir mes fiches</button></div></div>`;
   const table = (nom, cle) => {
-    const g = new Map(); all.forEach(i => { new Set(cle(fiches.get(i.p.ficheId))).forEach(k => { if (!g.has(k)) g.set(k, []); g.get(k).push(i.r); }); });
+    const g = new Map(); all.forEach(i => { new Set(fichesDuPost(i.p).filter(id => fiches.has(id)).flatMap(id => cle(fiches.get(id)))).forEach(k => { if (!g.has(k)) g.set(k, []); g.get(k).push(i.r); }); });
     if (!g.size) return '';
     const moy = (a, m) => sAvg(a.map(r => r[m]).filter(v => v != null));
     const l = [...g].map(([k, a]) => ({ k, n: a.length, v: moy(a, 'views'), e: moy(a, 'eng'), s: moy(a, 'saves') })).sort((a, b) => (b.v ?? -1) - (a.v ?? -1));
     return `<div class="st-table-wrap" style="margin-top:10px"><table class="st-table"><thead><tr><th>${nom}</th><th>Posts</th><th>Vues</th><th>Engag.</th><th>Enreg.</th></tr></thead><tbody>${l.map(r => `<tr><td style="white-space:normal">${escFc(r.k)}</td><td>${r.n}</td><td><b>${statFmt(r.v)}</b></td><td>${statFmt(r.e, 'eng')}</td><td>${statFmt(r.s)}</td></tr>`).join('')}</tbody></table></div>`;
   };
-  return `<div class="st-card">${head}<p class="st-hint">Moyennes par post, du plus vu au moins vu. Un seul post ne suffit pas pour juger un livre.</p>${table('Livre', f => [f.titre || 'Sans titre'])}${table('Genre', f => (f.genre || '').split(/[,;\/]/).map(s => s.trim().toLowerCase()).filter(Boolean).map(homeCap))}</div>`;
+  return `<div class="st-card">${head}<p class="st-hint">Moyennes par post, du plus vu au moins vu. Un post qui parle de plusieurs livres compte pour chacun d’eux. Un seul post ne suffit pas pour juger un livre.</p>${table('Livre', f => [f.titre || 'Sans titre'])}${table('Genre', f => (f.genre || '').split(/[,;\/]/).map(s => s.trim().toLowerCase()).filter(Boolean).map(homeCap))}</div>`;
 }
 
 // Donne un identifiant stable (identique sur tous les appareils) aux anciens éléments.
