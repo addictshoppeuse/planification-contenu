@@ -1261,6 +1261,41 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
 .colis-l-c select{flex:0 1 150px!important;width:150px!important}
 .at-aide{margin-top:10px}
 @media(max-width:600px){.at-l:has(.at-ico+.at-ico){flex-wrap:wrap;gap:4px 8px}.at-l:has(.at-ico+.at-ico) .at-txt{flex-basis:calc(100% - 28px)}.at-txt+.at-ico:has(+.at-ico){margin-left:auto}.at-l:has(.at-ico+.at-ico) .at-ico{width:44px}}
+
+/* ── Corbeille, recherche, préparation par lots ── */
+#annulerToast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 24px);padding:8px 8px 8px 18px;border-radius:12px;background:var(--ink);color:var(--cream);font-family:var(--day-font);font-size:14px;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+#annulerToast button{min-height:40px;flex:none;padding:0 16px;border:0;border-radius:8px;background:var(--gold);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+.corb-l{display:flex;align-items:center;gap:12px;padding:10px 8px;font-size:14px;line-height:1.4}
+.corb-l+.corb-l{border-top:1px solid var(--border)}
+.corb-l>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.corb-l small,.rech-r small{display:block;font-size:12.5px;color:var(--text-muted)}
+.corb-l .btn-cancel{flex:none;font-size:13px}
+.rech-champ{width:100%;min-height:46px;margin-top:12px;padding:0 14px;border:1px solid var(--line-dark);border-radius:10px;background:var(--day-bg);color:var(--day-color);font:inherit;font-size:16px}
+.rech-champ:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
+.rech-r{display:block;width:100%;min-height:52px;padding:9px 10px;border:0;border-radius:9px;background:none;color:var(--day-color);font-size:14px;line-height:1.4;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.rech-r:hover,.rech-r:focus-visible{background:color-mix(in srgb,var(--miel) 45%,var(--day-bg))}
+.rech-r b{font-weight:600}
+.choix-liste .home-empty{padding:4px 8px 12px}
+body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(.open){display:none}
+.home-voir{margin-top:12px}
+.prep{width:100%;max-width:1240px;margin:0 auto;padding:12px 0 32px;color:var(--day-color)}
+.prep-tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.prep-tete p{font-size:14px;color:var(--text-muted)}
+.prep-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:14px;margin-top:16px;align-items:start}
+.prep-c{padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--day-bg)}
+.prep-c h3{display:flex;justify-content:space-between;gap:8px;font-family:var(--serif);font-size:18px;font-weight:700}
+.prep-c h3 span{font-family:var(--day-font);font-size:13px;font-weight:600;color:var(--text-muted);align-self:center}
+.prep-i{padding:12px 0;border-top:1px solid var(--border)}
+.prep-c h3+.prep-i{margin-top:12px}
+.prep-p{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font-size:14px;line-height:1.4;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.prep-p b{display:block;font-weight:600}.prep-p:hover b{color:var(--accent)}
+.prep-p small{display:block;margin-top:2px;font-size:12.5px;color:var(--text-muted)}
+.prep-k{display:flex;align-items:flex-start;gap:10px;min-height:36px;padding-top:8px;font-size:14px;line-height:1.4;cursor:pointer;overflow-wrap:anywhere}
+.prep-k input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--accent)}
+.prep-k.fait span{text-decoration:line-through;color:var(--text-muted)}
+.prep-a{display:flex;align-items:center;gap:8px;margin-top:8px}
+.prep-a input{min-height:42px;padding:0 10px;border:1px solid var(--line-dark);border-radius:9px;background:var(--day-bg);color:var(--day-color);font:inherit;font-size:16px}
+@media(max-width:768px){#annulerToast{bottom:calc(72px + env(safe-area-inset-bottom));width:max-content}}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -1292,6 +1327,7 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
   <div class="top-tools">
     <button type="button" class="client-btn" id="clientBtn" aria-haspopup="true" aria-expanded="false" onclick="toggleClientMenu(event)"><span id="clientNom">Client</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <button type="button" class="sync-btn" id="syncBtn" onclick="forceSyncNow()" title="Synchroniser maintenant avec tes autres appareils"><i></i><span aria-live="polite">Synchro</span></button>
+    <button type="button" class="top-icon-btn" onclick="openRecherche()" title="Rechercher" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
     <button type="button" class="top-icon-btn" onclick="openSettings()" title="Réglages" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9.5 3-.6 2.4-2 .9-2.2-.7-2.5 4.3 1.7 1.7v2.3l-1.7 1.7 2.5 4.3 2.2-.7 2 .9.6 2.4h5l.6-2.4 2-.9 2.2.7 2.5-4.3-1.7-1.7v-2.3l1.7-1.7-2.5-4.3-2.2.7-2-.9L14.5 3z"/><circle cx="12" cy="12" r="3"/></svg></button>
     <button type="button" class="quick-add-btn" onclick="openPostModal(fmtDate(new Date()))" title="Nouveau post (aujourd'hui)" aria-label="Nouveau post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   </div>
@@ -1495,6 +1531,7 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
         <button class="settings-btn" onclick="testFirebase()">Connecter cet appareil (token)</button>
         <button class="settings-btn" onclick="exportData()">Télécharger une sauvegarde</button>
         <button class="settings-btn" onclick="document.getElementById('importInput').click()">Restaurer une sauvegarde</button>
+        <button class="settings-btn" onclick="openCorbeille()">Ouvrir la corbeille</button>
         <button class="settings-btn hide-mobile" id="autoSaveBtn" onclick="toggleAutoSave()">Sauvegarde auto sur ce PC : non</button>
         <span id="autoSaveStatus" style="font-size:12px;color:var(--text-muted);display:none"></span>
         <input type="file" id="importInput" accept=".json" style="display:none" onchange="importData(event)">
@@ -1849,7 +1886,7 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
 <script>
 // ── STOCKAGE ── textes dans localStorage ; images dans IndexedDB, bien plus grand (localStorage garde « img@… »)
 const store = (() => {
-  const IMG = /"(data:[\w\/+.-]+;base64,[A-Za-z0-9+\/=]{400,})"/g, REF = /"(img@[0-9a-z]+)"/g, KEYS = /^cp_(posts|images|ideas|fiches|insp|stats)_/;
+  const IMG = /"(data:[\w\/+.-]+;base64,[A-Za-z0-9+\/=]{400,})"/g, REF = /"(img@[0-9a-z]+)"/g, KEYS = /^cp_(posts|images|ideas|fiches|insp|stats|corbeille)_/;
   const mem = new Map(), memo = new Map();
   let ready = false;
   const dataKeys = () => Object.keys(localStorage).filter(k => KEYS.test(k));
@@ -1904,7 +1941,7 @@ const store = (() => {
     const miss = [...refs()].filter(id => !mem.has(id));
     if (!miss.length) return;
     await db('readonly', s => { miss.forEach(id => { const q = s.get(id); q.onsuccess = () => { if (q.result) mem.set(id, q.result.url); }; }); }).catch(() => {});
-    if (miss.some(id => !mem.has(id))) { localStorage.removeItem('cp_sync_mark'); localStorage.removeItem('cp_sync_mark_clients'); }
+    if (miss.some(id => !mem.has(id))) { localStorage.removeItem('cp_sync_mark'); localStorage.removeItem('cp_sync_mark_clients'); localStorage.removeItem('cp_sync_mark_creation'); }
   }
   async function open() {
     // Une page restée ouverte sur l'ancienne version ne doit plus synchroniser : elle ne comprend pas ce rangement
@@ -2099,6 +2136,8 @@ const ATELIERS = { reel:'video', video:'video', carrousel:'slides', story:'ecran
 const AT_VIDEO = [['accroche','Accroche','Les trois premières secondes',1],['script','Script','Ce que tu dis, dans l’ordre',4],['ecran','Texte à l’écran','',1],['son','Son','Titre ou lien du son choisi',1]];
 const FORMATS_RESEAU = { ig:['reel','carrousel','photo','story'], tt:['video','carrousel','photo','story'], li:['photo','carrousel','video','article'], li_dov:['photo','carrousel','video','article'], lp:['photo','carrousel','video','article'], fb:['reel','photo','video','story'], yt:['video'], pi:['photo','video'], th:['photo','video'], x:['photo','video'] };
 const COLIS_FORMATS = ['photo','carrousel','reel','video','story'];
+const CORBEILLE_JOURS = 30, CORBEILLE_TYPES = { post:'Post', idee:'Idée', fiche:'Fiche de lecture', insp:'Inspiration', colis:'Colis' }, PREP_JOURS = 30;
+let prepCoches = new Set();
 const COLIS_AVANT = 14, COLIS_APRES = 30; // rappel : jours avant la limite, ou après réception sans limite
 let modalAtelier = {}, modalColis = null, postOuvert = '', colisForm = null;
 let homeIdeaIdx = 0;
@@ -2813,8 +2852,9 @@ function toggleTodo(key,pi,ti, e){
 
 function delPost(key,pi,e){
   e.stopPropagation();
-  if(!confirm('Supprimer ce post ?'))return;
-  var delP=posts[key][pi];
+  var delP=posts[key][pi];if(!delP)return;
+  if(!delP.uid)delP.uid=newUid();
+  const corb=versCorbeille('post',delP,key);if(!corb)return;
   if(delP&&delP.gcalEventId) deleteCalendarEvent(delP);
   posts[key].splice(pi,1);
   if(posts[key].length===0)delete posts[key];
@@ -2822,6 +2862,7 @@ function delPost(key,pi,e){
   renderDayPosts(key);
   renderCal();
   updateTodayBadge();
+  proposerAnnuler(corb,currentProfile,'Post supprimé');
 }
 
 // MODAL
@@ -3018,7 +3059,7 @@ function savePost(){
   renderDayPosts(editingDay);
   renderCal();
   updateTodayBadge();
-  if(['stats','fiches','colis'].includes(currentView))renderMain();
+  if(['stats','fiches','colis','preparer'].includes(currentView))renderMain();
   showSyncStatus('✓ Post enregistré pour '+homeWhen(editingDay));
   calendrierAujourdhui();
   return p;
@@ -3461,6 +3502,11 @@ function renderMain(){
     return;
   }
 
+  if(currentView==='preparer'){
+    renderPreparer(strip);
+    return;
+  }
+
   if(currentView==='colis'){
     renderColisView(strip);
     return;
@@ -3891,11 +3937,12 @@ function saveIdea() {
 }
 
 function deleteIdea(profileKey, idx) {
-  if (!confirm('Supprimer cette idée ?')) return;
-  const ideas = loadIdeas(profileKey);
+  const ideas = loadIdeas(profileKey); if (!ideas[idx]) return;
+  const corb = versCorbeille('idee', ideas[idx], '', profileKey); if (!corb) return;
   ideas.splice(idx, 1);
   saveIdeas(profileKey, ideas);
   refreshIdeasView();
+  proposerAnnuler(corb, profileKey, 'Idée supprimée');
 }
 
 function openPlanOverlay(profileKey, idx) {
@@ -4133,10 +4180,12 @@ function saveFiche(){
 
 function deleteFiche(id,e){
   if(e)e.stopPropagation();
-  if(!confirm('Supprimer cette fiche ?'))return;
+  const fc=getFicheById(id);if(!fc)return;
+  const corb=versCorbeille('fiche',fc);if(!corb)return;
   const fiches=loadFiches().filter(f=>f.id!==id);
   saveFichesData(fiches);
   if(currentView==='fiches') renderMain();
+  proposerAnnuler(corb,currentProfile,'Fiche supprimée');
 }
 
 function printFicheObj(f){
@@ -4552,11 +4601,12 @@ function saveInsp(){
 }
 
 function delInsp(idx){
-  if(!confirm('Supprimer cette inspiration ?')) return;
-  const data=loadInsp();
+  const data=loadInsp();if(!data[idx])return;
+  if(!data[idx].uid)data[idx].uid=newUid();
+  const corb=versCorbeille('insp',data[idx]);if(!corb)return;
   data.splice(idx,1);
   saveInspData(data);
-  inspToast('Supprimée');
+  proposerAnnuler(corb,currentProfile,'Inspiration supprimée');
   if(currentView==='inspirations') renderMain();
 }
 // ─────────────────────────────────────────────────────────────────────────────
@@ -4669,7 +4719,7 @@ function clientsScheme(...docs) {
 // version réécrit data.json et clients.json sans les champs qu'elle ne connaît pas ; celui-ci, elle l'ignore.
 function creationScheme(...docs) {
   const ids = new Set([...CLIENTS_BASE.map(c => c.id), ...Object.keys(clientsScheme(...docs).keys)]), sch = { keys: {}, maps: {}, union: true };
-  [...ids].sort().forEach(id => { sch.keys[id] = { colis: 'cp_colis_' + id, tags: 'cp_tags_' + id }; });
+  [...ids].sort().forEach(id => { sch.keys[id] = { colis: 'cp_colis_' + id, tags: 'cp_tags_' + id, corbeille: 'cp_corbeille_' + id }; });
   return sch;
 }
 const SYNC_PARTS = [
@@ -4684,7 +4734,7 @@ function fullScheme(...docs) {
   Object.entries(creationScheme(...docs).keys).forEach(([id, k]) => { keys[id] = { ...keys[id], ...k }; });
   return { keys, maps: { ...SYNC_MAPS, ...c.maps }, clients: true };
 }
-const SYNC_ID = { posts:'uid', ideas:'uid', fiches:'id', insp:'uid', stats:'id', clients:'id', colis:'uid', tags:'uid' };
+const SYNC_ID = { posts:'uid', ideas:'uid', fiches:'id', insp:'uid', stats:'id', clients:'id', colis:'uid', tags:'uid', corbeille:'uid' };
 
 function showSyncStatus(msg, isError) {
   if (_quietSync && !isError) return;
@@ -5846,6 +5896,8 @@ function renderTodayView(strip) {
     if (tasks.length > 6) prep.appendChild(hEl('p', 'home-empty', 'Et ' + (tasks.length - 6) + ' de plus dans les posts suivants.'));
   } else prep.appendChild(hEl('p', 'home-empty', next ? 'Tout est prêt pour les 14 prochains jours.' : 'Les tâches de tes prochains posts s’afficheront ici.'));
 
+  if (next) prep.appendChild(atBtn('home-btn home-voir', 'Tout voir, étape par étape', openPreparer));
+
   // 14 prochains jours
   const sec = hEl('section', 'home-sec'), head = hEl('div', 'home-sec-head'), grid = hEl('div', 'home-days'); let free = 0;
   for (let i = 0; i < HOME_DAYS; i++) {
@@ -6036,9 +6088,10 @@ function archiveClient(id) {
 function goView(v) { closeMoreMenu(); currentView = v; renderSidebar(); renderMain(); document.querySelector('.scroll-area').scrollTop = 0; }
 function syncNav() {
   document.body.dataset.view = currentView;
-  document.querySelectorAll('.vtab').forEach(t => { const on = t.dataset.view === currentView; t.classList.toggle('active', on); if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
+  const vue = currentView === 'preparer' ? 'today' : currentView;
+  document.querySelectorAll('.vtab').forEach(t => { const on = t.dataset.view === vue; t.classList.toggle('active', on); if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
   const main = ['today', 'week', 'ideas', 'stats'];
-  document.querySelectorAll('.bottom-nav button').forEach(b => { const on = b.dataset.view === currentView || (b.dataset.view === 'more' && !main.includes(currentView)); b.classList.toggle('active', on); });
+  document.querySelectorAll('.bottom-nav button').forEach(b => { const on = b.dataset.view === vue || (b.dataset.view === 'more' && !main.includes(vue)); b.classList.toggle('active', on); });
 }
 function closeMoreMenu() { const m = document.getElementById('moreMenu'); if (m) m.remove(); const b = document.getElementById('moreBtn'); if (b) b.setAttribute('aria-expanded', 'false'); }
 function toggleMoreMenu(e) {
@@ -7103,8 +7156,9 @@ function enregistrerColis() {
   fermerColis(); renderMain(); showSyncStatus('✓ Colis enregistré');
 }
 function supprimerColis() {
-  if (!confirm('Supprimer ce colis ? Les posts déjà créés restent dans le calendrier.')) return;
-  saveColis(loadColis().filter(c => c.uid !== colisForm.uid)); fermerColis(); renderMain();
+  const c = loadColis().find(x => x.uid === colisForm.uid), corb = c && versCorbeille('colis', c); if (!corb) return;
+  saveColis(loadColis().filter(x => x.uid !== c.uid)); fermerColis(); renderMain();
+  proposerAnnuler(corb, currentProfile, 'Colis supprimé, ses posts restent');
 }
 function creerPostColis(uid, cid) {
   const c = loadColis().find(x => x.uid === uid), x = c && c.contenus.find(y => y.id === cid); if (!x) return;
@@ -7130,6 +7184,155 @@ function lierPostColis(p) {
   if (x) { x.postUid = p.uid; saveColis(l); }
 }
 
+/* ═══════════════ CORBEILLE ═══════════════ par client, 30 jours, synchronisée avec les colis */
+function cleCorbeille(pk) { return 'cp_corbeille_' + pk; }
+function loadCorbeille(pk) {
+  const l = syncReadJson(cleCorbeille(pk), []), limite = new Date(Date.now() - CORBEILLE_JOURS * 864e5).toISOString();
+  return Array.isArray(l) ? l.filter(x => x && x.v && x.le > limite) : [];
+}
+function saveCorbeille(pk, l) { storageSetAll({ [cleCorbeille(pk)]: JSON.stringify(l) }); localStorage.setItem('cp_saved_at', new Date().toISOString()); scheduleSave(); saveToFirestore(); }
+// Range une copie avant la suppression. Renvoie son identifiant, ou null si la suppression ne doit pas se faire.
+function versCorbeille(type, v, jour, pk = currentProfile) {
+  const x = { uid: newUid(), type, le: new Date().toISOString(), v: JSON.parse(JSON.stringify(v)) }; if (jour) x.jour = jour;
+  try { saveCorbeille(pk, [...loadCorbeille(pk), x]); return x.uid; }
+  catch (e) { console.warn('Corbeille :', e); return confirm('Plus assez de place pour garder une copie dans la corbeille.\n\nSupprimer définitivement ?') ? 'sans' : null; }
+}
+function nomCorbeille(x) { const v = x.v; return v.title || v.titre || v.de || (v.livres && v.livres[0] && v.livres[0].t) || 'Sans titre'; }
+function proposerAnnuler(id, pk, txt) {
+  let t = gid('annulerToast'); if (t) { clearTimeout(t._t); t.remove(); }
+  if (id === 'sans') { showSyncStatus(txt); return; }
+  t = hEl('div'); t.id = 'annulerToast'; t.setAttribute('role', 'status');
+  t.append(hEl('span', '', txt), atBtn('', 'Annuler', () => { t.remove(); restaurer(id, pk); }));
+  document.body.appendChild(t); t._t = setTimeout(() => t.remove(), 9000);
+}
+function restaurer(id, pk) {
+  const x = loadCorbeille(pk).find(y => y.uid === id); if (!x) { showSyncStatus('⚠ Cet élément n’est plus dans la corbeille', true); return false; }
+  const v = x.v, ajoute = (l, cle) => l.some(y => y[cle] === v[cle]) ? l : [...l, v];
+  if (pk !== currentProfile) switchProfile(pk);
+  if (x.type === 'post') {
+    delete v.gcalEventId; // l'événement Google a été supprimé avec le post
+    if (!findPostByUid(v.uid)) { (posts[x.jour] = posts[x.jour] || []).push(v); savePosts(); if (_storageFull) return false; syncPostToCalendar(v, x.jour).then(() => saveCalendarId(v)); }
+  }
+  else if (x.type === 'idee') saveIdeas(pk, ajoute(loadIdeas(pk), 'uid'));
+  else if (x.type === 'fiche') saveFichesData(ajoute(loadFiches(), 'id'));
+  else if (x.type === 'insp') saveInspData(ajoute(loadInsp(), 'uid'));
+  else if (x.type === 'colis' && !saveColis(ajoute(loadColis(), 'uid'))) return false;
+  saveCorbeille(pk, loadCorbeille(pk).filter(y => y.uid !== id));
+  renderSidebar(); renderMain(); updateTodayBadge();
+  showSyncStatus('✓ Restauré : ' + nomCorbeille(x) + (x.jour ? ', ' + homeWhen(x.jour) : ''));
+  return true;
+}
+function openCorbeille() {
+  closeSettings();
+  const pk = currentProfile, { li, pi, fermer } = choixFenetre('Corbeille de ' + PROFILES[pk].label, 'Ce que tu supprimes reste ici ' + CORBEILLE_JOURS + ' jours.');
+  pi.firstChild.textContent = 'Fermer';
+  const remplir = () => {
+    const l = loadCorbeille(pk).sort((a, b) => b.le.localeCompare(a.le)); li.textContent = ''; vider.style.display = l.length ? '' : 'none';
+    if (!l.length) li.appendChild(hEl('p', 'home-empty', 'La corbeille est vide.'));
+    l.forEach(x => {
+      const r = hEl('div', 'corb-l'), s = hEl('span', '', nomCorbeille(x)), reste = Math.max(1, Math.ceil((new Date(x.le).getTime() + CORBEILLE_JOURS * 864e5 - Date.now()) / 864e5));
+      s.appendChild(hEl('small', '', [CORBEILLE_TYPES[x.type] + (x.jour ? ' du ' + jourCourt(x.jour) : ''), 'encore ' + reste + (reste > 1 ? ' jours' : ' jour')].join(', ')));
+      r.append(s, atBtn('btn-cancel', 'Restaurer', () => { if (restaurer(x.uid, pk)) remplir(); })); li.appendChild(r);
+    });
+  };
+  const vider = atBtn('btn-cancel', 'Vider la corbeille', () => { const n = loadCorbeille(pk).length; if (confirm('Supprimer définitivement ' + (n > 1 ? 'ces ' + n + ' éléments' : 'cet élément') + ' ? Tu ne pourras plus revenir en arrière.')) { saveCorbeille(pk, []); remplir(); } });
+  vider.style.marginRight = 'auto'; pi.prepend(vider); remplir();
+}
+// Les éléments trop vieux partent vraiment
+function purgeCorbeille() { Object.keys(PROFILES).forEach(pk => { const l = loadCorbeille(pk), brut = syncReadJson(cleCorbeille(pk), []); if (Array.isArray(brut) && l.length < brut.length) saveCorbeille(pk, l); }); }
+
+/* ═══════════════ RECHERCHE ═══════════════ */
+function indexRecherche() {
+  const texte = h => { const d = new DOMParser().parseFromString((h || '').replace(/<(br|\/p|\/div|\/li)[^>]*>/gi, '\n$&'), 'text/html'); return d.body.textContent; }, out = [];
+  const ajoute = (type, titre, infos, champs, ouvrir, date) => out.push({ type, titre, infos, champs: champs.filter(Boolean), ouvrir, date: date || '', nt: sansAccent(titre), n: sansAccent([titre, ...champs].filter(Boolean).join(' ')) });
+  Object.keys(posts).forEach(d => posts[d].forEach((p, idx) => {
+    const a = p.atelier || {}, l = k => (a[k] || []).map(x => x.t);
+    ajoute('Post', p.title || 'Post sans titre', [nomVersion(p), jourCourt(d) + ' ' + d.slice(0, 4), STATUS_LABELS[p.status || 0]], [p.desc, p.tags, a.accroche, a.script, a.ecran, a.son, ...l('plans'), ...l('slides'), ...l('ecrans'), ...(p.todos || []).map(t => t.text), NET_LABELS[p.network]], () => homeOpen({ d, idx, p }), d);
+  }));
+  loadIdeas(currentProfile).forEach(i => ajoute('Idée', i.title || 'Idée sans titre', [i.archived ? 'archivée' : ''], [texte(i.desc), i.tag], () => { const n = loadIdeas(currentProfile).findIndex(x => x.uid === i.uid); if (n >= 0) openIdeaModal(currentProfile, n); }));
+  if (PROFILES[currentProfile].fiches) loadFiches().forEach(f => ajoute('Fiche', f.titre || 'Sans titre', [f.auteur], [f.auteur, f.genre, f.resume, f.avis, ...(f.similaires || [])], () => openFicheModal(f.id)));
+  loadInsp().forEach((x, n) => ajoute('Inspiration', x.title || x.url || 'Sans titre', [x.source], [x.note, x.tags, x.url], () => { const l = loadInsp(), k = x.uid ? l.findIndex(y => y.uid === x.uid) : n; if (l[k]) openInspModal(k); }));
+  if (PROFILES[currentProfile].colis) loadColis().forEach(c => ajoute('Colis', c.de || 'Expéditeur à préciser', [c.recu ? 'reçu le ' + jourCourt(c.recu) : ''], [...(c.livres || []).map(l => l.t), ...(c.contenus || []).map(x => x.t), c.note], () => openColisModal(c.uid), c.recu));
+  return out;
+}
+// Chaque mot tapé doit commencer un mot du contenu ; les titres d'abord, puis les plus récents
+function chercher(index, q) {
+  const mots = sansAccent(q).split(' ').filter(Boolean); if (!mots.length) return [];
+  const a = s => mots.every(m => s.includes(' ' + m));
+  return index.filter(x => a(x.n)).map(x => ({ x, t: a(x.nt) })).sort((p, r) => r.t - p.t || r.x.date.localeCompare(p.x.date)).map(({ x, t }) => ({ ...x, extrait: t ? '' : extraitRecherche(x, mots) }));
+}
+function extraitRecherche(x, mots) {
+  const l = x.champs.flatMap(c => c.split(/\n+|(?<=[.!?…])\s+/)).find(s => mots.some(m => sansAccent(s).includes(' ' + m))); if (!l) return '';
+  const w = l.trim().split(/\s+/), i = Math.max(0, w.findIndex(s => mots.some(m => sansAccent(s).includes(' ' + m))) - 5), b = w.slice(i, i + 16);
+  return (i ? '… ' : '') + b.join(' ') + (i + 16 < w.length ? ' …' : '');
+}
+function openRecherche() {
+  closeMoreMenu(); if (gid('linkPickerOv')) return;
+  const index = indexRecherche(), { li, pi, fermer } = choixFenetre('Rechercher', 'Dans tout le contenu de ' + PROFILES[currentProfile].label + '.'), i = hEl('input', 'rech-champ');
+  pi.firstChild.textContent = 'Fermer'; i.type = 'search'; i.placeholder = 'Un titre, un livre, un mot de ton script…'; i.setAttribute('aria-label', 'Rechercher'); li.setAttribute('aria-live', 'polite');
+  li.previousSibling.appendChild(i);
+  const maj = () => {
+    li.textContent = ''; const r = chercher(index, i.value);
+    if (!sansAccent(i.value).trim()) return;
+    if (!r.length) { li.appendChild(hEl('p', 'home-empty', 'Rien trouvé. Essaie avec un seul mot, ou le début d’un mot.')); return; }
+    r.slice(0, 40).forEach(x => {
+      const b = atBtn('rech-r', '', () => { fermer(); x.ouvrir(); }); b.append(hEl('b', '', x.titre), hEl('small', '', [x.type, ...x.infos].filter(Boolean).join(' · ')));
+      if (x.extrait) b.appendChild(hEl('small', '', '« ' + x.extrait + ' »')); li.appendChild(b);
+    });
+    if (r.length > 40) li.appendChild(hEl('p', 'home-empty', 'Et ' + (r.length - 40) + ' de plus : précise ta recherche.'));
+  };
+  i.oninput = maj; i.onkeydown = e => { if (e.key === 'Enter' && li.querySelector('.rech-r')) { e.preventDefault(); li.querySelector('.rech-r').click(); } };
+  i.focus();
+}
+
+/* ═══════════════ PRÉPARER PAR LOTS ═══════════════ */
+function etapesPost(p) {
+  const genre = ATELIERS[p.contentType], visuel = !!(p.images || []).length, a = p.atelier || {}, e = { ecrire: [], filmer: [], visuel: !visuel && !p.videoUrl, heure: !p.time };
+  // Un contenu déjà monté (vidéo jointe, carrousel illustré) n'a plus besoin de son texte d'atelier
+  if (genre === 'video' && !p.videoUrl && !(a.accroche || '').trim() && !(a.script || '').trim()) e.ecrire.push('le script');
+  if (genre === 'slides' && (p.images || []).length < 2 && !atGenreRempli(a, 'slides')) e.ecrire.push('les slides');
+  if (genre === 'ecrans' && e.visuel && !atGenreRempli(a, 'ecrans')) e.ecrire.push('les écrans');
+  if (genre !== 'ecrans' && !(p.desc || '').trim()) e.ecrire.push('la légende');
+  e.taches = (p.todos || []).filter(t => !t.done);
+  e.pret = !e.ecrire.length && !plansAFilmer(p).length && !e.visuel && !e.heure && !e.taches.length;
+  return e;
+}
+function openPreparer() { prepCoches = new Set(); goView('preparer'); }
+function renderPreparer(strip) {
+  strip.style.flexDirection = 'column'; strip.style.minWidth = 'unset'; gid('mainTitle').textContent = 'Préparer tes contenus';
+  const max = fmtDate(addDays(new Date(), PREP_JOURS)), l = homeUpcoming(posts).filter(x => x.d <= max).map(x => ({ ...x, e: etapesPost(x.p) }));
+  const v = hEl('div', 'prep'), t = hEl('div', 'prep-tete'), g = hEl('div', 'prep-g');
+  t.append(hEl('p', '', l.length ? l.length + (l.length > 1 ? ' contenus prévus' : ' contenu prévu') + ' dans les ' + PREP_JOURS + ' prochains jours.' : 'Aucun contenu prévu dans les ' + PREP_JOURS + ' prochains jours.'), atBtn('btn-cancel', 'Retour à l’accueil', () => goView('today')));
+  const refaire = () => { const s = document.querySelector('.scroll-area'), y = s.scrollTop; renderMain(); s.scrollTop = y; };
+  // Le post est retrouvé au moment du clic : la synchro a pu recharger la liste
+  const surPost = (x, fn) => { const f = x.p.uid ? findPostByUid(x.p.uid) : { day: x.d, p: x.p }; if (f) { fn(f.p); savePosts(); } updateTodayBadge(); refaire(); return f; };
+  const item = (x, manque) => { const d = hEl('div', 'prep-i'), b = atBtn('prep-p', '', e => homeOpen(x, e)); b.append(hEl('b', '', x.p.title || 'Post sans titre'), hEl('small', '', [manque, nomVersion(x.p), homeWhen(x.d)].filter(Boolean).join(' · '))); d.appendChild(b); return d; };
+  const coche = (x, i, o, txt, fait, pose) => { const k = hEl('label', 'prep-k' + (fait ? ' fait' : '')), c = hEl('input'); c.type = 'checkbox'; c.checked = fait; c.onchange = () => { prepCoches.add((x.p.uid || x.d) + o + i); surPost(x, p => pose(p, c.checked)); }; k.append(c, hEl('span', '', txt)); return k; };
+  const vu = (x, o, i) => prepCoches.has((x.p.uid || x.d) + o + i);
+  const colonne = (titre, n, items) => { if (!items.length) return; const c = hEl('section', 'prep-c'), h = hEl('h3', '', titre); if (n) h.appendChild(hEl('span', '', n)); c.append(h, ...items); g.appendChild(c); };
+  const liste = (a, o, txt, fait, pose) => x => { const r = a(x.p).map((y, i) => ({ y, i })).filter(({ y, i }) => txt(y) && (!fait(y) || vu(x, o, i))); if (!r.length) return null; const d = item(x); r.forEach(({ y, i }) => d.appendChild(coche(x, i, o, txt(y), fait(y), (p, ok) => { const z = a(p)[i]; if (z) pose(z, ok); }))); return d; };
+
+  const ecrire = l.filter(x => x.e.ecrire.length);
+  colonne('À écrire', ecrire.length, ecrire.map(x => item(x, 'Écrire ' + x.e.ecrire.join(' et '))));
+  const plans = l.reduce((n, x) => n + plansAFilmer(x.p).length, 0);
+  colonne('À filmer', plans ? plans + (plans > 1 ? ' plans' : ' plan') : '', l.map(liste(p => ATELIERS[p.contentType] === 'video' && p.atelier && p.atelier.plans || [], 'f', y => (y.t || '').trim(), y => !!y.ok, (y, ok) => { y.ok = ok; })).filter(Boolean));
+  const vis = l.filter(x => x.e.visuel); colonne('Visuels à ajouter', vis.length, vis.map(x => item(x)));
+  const taches = l.reduce((n, x) => n + x.e.taches.length, 0);
+  colonne('Autres tâches', taches || '', l.map(liste(p => p.todos || [], 't', y => y.text, y => !!y.done, (y, ok) => { y.done = ok; })).filter(Boolean));
+  const prog = l.filter(x => x.e.heure || (x.e.pret && !x.p.status));
+  colonne('À programmer', prog.length, prog.map(x => {
+    const d = item(x, x.e.heure ? 'Choisir l’heure' : 'Tout est prêt'), a = hEl('div', 'prep-a');
+    if (x.e.heure) {
+      const h = hEl('input'), ok = () => { if (!h.value) { h.focus(); return; } const f = surPost(x, p => { p.time = h.value; }); if (f) syncPostToCalendar(f.p, f.day).then(() => saveCalendarId(f.p)); };
+      h.type = 'time'; h.setAttribute('aria-label', 'Heure de ' + (x.p.title || 'ce post')); h.onkeydown = e => { if (e.key === 'Enter') ok(); }; a.append(h, atBtn('btn-cancel', 'OK', ok));
+    } else a.appendChild(atBtn('btn-save', 'Passer en « À publier »', () => { const f = surPost(x, p => { p.status = 1; }); if (f) syncPostToCalendar(f.p, f.day).then(() => saveCalendarId(f.p)); }));
+    d.appendChild(a); return d;
+  }));
+  v.append(t, g); if (l.length && !g.children.length) v.appendChild(hEl('p', 'home-empty', 'Tout est prêt, bravo.'));
+  strip.appendChild(v);
+}
+
+purgeCorbeille();
 setTimeout(initGcal, 300);
 //# sourceURL=planif.js
 </script>
