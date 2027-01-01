@@ -1296,6 +1296,28 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
 .prep-a{display:flex;align-items:center;gap:8px;margin-top:8px}
 .prep-a input{min-height:42px;padding:0 10px;border:1px solid var(--line-dark);border-radius:9px;background:var(--day-bg);color:var(--day-color);font:inherit;font-size:16px}
 @media(max-width:768px){#annulerToast{bottom:calc(72px + env(safe-area-inset-bottom));width:max-content}}
+
+/* ── Ta semaine : un minimum, une réserve, une petite action ── */
+.ryt-etat{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:10px;font-size:15px;line-height:1.5}
+.ryt-res{display:inline-flex;align-items:center;gap:8px;color:var(--text-muted)}
+.ryt-res i{width:11px;height:11px;border:1.5px solid var(--accent);border-radius:50%}
+.ryt-res i.on{background:var(--accent)}
+.ryt-sug{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:14px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--miel) 45%,var(--day-bg))}
+.ryt-sug>div:first-child{flex:1;min-width:220px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.ryt-sug small{display:block;font-size:12.5px;color:var(--text-muted)}
+.ryt-sug b{font-weight:600}
+.ryt-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ryt-acts .primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.ryt-acts .primary:hover{filter:brightness(.92);background:var(--accent)}
+.ryt-tete{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ryt-liens{display:flex;gap:16px}
+.ryt-liens button{min-height:32px;padding:0;border:0;background:none;color:var(--text-muted);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ryt-liens button:hover{color:var(--accent)}
+.ryt-form{display:grid;gap:14px;padding:12px 8px}
+.ryt-form label{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;line-height:1.4}
+.ryt-form input{width:84px;flex:none;min-height:42px;padding:0 10px;border:1px solid var(--line-dark);border-radius:9px;background:var(--day-bg);color:var(--day-color);font:inherit;font-size:16px}
+.ryt-form input[type=date]{width:160px}
+.ryt-durees{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -1652,6 +1674,7 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
         <legend>Rubriques en plus</legend>
         <label class="cl-case"><input type="checkbox" id="cl_fiches"><span>Fiches de lecture</span></label>
         <label class="cl-case"><input type="checkbox" id="cl_colis"><span>Colis et services presse</span></label>
+        <label class="cl-case"><input type="checkbox" id="cl_rythme"><span>Encadré « Ta semaine » sur l’accueil</span></label>
       </fieldset>
       <p class="cl-erreur" id="cl_erreur" role="alert"></p>
     </div>
@@ -1976,10 +1999,11 @@ const STATUS_LABELS=['À finaliser','À publier','Publié'];
 const POST_TYPES={reel:'Reel',story:'Story',carrousel:'Carrousel',photo:'Photo',video:'Vidéo',article:'Article','':'Non précisé'};
 
 // ── CLIENTS ── la liste est privée (données synchronisées) : aucun nom ajouté n'est écrit dans ce fichier
+const RYTHME_BASE = { min: 1, reserve: 3 }; // « Ta semaine », réglable par client
 const CLIENTS_KEY = 'cp_clients', CLIENT_ID = /^c_[a-z0-9]+$/;
 const LOGO_OK = /^image\/(png|webp|jpeg);base64,[A-Za-z0-9+\/=]+$/; // logo d’un client, voir logoImg
 const CLIENTS_BASE = [
-  { id: 'influenceuse', nom: 'Sulabooks', reseaux: ['ig','tt'], fiches: true, colis: true },
+  { id: 'influenceuse', nom: 'Sulabooks', reseaux: ['ig','tt'], fiches: true, colis: true, rythme: RYTHME_BASE },
   { id: 'dovozo', nom: 'Dovozo', reseaux: ['li','li_dov','ig','tt'], fiches: false }
 ];
 const clientSuffix = id => ({ influenceuse: 'inf', dovozo: 'dov' })[id] || id;
@@ -2006,7 +2030,7 @@ function rebuildProfiles() {
   (on.length ? on : all.slice(0, 1)).forEach(c => {
     const nets = (Array.isArray(c.reseaux) ? c.reseaux : []).filter(v => NET_LABELS[v]);
     PROFILES[c.id] = {
-      label: c.nom || 'Sans nom', fiches: !!c.fiches, colis: !!c.colis, logo: c.logo || '',
+      label: c.nom || 'Sans nom', fiches: !!c.fiches, colis: !!c.colis, rythme: c.rythme || null, logo: c.logo || '',
       networks: (nets.length ? nets : ['ig']).map(value => ({ value, label: NET_LABELS[value] })),
       storageKey: 'cp_posts_' + clientSuffix(c.id), imagesKey: 'cp_images_' + clientSuffix(c.id),
       accentColor: '#3E1948', titleBg: '#3E1948', dayHeaderBg: '#5277A2'
@@ -2137,7 +2161,7 @@ const AT_VIDEO = [['accroche','Accroche','Les trois premières secondes',1],['sc
 const FORMATS_RESEAU = { ig:['reel','carrousel','photo','story'], tt:['video','carrousel','photo','story'], li:['photo','carrousel','video','article'], li_dov:['photo','carrousel','video','article'], lp:['photo','carrousel','video','article'], fb:['reel','photo','video','story'], yt:['video'], pi:['photo','video'], th:['photo','video'], x:['photo','video'] };
 const COLIS_FORMATS = ['photo','carrousel','reel','video','story'];
 const CORBEILLE_JOURS = 30, CORBEILLE_TYPES = { post:'Post', idee:'Idée', fiche:'Fiche de lecture', insp:'Inspiration', colis:'Colis' }, PREP_JOURS = 30;
-let prepCoches = new Set();
+let prepCoches = new Set(), rythmeCle = '';
 const COLIS_AVANT = 14, COLIS_APRES = 30; // rappel : jours avant la limite, ou après réception sans limite
 let modalAtelier = {}, modalColis = null, postOuvert = '', colisForm = null;
 let homeIdeaIdx = 0;
@@ -5878,6 +5902,8 @@ function renderTodayView(strip) {
   const home = hEl('div', 'home');
   home.appendChild(homeRow(up, (next ? 'Prochain post ' + homeWhen(next.d, next.p.time) : 'Aucun post prévu') + (tasks.length ? ', ' + tasks.length + (tasks.length > 1 ? ' choses à préparer.' : ' chose à préparer.') : '.')));
 
+  const sem = homeSemaine(); if (sem) home.appendChild(sem);
+
   // À préparer
   const prep = hEl('section'); prep.appendChild(hEl('h3', '', 'À préparer'));
   if (tasks.length) {
@@ -6025,6 +6051,7 @@ function clientModele(id) {
   clientAmbiance(ambianceNom(c ? id : currentProfile));
   document.getElementById('cl_fiches').checked = !!(c && c.fiches);
   document.getElementById('cl_colis').checked = !!(c && c.colis);
+  document.getElementById('cl_rythme').checked = !!(c && c.rythme);
 }
 // id : client à modifier. Sinon, nouveau client, éventuellement copié sur « modele ».
 function openClientModal(id, modele) {
@@ -6035,7 +6062,7 @@ function openClientModal(id, modele) {
   g('cl_modeleRow').style.display = c ? 'none' : ''; g('cl_actions').style.display = c ? '' : 'none';
   g('cl_ok').textContent = c ? 'Enregistrer' : 'Créer le client';
   if (c) {
-    clientCoches(c.reseaux || []); clientAmbiance(ambianceNom(id)); g('cl_fiches').checked = !!c.fiches; g('cl_colis').checked = !!c.colis;
+    clientCoches(c.reseaux || []); clientAmbiance(ambianceNom(id)); g('cl_fiches').checked = !!c.fiches; g('cl_colis').checked = !!c.colis; g('cl_rythme').checked = !!c.rythme;
     g('cl_archiver').style.display = Object.keys(PROFILES).length > 1 ? '' : 'none';
   } else {
     const s = g('cl_modele'); s.textContent = ''; s.add(new Option('Une base vide', ''));
@@ -6047,7 +6074,7 @@ function openClientModal(id, modele) {
 function closeClientModal() { document.getElementById('clientOverlay').classList.remove('open'); clientEdite = null; document.getElementById('clientBtn').focus(); }
 function saveClient() {
   const g = x => document.getElementById(x), nom = g('cl_nom').value.trim(), id = clientEdite;
-  const reseaux = [...document.querySelectorAll('#cl_reseaux input:checked')].map(i => i.value), fiches = g('cl_fiches').checked, colis = g('cl_colis').checked;
+  const reseaux = [...document.querySelectorAll('#cl_reseaux input:checked')].map(i => i.value), fiches = g('cl_fiches').checked, colis = g('cl_colis').checked, rythme = g('cl_rythme').checked;
   const err = !nom ? 'Donne un nom à ce client.' : allClients().some(c => c.id !== id && c.nom.toLowerCase() === nom.toLowerCase()) ? 'Un client porte déjà ce nom (regarde aussi dans les archivés).' : !reseaux.length ? 'Choisis au moins un réseau.' : '';
   g('cl_erreur').textContent = err;
   if (err) { if (!nom) g('cl_nom').focus(); g('cl_erreur').scrollIntoView({ block: 'nearest' }); return; }
@@ -6057,6 +6084,7 @@ function saveClient() {
     if (!syncSame(reseaux, c.reseaux) && !syncSame([...reseaux].sort(), [...c.reseaux].sort())) p.reseaux = reseaux;
     if (fiches !== !!c.fiches) p.fiches = fiches;
     if (colis !== !!c.colis) p.colis = colis;
+    if (rythme !== !!c.rythme) p.rythme = rythme ? { ...RYTHME_BASE } : null;
     if (clientLogoVal !== (c.logo || '')) p.logo = clientLogoVal;
     if (Object.keys(p).length) updateClient(id, p);
     if (clientAmb !== ambianceNom(id)) setClientAmbiance(id, clientAmb);
@@ -6065,7 +6093,7 @@ function saveClient() {
     return;
   }
   const neuf = 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), modele = g('cl_modele').value;
-  updateClient(neuf, { nom, reseaux, ambiance: clientAmb, fiches, colis, ...(clientLogoVal && { logo: clientLogoVal }), cree: new Date().toISOString() });
+  updateClient(neuf, { nom, reseaux, ambiance: clientAmb, fiches, colis, rythme: rythme ? { ...RYTHME_BASE } : null, ...(clientLogoVal && { logo: clientLogoVal }), cree: new Date().toISOString() });
   if (modele && clientAmb === ambianceNom(modele)) { // ses retouches de couleurs suivent
     ecrireCouleurs('cp_theme', Object.fromEntries(Object.entries(lireCouleurs('cp_theme', modele)).filter(([k]) => k !== '--ambiance')), neuf);
     ecrireCouleurs(DAY_COLORS_KEY, lireCouleurs(DAY_COLORS_KEY, modele), neuf);
@@ -7330,6 +7358,72 @@ function renderPreparer(strip) {
   }));
   v.append(t, g); if (l.length && !g.children.length) v.appendChild(hEl('p', 'home-empty', 'Tout est prêt, bravo.'));
   strip.appendChild(v);
+}
+
+/* ═══════════════ TA SEMAINE ═══════════════ un minimum sans jour imposé, une réserve, une petite action */
+// Un contenu et ses versions déclinées ne comptent qu'une fois
+function contenusDistincts(l) { return new Set(l.map(x => x.p.decliId || x.p.uid || x.d + (x.p.title || ''))).size; }
+function etatSemaine() {
+  const r = { ...RYTHME_BASE, ...PROFILES[currentProfile].rythme }, lun = getMonday(new Date()), de = fmtDate(lun), a = fmtDate(addDays(lun, 6)), up = homeUpcoming(posts);
+  const publies = Object.keys(posts).filter(d => d >= de && d <= a).flatMap(d => posts[d].map(p => ({ d, p }))).filter(x => x.p.status === 2);
+  const prets = up.filter(x => x.p.status === 1 || etapesPost(x.p).pret);
+  return { r, up, prets, n: contenusDistincts(publies), prevu: up.find(x => x.d <= a), reserve: contenusDistincts(prets) };
+}
+// Jamais d'ancien post ici : seulement ce qui est commencé, dû ou encore en idée
+function suggestionsSemaine(e) {
+  const out = [], tit = p => '« ' + (p.title || 'Post sans titre') + ' »', colis = PROFILES[currentProfile].colis;
+  const sugColis = (c, x) => ({ cle: 'c' + x.id, txt: 'Préparer « ' + nomContenu(x) + ' »', det: 'Colis : ' + (c.de || 'expéditeur à préciser') + (c.limite ? ', ' + texteLimite(c, fmtDate(new Date())).replace(/^À/, 'à').replace(/^D/, 'd') : ''), bt: 'Créer le post', fn: () => creerPostColis(c.uid, x.id) });
+  if (colis) colisARappeler().forEach(({ c, reste }) => { const x = reste.find(y => !etatContenu(y).f); if (x) out.push(sugColis(c, x)); });
+  e.up.map(x => { const s = etapesPost(x.p), f = plansAFilmer(x.p).length; return { x, s, f, m: s.ecrire.length + (f ? 1 : 0) + (s.visuel ? 1 : 0) + (s.heure ? 1 : 0) + s.taches.length }; })
+    .filter(y => y.m).sort((a, b) => a.m - b.m || a.x.d.localeCompare(b.x.d)).slice(0, 3).forEach(({ x, s, f }) => {
+      const txt = s.ecrire.length ? 'Écrire ' + s.ecrire[0] + ' de ' : f ? 'Filmer ' + f + (f > 1 ? ' plans' : ' plan') + ' pour ' : s.visuel ? 'Ajouter le visuel de ' : s.taches.length ? s.taches[0].text + ', pour ' : 'Choisir l’heure de ';
+      out.push({ cle: 'p' + (x.p.uid || x.d + x.idx), txt: txt + tit(x.p), det: 'Prévu ' + homeWhen(x.d), bt: 'Ouvrir', fn: ev => homeOpen(x, ev) });
+    });
+  const dec = e.prets.find(x => x.p.uid && !versionsDe(x.p).length); if (dec) out.push({ cle: 'd' + dec.p.uid, txt: 'Décliner ' + tit(dec.p), det: 'Le texte est déjà écrit : un contenu de plus sans repartir de zéro', bt: 'Décliner', fn: () => openDecliner(dec.p.uid) });
+  const idees = loadIdeas(currentProfile).map((it, i) => ({ it, i })).filter(x => ideaStatus(x.it) === 'todo');
+  idees.slice(0, 3).forEach(({ it, i }) => out.push({ cle: 'i' + it.uid, txt: 'Reprendre l’idée « ' + (it.title || 'Sans titre') + ' »', det: 'Dans tes idées à planifier', bt: 'Planifier', fn: () => { openPlanOverlay(currentProfile, i); gid('plan_date').value = homeFreeDay(); } }));
+  if (colis) loadColis().forEach(c => { const x = (c.contenus || []).find(y => { const s = etatContenu(y); return !s.fait && !s.f; }); if (x && !out.some(o => o.cle === 'c' + x.id)) out.push(sugColis(c, x)); });
+  if (PROFILES[currentProfile].fiches) loadFiches().filter(f => !postsDeFiche(f.id).length).slice(0, 2).forEach(f => out.push({ cle: 'f' + f.id, txt: 'Parler de « ' + (f.titre || 'Sans titre') + ' »', det: 'Ta fiche est prête, sans contenu pour l’instant', bt: 'Créer un contenu', fn: () => openContenu(f.id) }));
+  if (!out.length) out.push({ cle: 'n', txt: 'Noter une idée, même en trois mots', det: 'Ta liste d’idées est vide', bt: 'Ajouter', fn: () => openIdeaModal(currentProfile) });
+  return out;
+}
+function regleRythme(patch) { const id = currentProfile; updateClient(id, { rythme: { ...RYTHME_BASE, ...(PROFILES[id].rythme || {}), ...patch } }); renderMain(); }
+function homeSemaine() {
+  const ry = PROFILES[currentProfile].rythme; if (!ry) return null;
+  const s = hEl('section', 'home-sec home-semaine'), t = hEl('div', 'ryt-tete'), liens = hEl('div', 'ryt-liens'), auj = fmtDate(new Date());
+  t.append(hEl('h3', '', 'Ta semaine'), liens); s.appendChild(t);
+  if (ry.pause && ry.pause > auj) {
+    liens.appendChild(atBtn('', 'Reprendre maintenant', () => regleRythme({ pause: '' })));
+    s.appendChild(hEl('p', 'home-empty', 'En pause jusqu’au ' + homeDate(ry.pause).toLocaleDateString('fr-FR', { day:'numeric', month:'long' }).replace(/^1 /, '1er ') + '. Profite.')); return s;
+  }
+  liens.append(atBtn('', 'Régler', openRythme), atBtn('', 'Mettre en pause', openPause));
+  const e = etatSemaine(), { min, reserve } = e.r, ok = e.n >= min, et = hEl('div', 'ryt-etat'), pl = n => n + (n > 1 ? ' contenus' : ' contenu');
+  et.appendChild(hEl('span', '', ok ? (e.n ? pl(e.n) + (e.n > 1 ? ' publiés' : ' publié') + ' cette semaine, c’est bon.' : 'Rien d’obligatoire cette semaine.')
+    : (e.n ? pl(e.n) + (e.n > 1 ? ' publiés' : ' publié') + ' sur ' + min + '. ' : '') + (e.prevu ? 'Prochain contenu prévu ' + homeWhen(e.prevu.d, e.prevu.p.time) + '.' : 'Encore ' + pl(min - e.n) + ' d’ici dimanche, le jour que tu veux.')));
+  if (reserve) {
+    const z = hEl('span', 'ryt-res', 'Réserve : ' + e.reserve + (e.reserve > 1 ? ' prêts' : ' prêt') + ' sur ' + reserve);
+    for (let i = 0; i < Math.min(reserve, 10); i++) { const d = hEl('i', i < e.reserve ? 'on' : ''); d.setAttribute('aria-hidden', 'true'); z.appendChild(d); }
+    z.title = 'Contenus à venir déjà prêts à publier'; et.appendChild(z);
+  }
+  s.appendChild(et);
+  const l = suggestionsSemaine(e), i = Math.max(0, l.findIndex(x => x.cle === rythmeCle)), x = l[i], b = hEl('div', 'ryt-sug'), txt = hEl('div'), a = hEl('div', 'ryt-acts');
+  txt.append(hEl('small', '', ok && e.reserve >= reserve ? 'Tu peux souffler. Si tu en as envie :' : 'Pour avancer un peu :'), hEl('b', '', x.txt), hEl('small', '', x.det));
+  a.appendChild(hBtn(x.bt, x.fn, 'primary'));
+  if (l.length > 1) a.appendChild(hBtn('Autre suggestion', () => { rythmeCle = l[(i + 1) % l.length].cle; const z = document.querySelector('.scroll-area'), y = z.scrollTop; renderMain(); z.scrollTop = y; const n = document.querySelectorAll('.ryt-acts button')[1]; if (n) n.focus({ preventScroll: true }); }));
+  b.append(txt, a); s.appendChild(b); return s;
+}
+function openRythme() {
+  const r = { ...RYTHME_BASE, ...PROFILES[currentProfile].rythme }, { li, pi, fermer } = choixFenetre('Ton cadre', 'Choisis un minimum facile à tenir, même dans une semaine chargée.'), f = hEl('div', 'ryt-form');
+  const champ = (txt, v, max) => { const l = hEl('label', '', txt), i = hEl('input'); i.type = 'number'; i.min = 0; i.max = max; i.inputMode = 'numeric'; i.value = v; l.appendChild(i); f.appendChild(l); return i; };
+  const m = champ('Contenus par semaine, au minimum', r.min, 14), s = champ('Contenus prêts à garder en réserve', r.reserve, 10), lire = (i, d, max) => i.value === '' ? d : Math.min(max, Math.max(0, Math.round(+i.value) || 0));
+  li.appendChild(f); pi.appendChild(atBtn('btn-save', 'Enregistrer', () => { const p = { min: lire(m, r.min, 14), reserve: lire(s, r.reserve, 10) }; fermer(); regleRythme(p); })); m.focus();
+}
+function openPause() {
+  const { li, pi, fermer } = choixFenetre('Faire une pause', '« Ta semaine » se tait jusqu’à cette date. Les dates limites de tes colis restent affichées.'), f = hEl('div', 'ryt-form'), du = hEl('div', 'ryt-durees'), l = hEl('label', '', 'Reprendre le'), d = hEl('input'), dem = fmtDate(addDays(new Date(), 1));
+  d.type = 'date'; d.min = dem; d.value = fmtDate(addDays(new Date(), 7)); l.appendChild(d);
+  [['1 semaine', 7], ['2 semaines', 14], ['1 mois', 30]].forEach(([t, n]) => du.appendChild(atBtn('btn-cancel', t, () => { d.value = fmtDate(addDays(new Date(), n)); })));
+  f.append(du, l); li.appendChild(f);
+  pi.appendChild(atBtn('btn-save', 'Mettre en pause', () => { if (!d.value || d.value < dem) { d.focus(); return; } const v = d.value; fermer(); regleRythme({ pause: v }); })); d.focus();
 }
 
 purgeCorbeille();
