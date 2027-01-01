@@ -1188,6 +1188,79 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
   .page-title-bar{padding-top:calc(env(safe-area-inset-top) + 9px)}
   html{background:color-mix(in srgb,var(--title-bg) 32%,var(--ink))}
 }
+
+/* ── Atelier d'écriture, déclinaison, colis ── */
+.atelier{padding:16px;border:1px solid var(--border);border-radius:12px;background:color-mix(in srgb,var(--miel) 22%,var(--day-bg))}
+.atelier:empty,.post-liens:empty,.gr-tags:empty{display:none}
+.atelier h4{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--day-color);margin-bottom:12px}
+.atelier>p,.at-aide{font-size:12.5px;line-height:1.5;color:var(--text-muted)}
+.at-champ{margin-bottom:12px}
+.frow .at-champ textarea{min-height:0;field-sizing:content}
+.at-l{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+.at-l>b{flex:none;width:20px;padding-top:11px;font-size:14px;text-align:right;color:var(--day-color);font-variant-numeric:tabular-nums}
+.at-l .at-txt{flex:1;min-width:0;display:grid;gap:6px}
+.frow .at-l textarea{min-height:42px;field-sizing:content}
+.frow input.at-coche{flex:none;width:20px;height:20px;min-height:0;margin:11px 0 0;padding:0;accent-color:var(--accent)}
+.at-ico{flex:none;width:34px;height:42px;padding:0;border:0;border-radius:8px;background:none;color:var(--text-muted);font-size:20px;cursor:pointer}
+.at-ico:hover:not(:disabled){background:var(--creme-fonce);color:var(--accent)}
+.at-ico:disabled{opacity:.3;cursor:default}
+.at-plus{min-height:40px;padding:0 14px;border:1px dashed var(--line-dark);border-radius:9px;background:none;color:var(--day-color);font-size:13px;font-weight:650;cursor:pointer}
+.at-plus:hover{border-color:var(--accent)}
+.compteur{margin-top:6px;font-size:12.5px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.compteur.trop{font-weight:700;color:var(--accent)}
+.gr-tags,.post-liens{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gr-tags{margin-top:8px}
+.gr-tags>span{display:inline-flex;border:1px solid var(--line-dark);border-radius:999px;background:var(--day-bg);overflow:hidden}
+.gr-tags>span button{min-height:36px;padding:0 6px 0 14px;border:0;background:none;color:var(--day-color);font-size:13px;font-weight:650;cursor:pointer}
+.gr-tags>span button+button{padding:0 12px 0 6px;color:var(--text-muted)}
+.gr-tags>span button:hover{color:var(--accent);background:var(--creme-fonce)}
+.gr-tags input{width:190px!important;flex:0 1 190px}
+.post-liens{margin-bottom:14px;font-size:13px;color:var(--text-muted)}
+.post-liens button{min-height:36px;padding:0 14px;border:1px solid var(--line-dark);border-radius:999px;background:var(--day-bg);color:var(--day-color);font-size:13px;font-weight:650;cursor:pointer}
+.post-liens button:hover{border-color:var(--accent)}
+.frow label.at-case{display:flex;align-items:center;gap:10px;min-height:40px;margin:0;font-size:14px;font-weight:500;color:var(--day-color);cursor:pointer}
+.frow label.at-case input{width:20px;height:20px;min-height:0;flex:none;padding:0;accent-color:var(--accent)}
+#modalDecliner{margin-right:auto}
+.pc-decliner{display:none;min-height:34px;margin-top:8px;padding:0 12px;border:1px solid var(--lilac);border-radius:8px;background:none;color:var(--cream);font-size:12.5px;font-weight:650;cursor:pointer}
+.post-card.expanded .pc-decliner{display:block}
+.pc-decliner:hover{border-color:var(--gold);color:var(--gold-soft)}
+.dec-l{padding:4px 8px;border-radius:9px}
+.dec-l label.choix-l{padding:4px 0;min-height:44px}
+.dec-quand{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 10px 32px}
+.dec-quand input,.choix-date{min-height:42px;padding:0 10px;border:1px solid var(--line-dark);border-radius:9px;background:var(--day-bg);color:var(--day-color);font:inherit;font-size:16px}
+.choix-date{margin:10px 8px}
+.dec-net{padding:12px 8px 2px;font-size:13px;font-weight:700;color:var(--text-muted)}
+.choix-pied{gap:9px}
+.colis-vue{width:100%;max-width:1100px;margin:0 auto;padding:12px 0 32px;color:var(--day-color)}
+.colis-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px;margin-top:16px;align-items:start}
+.colis-c{padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--day-bg);box-shadow:var(--shadow)}
+.colis-c header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.colis-c h3{font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.colis-c header p,.colis-c .colis-note{font-size:13px;line-height:1.5;color:var(--text-muted);margin-top:3px;overflow-wrap:anywhere}
+.colis-limite{display:inline-block;margin-top:10px;padding:5px 11px;border-radius:999px;background:var(--creme-fonce);color:var(--day-color);font-size:12.5px;font-weight:650}
+.colis-limite.pres{background:var(--accent);color:var(--accent-text)}
+.colis-livres{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.colis-livres button,.colis-livres span{min-height:32px;padding:5px 11px;border:1px solid var(--border);border-radius:8px;background:none;color:var(--day-color);font-size:12.5px;line-height:1.5;text-align:left}
+.colis-livres button{cursor:pointer}.colis-livres button:hover{border-color:var(--accent)}
+.colis-todo{list-style:none;margin-top:12px;border-top:1px solid var(--border)}
+.colis-todo li{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:14px;line-height:1.4}
+.colis-todo li+li{border-top:1px solid var(--border)}
+.colis-todo label{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:32px}
+.colis-todo input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+.colis-todo small{display:block;font-size:12.5px;color:var(--text-muted)}
+.colis-todo .fait{text-decoration:line-through;color:var(--text-muted)}
+.colis-todo .btn-cancel{flex:none;font-size:13px}
+.colis-finis{margin-top:28px}.colis-finis summary{cursor:pointer;font-size:14px;font-weight:650;min-height:40px}
+.home-colis{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;font-size:14px;line-height:1.4}
+.home-colis+.home-colis{border-top:1px solid var(--border)}
+.home-colis b{display:block;font-weight:600}.home-colis small{display:block;font-size:12.5px;color:var(--text-muted);margin-top:2px}
+.home-colis>div{min-width:200px;flex:1}
+.due-info .due-mention{font-weight:700;color:var(--accent)}
+.colis-dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+@media(max-width:600px){.colis-l-c{flex-wrap:wrap}.colis-l-c .at-txt{flex-basis:60%}#modalDecliner{padding:9px 11px}}
+.colis-l-c select{flex:0 1 150px!important;width:150px!important}
+.at-aide{margin-top:10px}
+@media(max-width:600px){.at-l:has(.at-ico+.at-ico){flex-wrap:wrap;gap:4px 8px}.at-l:has(.at-ico+.at-ico) .at-txt{flex-basis:calc(100% - 28px)}.at-txt+.at-ico:has(+.at-ico){margin-left:auto}.at-l:has(.at-ico+.at-ico) .at-ico{width:44px}}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -1211,6 +1284,7 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
       <button class="vtab" data-view="recap" onclick="goView('recap')" title="Récap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span class="nav-label">Récap</span></button>
       <button class="vtab" data-view="ideas" onclick="goView('ideas')" title="Idées"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span class="nav-label">Idées</span></button>
       <button class="vtab" id="vtabFiches" data-view="fiches" onclick="goView('fiches')" style="display:none" title="Fiches"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V4.5M20 18v4H6.5a2.5 2.5 0 0 1 0-5"/></svg><span class="nav-label">Fiches</span></button>
+      <button class="vtab" id="vtabColis" data-view="colis" onclick="goView('colis')" style="display:none" title="Colis et services presse"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9M8 5.2l8 4.6"/></svg><span class="nav-label">Colis</span></button>
       <button class="vtab" data-view="inspirations" onclick="goView('inspirations')" title="Inspirations"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg><span class="nav-label">Inspirations</span></button>
       <button class="vtab" data-view="stats" onclick="goView('stats')" title="Suivi des comptes"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span class="nav-label">Suivi</span></button>
     </div>
@@ -1291,16 +1365,17 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
   <div class="modal">
     <div class="modal-header">
       <h3 id="modalTitle">Nouveau post</h3>
-      <button class="modal-close" onclick="closePostModal()">×</button>
+      <button class="modal-close" onclick="annulerPost()" aria-label="Fermer">×</button>
     </div>
     <div class="modal-body">
+      <div class="post-liens" id="postLiens"></div>
       <div class="frow">
         <label>Réseau social</label>
-        <select id="f_net"></select>
+        <select id="f_net" onchange="majCompteur()"></select>
       </div>
       <div class="frow">
         <label>Type de contenu</label>
-        <select id="f_ctype">
+        <select id="f_ctype" onchange="renderAtelier()">
           <option value="">— Choisir —</option>
           <option value="reel">🎬 Reel</option>
           <option value="story">⭕ Story</option>
@@ -1349,14 +1424,18 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
         <div id="videoUploadProgress" style="display:none;margin-top:6px;font-size:12px;padding:8px 12px;border-radius:8px;background:#f5f5f5;text-align:center"></div>
         <span style="font-size:11px;color:var(--text-muted);display:block;margin-top:4px">💡 Ajoute une image ci-dessus comme miniature : un bouton ▶ apparaîtra sur la carte pour ouvrir la vidéo.</span>
       </div>
+      <div class="frow atelier" id="atelier"></div>
       <div class="frow">
         <label>Description / Légende</label>
-        <textarea id="f_desc" placeholder="Texte qui accompagnera ton post..."></textarea>
+        <textarea id="f_desc" placeholder="Texte qui accompagnera ton post..." oninput="majCompteur()"></textarea>
+        <div class="compteur" id="f_compteur"></div>
       </div>
       <div class="frow">
         <label>Hashtags</label>
-        <input type="text" id="f_tags" placeholder="#influenceur #marketing #collab">
+        <input type="text" id="f_tags" placeholder="#influenceur #marketing #collab" oninput="majCompteur()">
+        <div class="gr-tags" id="f_groupes"></div>
       </div>
+      <div class="frow" id="mentionRow"><label class="at-case"><input type="checkbox" id="f_mention"><span>Mention partenariat à ajouter quand je publie</span></label></div>
       <div class="frow">
         <label>Lien URL (une fois publié)</label>
         <input type="url" id="f_url" placeholder="https://www.instagram.com/p/...">
@@ -1395,7 +1474,8 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn-cancel" onclick="closePostModal()">Annuler</button>
+      <button type="button" class="btn-cancel" id="modalDecliner" onclick="declinerDepuisModale()" title="Enregistre ce post, puis prépare ses autres versions">Décliner</button>
+      <button class="btn-cancel" onclick="annulerPost()">Annuler</button>
       <button class="btn-save" onclick="savePost()">Enregistrer</button>
     </div>
   </div>
@@ -1470,6 +1550,32 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
   </div>
 </div>
 
+<!-- FENÊTRE COLIS -->
+<div class="overlay" id="colisOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="colisTitre">
+    <div class="modal-header">
+      <h3 id="colisTitre">Nouveau colis</h3>
+      <button type="button" class="modal-close" onclick="annulerColis()" aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="frow"><label for="co_de">Envoyé par</label><input type="text" id="co_de" autocomplete="off" placeholder="Maison d’édition, auteur, marque…"></div>
+      <div class="frow colis-dates">
+        <div><label for="co_recu">Reçu le</label><input type="date" id="co_recu"></div>
+        <div><label for="co_limite">À publier avant le (si demandé)</label><input type="date" id="co_limite"></div>
+      </div>
+      <div class="frow"><label>Ce que tu as reçu</label><div id="co_livres"></div><datalist id="co_titres"></datalist><button type="button" class="at-plus" onclick="colisLigne('livres')">Ajouter un livre ou un produit</button></div>
+      <div class="frow"><label>Contenus à faire</label><div id="co_contenus"></div><button type="button" class="at-plus" onclick="colisLigne('contenus')">Ajouter un contenu</button></div>
+      <div class="frow"><label class="at-case"><input type="checkbox" id="co_mention"><span>Mention partenariat à ajouter quand je publie</span></label></div>
+      <div class="frow"><label for="co_note">Notes</label><textarea id="co_note" placeholder="Consignes, compte à identifier, hashtag demandé…"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-cancel" id="co_suppr" style="margin-right:auto" onclick="supprimerColis()">Supprimer</button>
+      <button type="button" class="btn-cancel" onclick="annulerColis()">Annuler</button>
+      <button type="button" class="btn-save" onclick="enregistrerColis()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
 <!-- FENÊTRE CLIENT -->
 <div class="overlay" id="clientOverlay" onclick="overlayClick(event,'clientOverlay')">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="clientTitre">
@@ -1506,8 +1612,9 @@ html[data-amb=profond] .month-post-pill.st-2::before{background:#F3E6D6}
         <div class="amb-choix cl-amb" id="cl_amb"></div>
       </fieldset>
       <fieldset class="frow cl-champ">
-        <legend>Rubrique en plus</legend>
+        <legend>Rubriques en plus</legend>
         <label class="cl-case"><input type="checkbox" id="cl_fiches"><span>Fiches de lecture</span></label>
+        <label class="cl-case"><input type="checkbox" id="cl_colis"><span>Colis et services presse</span></label>
       </fieldset>
       <p class="cl-erreur" id="cl_erreur" role="alert"></p>
     </div>
@@ -1835,7 +1942,7 @@ const POST_TYPES={reel:'Reel',story:'Story',carrousel:'Carrousel',photo:'Photo',
 const CLIENTS_KEY = 'cp_clients', CLIENT_ID = /^c_[a-z0-9]+$/;
 const LOGO_OK = /^image\/(png|webp|jpeg);base64,[A-Za-z0-9+\/=]+$/; // logo d’un client, voir logoImg
 const CLIENTS_BASE = [
-  { id: 'influenceuse', nom: 'Sulabooks', reseaux: ['ig','tt'], fiches: true },
+  { id: 'influenceuse', nom: 'Sulabooks', reseaux: ['ig','tt'], fiches: true, colis: true },
   { id: 'dovozo', nom: 'Dovozo', reseaux: ['li','li_dov','ig','tt'], fiches: false }
 ];
 const clientSuffix = id => ({ influenceuse: 'inf', dovozo: 'dov' })[id] || id;
@@ -1862,7 +1969,7 @@ function rebuildProfiles() {
   (on.length ? on : all.slice(0, 1)).forEach(c => {
     const nets = (Array.isArray(c.reseaux) ? c.reseaux : []).filter(v => NET_LABELS[v]);
     PROFILES[c.id] = {
-      label: c.nom || 'Sans nom', fiches: !!c.fiches, logo: c.logo || '',
+      label: c.nom || 'Sans nom', fiches: !!c.fiches, colis: !!c.colis, logo: c.logo || '',
       networks: (nets.length ? nets : ['ig']).map(value => ({ value, label: NET_LABELS[value] })),
       storageKey: 'cp_posts_' + clientSuffix(c.id), imagesKey: 'cp_images_' + clientSuffix(c.id),
       accentColor: '#3E1948', titleBg: '#3E1948', dayHeaderBg: '#5277A2'
@@ -1903,7 +2010,8 @@ function switchProfile(profileKey) {
   // Onglet Fiches de lecture : seulement pour les clients qui utilisent cette rubrique
   const fichesTab=document.getElementById('vtabFiches');
   if(fichesTab) fichesTab.style.display = prof.fiches ? '' : 'none';
-  if(!prof.fiches && currentView==='fiches'){
+  document.getElementById('vtabColis').style.display = prof.colis ? '' : 'none';
+  if((!prof.fiches && currentView==='fiches')||(!prof.colis && currentView==='colis')){
     currentView='today';
   }
   posts = loadPosts();
@@ -1985,6 +2093,14 @@ let viewMonth=new Date(today.getFullYear(),today.getMonth(),1);
 let selectedWeek=getMonday(today);
 let currentView='today';
 const HOME_DAYS = 14;
+// Atelier, déclinaison, colis
+const LIMITES_LEGENDE = { ig:2200, tt:4000, li:3000, li_dov:3000, lp:3000, fb:63206, yt:5000, pi:500, th:500, x:280 };
+const ATELIERS = { reel:'video', video:'video', carrousel:'slides', story:'ecrans' };
+const AT_VIDEO = [['accroche','Accroche','Les trois premières secondes',1],['script','Script','Ce que tu dis, dans l’ordre',4],['ecran','Texte à l’écran','',1],['son','Son','Titre ou lien du son choisi',1]];
+const FORMATS_RESEAU = { ig:['reel','carrousel','photo','story'], tt:['video','carrousel','photo','story'], li:['photo','carrousel','video','article'], li_dov:['photo','carrousel','video','article'], lp:['photo','carrousel','video','article'], fb:['reel','photo','video','story'], yt:['video'], pi:['photo','video'], th:['photo','video'], x:['photo','video'] };
+const COLIS_FORMATS = ['photo','carrousel','reel','video','story'];
+const COLIS_AVANT = 14, COLIS_APRES = 30; // rappel : jours avant la limite, ou après réception sans limite
+let modalAtelier = {}, modalColis = null, postOuvert = '', colisForm = null;
 let homeIdeaIdx = 0;
 // Résultats à noter : de 3 à 14 jours après la publication, puis le rappel disparaît
 const RES_DES = 3, RES_MAX = 14, RES_CHAMPS = [['views','Vues'],['likes','Likes'],['comments','Comm.'],['shares','Partages'],['saves','Enreg.']];
@@ -2611,7 +2727,7 @@ function createPostCard(p,key,pi){
   });
   card.onclick=(e)=>{
     // Ignorer les clics sur les boutons d'action
-    if(e.target.closest('.pc-del')||e.target.closest('.pc-edit')||e.target.closest('.pc-img-nav')||e.target.closest('.pc-dup')||e.target.closest('.pc-cal')||e.target.closest('.pc-fiche')||e.target.closest('.pc-play')) return;
+    if(e.target.closest('.pc-del')||e.target.closest('.pc-edit')||e.target.closest('.pc-img-nav')||e.target.closest('.pc-dup')||e.target.closest('.pc-cal')||e.target.closest('.pc-fiche')||e.target.closest('.pc-play')||e.target.closest('.pc-decliner')) return;
     if(card.classList.contains('expanded')){
       // Déjà expanded : double-clic ou clic sur le corps → ouvrir l'édition
       openEditModal(key,pi);
@@ -2672,6 +2788,7 @@ function createPostCard(p,key,pi){
       ${p.desc?`<div class="pc-desc">${p.desc}</div>`:''}
       ${ficheHTML}
       ${urlHTML}
+      <button type="button" class="pc-decliner" onclick="declinerCarte('${key}',${pi},event)">Décliner</button>
     </div>`;
   return card;
 }
@@ -2729,6 +2846,7 @@ function openPostModal(day){
   document.getElementById('todosSection').style.display='none';
   populateFicheSelect([]);
   resetStatusBtns(-1);
+  ouvrirExtras(null);
   document.getElementById('postOverlay').classList.add('open');
 }
 
@@ -2755,6 +2873,7 @@ function openEditModal(key,pi,e){
   document.getElementById('todosSection').style.display=modalStatus===0?'block':'none';
   populateFicheSelect(fichesDuPost(p));
   resetStatusBtns(modalStatus);
+  ouvrirExtras(p);
   document.getElementById('postOverlay').classList.add('open');
 }
 
@@ -2876,9 +2995,11 @@ function savePost(){
     recurring:document.getElementById('f_recurring').checked
   };
   const _res={};['views','likes','comments','shares','saves'].forEach(k=>{const v=document.getElementById('f_r_'+k).value;if(v!=='')_res[k]=+v;});
+  const _at=atelierPropre(modalAtelier);if(_at)p.atelier=_at;
+  if(document.getElementById('f_mention').checked)p.mention=true;
   const _oldP=(editingIdx!==null&&posts[editingDay]&&posts[editingDay][editingIdx])?posts[editingDay][editingIdx]:null;
   ajouterReleve(p,_res,_oldP&&_oldP.resultsHistory);
-  if(_oldP)['gcalEventId','publishedAt','_recId','resSkip','ficheNon'].forEach(k=>{if(_oldP[k]&&p[k]===undefined)p[k]=_oldP[k];});
+  if(_oldP)['gcalEventId','publishedAt','_recId','resSkip','ficheNon','decliId'].forEach(k=>{if(_oldP[k]&&p[k]===undefined)p[k]=_oldP[k];});
   if(!posts[editingDay])posts[editingDay]=[];
   if(editingIdx!==null)posts[editingDay][editingIdx]=p;
   else posts[editingDay].push(p);
@@ -2891,14 +3012,16 @@ function savePost(){
   planningIdeaIdx = null;
 
   savePosts();
+  lierPostColis(p);
   syncPostToCalendar(p, editingDay).then(function() { saveCalendarId(p); });
   closePostModal();
   renderDayPosts(editingDay);
   renderCal();
   updateTodayBadge();
-  if(currentView==='stats'||currentView==='fiches')renderMain();
+  if(['stats','fiches','colis'].includes(currentView))renderMain();
   showSyncStatus('✓ Post enregistré pour '+homeWhen(editingDay));
   calendrierAujourdhui();
+  return p;
 }
 
 // Après l'enregistrement d'un post, le calendrier se replace sur aujourd'hui (sans changer d'onglet)
@@ -2920,7 +3043,7 @@ function dupPost(key,pi,e){
   let orig=posts[key][pi];
   let copy=JSON.parse(JSON.stringify(orig));
   copy.title=(copy.title||'Post sans titre')+' (copie)';
-  delete copy.results; delete copy.resultsHistory; delete copy.ideaUid; delete copy.resSkip; copy.uid=newUid();
+  delete copy.results; delete copy.resultsHistory; delete copy.ideaUid; delete copy.resSkip; copiePropre(copy); copy.uid=newUid();
   delete copy.gcalEventId;
   posts[key].push(copy);
   savePosts();
@@ -3060,7 +3183,7 @@ function confirmCopyPost(){
   const copy = JSON.parse(JSON.stringify(orig));
   copy.recurring = false;
   copy.uid = newUid();
-  delete copy.results; delete copy.resultsHistory; delete copy.ideaUid; delete copy.publishedAt; delete copy.resSkip;
+  delete copy.results; delete copy.resultsHistory; delete copy.ideaUid; delete copy.publishedAt; delete copy.resSkip; copiePropre(copy);
   delete copy.gcalEventId; // la copie doit avoir son propre événement Google
   if(!posts[targetDay]) posts[targetDay]=[];
   posts[targetDay].push(copy);
@@ -3095,7 +3218,7 @@ function generateRecurringPosts(){
         const exists = posts[targetKey].some(x=>x._recId===recId);
         if(!exists){
           const copy = JSON.parse(JSON.stringify(p));
-          delete copy.results; delete copy.resultsHistory; delete copy.ideaUid; delete copy.resSkip; copy.uid=recId;
+          delete copy.results; delete copy.resultsHistory; delete copy.ideaUid; delete copy.resSkip; copiePropre(copy); copy.uid=recId;
           delete copy.gcalEventId; delete copy.publishedAt; delete copy.url;
           if(copy.status===2) copy.status=0;
           copy._recId = recId;
@@ -3335,6 +3458,11 @@ function renderMain(){
     strip.style.flexDirection='column';
     strip.style.minWidth='unset';
     renderMonthGrid(strip);
+    return;
+  }
+
+  if(currentView==='colis'){
+    renderColisView(strip);
     return;
   }
 
@@ -3813,6 +3941,7 @@ function confirmPlanIdea() {
   const _tmp = document.createElement('div'); _tmp.innerHTML = idea.desc || '';
   document.getElementById('f_desc').value = (_tmp.textContent || '').trim();
   document.getElementById('f_tags').value = idea.tag ? '#' + idea.tag.replace(/\s+/g,'#') : '';
+  majCompteur();
 }
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -4536,16 +4665,26 @@ function clientsScheme(...docs) {
   });
   return sch;
 }
+// Colis et groupes de hashtags : un fichier à part (creation.json). Une page restée sur une ancienne
+// version réécrit data.json et clients.json sans les champs qu'elle ne connaît pas ; celui-ci, elle l'ignore.
+function creationScheme(...docs) {
+  const ids = new Set([...CLIENTS_BASE.map(c => c.id), ...Object.keys(clientsScheme(...docs).keys)]), sch = { keys: {}, maps: {}, union: true };
+  [...ids].sort().forEach(id => { sch.keys[id] = { colis: 'cp_colis_' + id, tags: 'cp_tags_' + id }; });
+  return sch;
+}
 const SYNC_PARTS = [
   { file:'data.json', base:'base', mark:'cp_sync_mark', scheme: () => ({ keys: SYNC_KEYS, maps: SYNC_MAPS }), valid: d => !!(d.influenceuse || d.dovozo) },
-  { file:'clients.json', base:'base_clients', mark:'cp_sync_mark_clients', scheme: clientsScheme, valid: d => Array.isArray(d.clients) }
+  { file:'clients.json', base:'base_clients', mark:'cp_sync_mark_clients', scheme: clientsScheme, valid: d => Array.isArray(d.clients) },
+  { file:'creation.json', base:'base_creation', mark:'cp_sync_mark_creation', scheme: creationScheme, valid: d => typeof d === 'object' && !Array.isArray(d) }
 ];
 // Tout à la fois : sauvegarde, restauration, démarrage
 function fullScheme(...docs) {
   const c = clientsScheme(...docs);
-  return { keys: { ...SYNC_KEYS, ...c.keys, dovozo: { ...SYNC_KEYS.dovozo, ...c.keys.dovozo } }, maps: { ...SYNC_MAPS, ...c.maps }, clients: true };
+  const keys = { ...SYNC_KEYS, ...c.keys, dovozo: { ...SYNC_KEYS.dovozo, ...c.keys.dovozo } };
+  Object.entries(creationScheme(...docs).keys).forEach(([id, k]) => { keys[id] = { ...keys[id], ...k }; });
+  return { keys, maps: { ...SYNC_MAPS, ...c.maps }, clients: true };
 }
-const SYNC_ID = { posts:'uid', ideas:'uid', fiches:'id', insp:'uid', stats:'id', clients:'id' };
+const SYNC_ID = { posts:'uid', ideas:'uid', fiches:'id', insp:'uid', stats:'id', clients:'id', colis:'uid', tags:'uid' };
 
 function showSyncStatus(msg, isError) {
   if (_quietSync && !isError) return;
@@ -4672,7 +4811,7 @@ function confirmContenu() {
   g('f_tags').value = [...new Set(livres.flatMap(f => (f.genre || '').split(/[,;\/]/)).map(s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')).filter(Boolean))].map(s => '#' + s).join(' ');
   modalImages = livres.map(f => f.cover).filter(Boolean); renderImgPreviews();
   populateFicheSelect(livres.map(f => f.id));
-  selectStatus(0); renderTodoList();
+  selectStatus(0); renderTodoList(); renderAtelier();
 }
 
 // Posts dont le titre contient celui d'un livre : lien proposé, jamais posé tout seul
@@ -4995,16 +5134,16 @@ async function syncPart(part, localAt) {
     if (!remote) {
       // Un appareil vide ne doit jamais créer le fichier commun
       const vide = !(local.clients || []).length && !Object.keys(sch.keys).some(pk => Object.values(local[pk]).some(l => l.length));
-      if (vide && sch.clients) return;
+      if (vide && (sch.clients || sch.union)) return;
       if (vide) throw new Error("Rien à synchroniser pour l’instant");
       merged = local;
     }
     else if (base) merged = syncMerge(base.flat, local, remote, sch);
     else {
-      await syncDb('readwrite', s => s.put({ date: new Date().toISOString(), doc: localDoc }, 'avant-fusion' + (sch.clients ? '-clients' : ''))).catch(() => {});
+      await syncDb('readwrite', s => s.put({ date: new Date().toISOString(), doc: localDoc }, 'avant-fusion' + (sch.clients ? '-clients' : sch.union ? '-creation' : ''))).catch(() => {});
       const recent = localAt > (remoteDoc.savedAt || '0');
       // Clients : on réunit toujours les deux côtés, un client créé hors ligne ne doit pas disparaître
-      merged = recent ? syncMerge(null, local, remote, sch) : sch.clients ? syncMerge(null, remote, local, sch) : remote;
+      merged = recent ? syncMerge(null, local, remote, sch) : sch.clients || sch.union ? syncMerge(null, remote, local, sch) : remote;
     }
     let newSha = sha;
     if (!remote || !syncSame(merged, remote)) {
@@ -5637,6 +5776,8 @@ function homeTasks(up) {
   const max = fmtDate(addDays(new Date(), HOME_DAYS - 1)), out = [];
   up.filter(x => x.d <= max).forEach(x => {
     (x.p.todos || []).forEach((t, ti) => { if (!t.done) out.push({ ...x, ti, txt: t.text }); });
+    const plans = plansAFilmer(x.p);
+    if (plans.length) out.push({ ...x, txt: 'Filmer : ' + plans.join(', ') });
     const miss = [];
     if (!(x.p.images || []).length && !x.p.videoUrl) miss.push('le visuel');
     if (!x.p.desc) miss.push('la légende');
@@ -5724,6 +5865,7 @@ function renderTodayView(strip) {
   head.appendChild(hEl('span', '', free ? free + (free > 1 ? ' jours libres' : ' jour libre') : 'Aucun jour libre'));
   sec.appendChild(head); sec.appendChild(grid);
   const bas = hEl('div', 'rg-bas'); bas.appendChild(sec); bas.appendChild(prep); home.appendChild(bas);
+  const col = homeColis(); if (col) home.appendChild(col);
   const res = homeResultats(); if (res) home.appendChild(res);
 
   // Une idée à planifier
@@ -5830,6 +5972,7 @@ function clientModele(id) {
   clientCoches(c ? [...new Set(c.reseaux.filter(v => v !== 'bl').map(reseauCopie))] : ['ig']);
   clientAmbiance(ambianceNom(c ? id : currentProfile));
   document.getElementById('cl_fiches').checked = !!(c && c.fiches);
+  document.getElementById('cl_colis').checked = !!(c && c.colis);
 }
 // id : client à modifier. Sinon, nouveau client, éventuellement copié sur « modele ».
 function openClientModal(id, modele) {
@@ -5840,7 +5983,7 @@ function openClientModal(id, modele) {
   g('cl_modeleRow').style.display = c ? 'none' : ''; g('cl_actions').style.display = c ? '' : 'none';
   g('cl_ok').textContent = c ? 'Enregistrer' : 'Créer le client';
   if (c) {
-    clientCoches(c.reseaux || []); clientAmbiance(ambianceNom(id)); g('cl_fiches').checked = !!c.fiches;
+    clientCoches(c.reseaux || []); clientAmbiance(ambianceNom(id)); g('cl_fiches').checked = !!c.fiches; g('cl_colis').checked = !!c.colis;
     g('cl_archiver').style.display = Object.keys(PROFILES).length > 1 ? '' : 'none';
   } else {
     const s = g('cl_modele'); s.textContent = ''; s.add(new Option('Une base vide', ''));
@@ -5852,7 +5995,7 @@ function openClientModal(id, modele) {
 function closeClientModal() { document.getElementById('clientOverlay').classList.remove('open'); clientEdite = null; document.getElementById('clientBtn').focus(); }
 function saveClient() {
   const g = x => document.getElementById(x), nom = g('cl_nom').value.trim(), id = clientEdite;
-  const reseaux = [...document.querySelectorAll('#cl_reseaux input:checked')].map(i => i.value), fiches = g('cl_fiches').checked;
+  const reseaux = [...document.querySelectorAll('#cl_reseaux input:checked')].map(i => i.value), fiches = g('cl_fiches').checked, colis = g('cl_colis').checked;
   const err = !nom ? 'Donne un nom à ce client.' : allClients().some(c => c.id !== id && c.nom.toLowerCase() === nom.toLowerCase()) ? 'Un client porte déjà ce nom (regarde aussi dans les archivés).' : !reseaux.length ? 'Choisis au moins un réseau.' : '';
   g('cl_erreur').textContent = err;
   if (err) { if (!nom) g('cl_nom').focus(); g('cl_erreur').scrollIntoView({ block: 'nearest' }); return; }
@@ -5861,6 +6004,7 @@ function saveClient() {
     if (nom !== c.nom) p.nom = nom;
     if (!syncSame(reseaux, c.reseaux) && !syncSame([...reseaux].sort(), [...c.reseaux].sort())) p.reseaux = reseaux;
     if (fiches !== !!c.fiches) p.fiches = fiches;
+    if (colis !== !!c.colis) p.colis = colis;
     if (clientLogoVal !== (c.logo || '')) p.logo = clientLogoVal;
     if (Object.keys(p).length) updateClient(id, p);
     if (clientAmb !== ambianceNom(id)) setClientAmbiance(id, clientAmb);
@@ -5869,7 +6013,7 @@ function saveClient() {
     return;
   }
   const neuf = 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), modele = g('cl_modele').value;
-  updateClient(neuf, { nom, reseaux, ambiance: clientAmb, fiches, ...(clientLogoVal && { logo: clientLogoVal }), cree: new Date().toISOString() });
+  updateClient(neuf, { nom, reseaux, ambiance: clientAmb, fiches, colis, ...(clientLogoVal && { logo: clientLogoVal }), cree: new Date().toISOString() });
   if (modele && clientAmb === ambianceNom(modele)) { // ses retouches de couleurs suivent
     ecrireCouleurs('cp_theme', Object.fromEntries(Object.entries(lireCouleurs('cp_theme', modele)).filter(([k]) => k !== '--ambiance')), neuf);
     ecrireCouleurs(DAY_COLORS_KEY, lireCouleurs(DAY_COLORS_KEY, modele), neuf);
@@ -5901,7 +6045,7 @@ function toggleMoreMenu(e) {
   e.stopPropagation();
   if (document.getElementById('moreMenu')) return closeMoreMenu();
   const m = hEl('div', 'more-menu'); m.id = 'moreMenu';
-  [['month', 'Mois'], ['recap', 'Récap'], ...(PROFILES[currentProfile].fiches ? [['fiches', 'Fiches de lecture']] : []), ['inspirations', 'Inspirations']].forEach(([v, l]) => { const b = hEl('button', '', l); b.type = 'button'; b.onclick = () => goView(v); m.appendChild(b); });
+  [['month', 'Mois'], ['recap', 'Récap'], ...(PROFILES[currentProfile].fiches ? [['fiches', 'Fiches de lecture']] : []), ...(PROFILES[currentProfile].colis ? [['colis', 'Colis et services presse']] : []), ['inspirations', 'Inspirations']].forEach(([v, l]) => { const b = hEl('button', '', l); b.type = 'button'; b.onclick = () => goView(v); m.appendChild(b); });
   document.body.appendChild(m); document.getElementById('moreBtn').setAttribute('aria-expanded', 'true'); m.firstChild.focus();
 }
 document.addEventListener('click', e => { if (!e.target.closest('#moreMenu')) closeMoreMenu(); });
@@ -5968,6 +6112,7 @@ function renderDuePanel() {
     const row = el('div', 'due-row'), info = el('div', 'due-info');
     info.appendChild(el('strong', '', x.p.title || 'Post sans titre'));
     info.appendChild(el('span', '', [x.pk === currentProfile ? '' : PROFILES[x.pk].label, NET_LABELS[x.p.network] || x.p.network, new Date(x.d + 'T12:00:00').toLocaleDateString('fr-FR', { day:'numeric', month:'long' }) + (x.p.time ? ' à ' + x.p.time : ''), x.p.status === 1 ? '' : 'encore « À finaliser »'].filter(Boolean).join(' · ')));
+    if (x.p.mention) info.appendChild(el('span', 'due-mention', 'Pense à ajouter la mention partenariat'));
     row.appendChild(info);
     const acts = el('div', 'due-acts');
     const btn = (txt, fn, cls) => { const b = el('button', 'settings-btn ' + (cls || ''), txt); b.type = 'button'; b.onclick = fn; acts.appendChild(b); };
@@ -6321,6 +6466,7 @@ function onPostIdeaChange(){
   const tmp=document.createElement('div');tmp.innerHTML=it.desc||'';
   fill('f_desc',(tmp.textContent||'').trim());
   fill('f_tags',it.tag?'#'+it.tag.replace(/\s+/g,'#'):'');
+  majCompteur();
 }
 function openLinkPicker(ideaUid){
   const list=[];
@@ -6665,6 +6811,323 @@ async function syncAllPostsToCalendar() {
   }
   savePosts();
   ss.textContent = '✅ ' + total + ' posts synchronisés avec Google Agenda !';
+}
+
+/* ═══════════════ ATELIER D'ÉCRITURE ═══════════════ */
+function gid(x) { return document.getElementById(x); }
+function atBtn(cls, txt, fn, label) { const b = hEl('button', cls, txt); b.type = 'button'; b.onclick = fn; if (label) { b.setAttribute('aria-label', label); b.title = label; } return b; }
+function atZone(val, ph, label, fn, rows) { const t = hEl('textarea'); t.value = val || ''; t.placeholder = ph || ''; t.rows = rows || 1; t.setAttribute('aria-label', label); t.oninput = () => fn(t.value); return t; }
+// Sans lignes vides ; null si rien n'est écrit
+function atelierPropre(a) {
+  const o = {};
+  AT_VIDEO.forEach(([k]) => { if ((a[k] || '').trim()) o[k] = a[k]; });
+  ['plans', 'slides', 'ecrans'].forEach(k => { const l = (a[k] || []).filter(x => (x.t || '').trim() || x.s); if (l.length) o[k] = l; });
+  return Object.keys(o).length ? o : null;
+}
+function renderAtelier() {
+  const z = gid('atelier'), type = gid('f_ctype').value, genre = ATELIERS[type], a = modalAtelier; z.textContent = '';
+  majCompteur();
+  if (!type) { z.appendChild(hEl('p', '', 'Choisis un type de contenu (Reel, vidéo, carrousel ou story) pour ouvrir l’atelier d’écriture.')); return; }
+  if (!genre) { if (atelierPropre(a)) z.appendChild(hEl('p', '', 'Ce que tu as écrit dans l’atelier est gardé. Reviens au format d’origine pour le retrouver.')); return; }
+  z.appendChild(hEl('h4', '', { video:'Atelier vidéo', slides:'Atelier carrousel', ecrans:'Atelier story' }[genre]));
+  if (genre === 'video') {
+    AT_VIDEO.forEach(([k, nom, ph, rows]) => {
+      const d = hEl('div', 'at-champ'), t = atZone(a[k], ph, nom, v => { a[k] = v; }, rows), l = hEl('label', '', nom);
+      t.id = 'at_' + k; l.htmlFor = t.id; d.append(l, t); z.appendChild(d);
+      if (k === 'script') { const p = hEl('div', 'at-champ'); p.appendChild(hEl('label', '', 'Plans à filmer')); atListe(p, 'plans'); z.appendChild(p); }
+    });
+  } else atListe(z, genre);
+  const autres = ['video', 'slides', 'ecrans'].filter(g => g !== genre && atGenreRempli(a, g));
+  if (autres.length) z.appendChild(hEl('p', 'at-aide', 'Ton texte pour ' + autres.map(g => ({ video:'la vidéo', slides:'le carrousel', ecrans:'la story' })[g]).join(' et ') + ' est gardé aussi.'));
+}
+function atGenreRempli(a, g) { const p = atelierPropre(a || {}) || {}; return g === 'video' ? AT_VIDEO.some(([k]) => p[k]) || !!p.plans : !!p[g]; }
+function atListe(z, cle) {
+  const a = modalAtelier, l = a[cle] = a[cle] && a[cle].length ? a[cle] : [{ t: '' }];
+  const nom = { plans:'Plan', slides:'Slide', ecrans:'Écran' }[cle], liste = hEl('div'), refaire = i => { liste.textContent = ''; l.forEach(ligne); const t = i != null && liste.querySelectorAll('textarea')[i]; if (t) t.focus(); };
+  const ajoute = i => { l.splice(i, 0, { t: '' }); refaire(i); };
+  function ligne(x, i) {
+    const r = hEl('div', 'at-l'), c = hEl('div', 'at-txt');
+    if (cle === 'plans') { const k = hEl('input', 'at-coche'); k.type = 'checkbox'; k.checked = !!x.ok; k.setAttribute('aria-label', 'Plan ' + (i + 1) + ' filmé'); k.onchange = () => { x.ok = k.checked; }; r.appendChild(k); }
+    else r.appendChild(hEl('b', '', i + 1));
+    const t = atZone(x.t, cle === 'plans' ? 'Ex : couverture en main' : i ? '' : cle === 'slides' ? 'Le titre qui arrête' : 'Ce qu’on voit ou lit en premier', nom + ' ' + (i + 1), v => { x.t = v; });
+    if (cle === 'plans') t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ajoute(i + 1); } };
+    c.appendChild(t);
+    if (cle === 'ecrans') { const s = hEl('select'); s.setAttribute('aria-label', 'Interaction de l’écran ' + (i + 1)); ['', 'Sondage', 'Question', 'Quiz', 'Lien', 'Compte à rebours'].forEach(v => s.add(new Option(v || 'Sans interaction', v))); s.value = x.s || ''; s.onchange = () => { x.s = s.value; }; c.appendChild(s); }
+    r.appendChild(c);
+    if (cle !== 'plans') [[-1, '↑', 'Monter'], [1, '↓', 'Descendre']].forEach(([d, f, lab]) => { const b = atBtn('at-ico', f, () => { l.splice(i + d, 0, l.splice(i, 1)[0]); refaire(i + d); }, lab + ' ' + nom.toLowerCase() + ' ' + (i + 1)); b.disabled = !l[i + d]; r.appendChild(b); });
+    r.appendChild(atBtn('at-ico', '×', () => { l.splice(i, 1); if (!l.length) l.push({ t: '' }); refaire(Math.min(i, l.length - 1)); }, 'Supprimer ' + nom.toLowerCase() + ' ' + (i + 1)));
+    liste.appendChild(r);
+  }
+  l.forEach(ligne);
+  z.append(liste, atBtn('at-plus', { plans:'Ajouter un plan', slides:'Ajouter une slide', ecrans:'Ajouter un écran' }[cle], () => ajoute(l.length)));
+}
+// Légende et hashtags partent ensemble : ils sont comptés ensemble
+function majCompteur() {
+  const c = gid('f_compteur'), net = gid('f_net').value, max = LIMITES_LEGENDE[net], n = [gid('f_desc').value, gid('f_tags').value].filter(Boolean).join('\n\n').length;
+  c.textContent = ''; c.classList.toggle('trop', !!max && n > max);
+  if (!max) return;
+  const f = x => x.toLocaleString('fr-FR');
+  c.textContent = f(n) + ' / ' + f(max) + ' caractères pour ' + NET_LABELS[net] + ', hashtags compris' + (n > max ? ' : ' + f(n - max) + ' en trop' : '');
+}
+
+// Groupes de hashtags, par client
+function loadListe(k) { try { const l = JSON.parse(localStorage.getItem(k + currentProfile) || '[]'); return Array.isArray(l) ? l : []; } catch { return []; } }
+function saveListe(k, l) {
+  try { localStorage.setItem(k + currentProfile, JSON.stringify(l)); }
+  catch (e) { if (isQuotaError(e)) { _storageFull = true; alertStorageFull(); } return false; }
+  localStorage.setItem('cp_saved_at', new Date().toISOString()); scheduleSave(); saveToFirestore(); return true;
+}
+function renderGroupesTags() {
+  const z = gid('f_groupes'); z.textContent = '';
+  loadListe('cp_tags_').forEach(g => {
+    const s = hEl('span');
+    s.append(atBtn('', g.nom, () => {
+      const i = gid('f_tags'), deja = i.value.toLowerCase().split(/\s+/);
+      i.value = [i.value.trim(), ...g.tags.split(/\s+/).filter(t => t && !deja.includes(t.toLowerCase()))].filter(Boolean).join(' '); majCompteur();
+    }, 'Ajouter : ' + g.tags), atBtn('', '×', () => { if (confirm('Supprimer le groupe « ' + g.nom + ' » ?')) { saveListe('cp_tags_', loadListe('cp_tags_').filter(x => x.uid !== g.uid)); renderGroupesTags(); } }, 'Supprimer le groupe ' + g.nom));
+    z.appendChild(s);
+  });
+  z.appendChild(atBtn('at-plus', 'Enregistrer ces hashtags en groupe', e => {
+    const tags = gid('f_tags').value.trim(); if (!tags) { gid('f_tags').focus(); showSyncStatus('Écris d’abord tes hashtags'); return; }
+    const i = hEl('input'), ok = () => { const nom = i.value.trim(); if (!nom) { i.focus(); return; } saveListe('cp_tags_', [...loadListe('cp_tags_'), { uid: newUid(), nom, tags }]); renderGroupesTags(); };
+    i.type = 'text'; i.maxLength = 30; i.placeholder = 'Nom du groupe'; i.setAttribute('aria-label', 'Nom du groupe');
+    i.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); ok(); } };
+    e.currentTarget.replaceWith(i, atBtn('at-plus', 'OK', ok)); i.focus();
+  }));
+}
+
+// À l'ouverture d'un post (nouveau ou existant)
+function ouvrirExtras(p) {
+  modalAtelier = JSON.parse(JSON.stringify((p && p.atelier) || {})); modalColis = null;
+  gid('f_mention').checked = !!(p && p.mention);
+  gid('mentionRow').style.display = PROFILES[currentProfile].colis || (p && p.mention) ? '' : 'none';
+  gid('modalDecliner').style.display = p ? '' : 'none';
+  renderAtelier(); renderGroupesTags(); renderPostLiens(p);
+  postOuvert = etatPost();
+}
+function etatPost() { return JSON.stringify([atelierPropre(modalAtelier), editingIdx === null ? 0 : ['f_title', 'f_desc', 'f_tags'].map(i => gid(i).value)]); }
+function annulerPost() { if (etatPost() === postOuvert || confirm('Fermer sans enregistrer ce que tu as écrit ?')) closePostModal(); }
+// Une copie repart de zéro : plans à refilmer, plus de lien avec les autres versions
+function copiePropre(c) {
+  delete c.decliId;
+  if (c.atelier && c.atelier.plans) c.atelier.plans.forEach(x => { delete x.ok; });
+}
+function plansAFilmer(p) { return ATELIERS[p.contentType] === 'video' && p.atelier ? (p.atelier.plans || []).filter(x => !x.ok && (x.t || '').trim()).map(x => x.t.trim()) : []; }
+
+/* ═══════════════ DÉCLINER UN CONTENU ═══════════════ */
+function versionsDe(p) {
+  return p && p.decliId ? Object.keys(posts).sort().flatMap(d => posts[d].map((q, idx) => ({ d, idx, p: q }))).filter(x => x.p.decliId === p.decliId && x.p.uid !== p.uid) : [];
+}
+function jourCourt(d) { return homeDate(d).toLocaleDateString('fr-FR', { day:'numeric', month:'short' }).replace(/^1 /, '1er '); }
+function nomVersion(p) { return (NET_LABELS[p.network] || p.network) + (p.contentType ? ', ' + POST_TYPES[p.contentType].toLowerCase() : ''); }
+function renderPostLiens(p) {
+  const z = gid('postLiens'); z.textContent = '';
+  const ouvrir = uid => { if (etatPost() !== postOuvert && !confirm('Ouvrir l’autre version sans enregistrer ce que tu as écrit ?')) return; const f = findPostByUid(uid); if (f) openEditModal(f.day, f.idx); };
+  const v = versionsDe(p);
+  if (v.length) { z.appendChild(hEl('span', '', 'Autres versions :')); v.forEach(x => z.appendChild(atBtn('', nomVersion(x.p) + ' · ' + jourCourt(x.d), () => ouvrir(x.p.uid)))); }
+  const c = p && colisDuPost(p.uid);
+  if (c) z.appendChild(hEl('span', '', 'Colis : ' + (c.de || 'expéditeur inconnu') + (c.limite ? ', à publier avant le ' + jourCourt(c.limite) : '')));
+}
+// Reprend ce qui est écrit, dans la forme du nouveau format
+function convertirAtelier(src, deType, versType) {
+  const a = JSON.parse(JSON.stringify(src || {})), de = ATELIERS[deType], vers = ATELIERS[versType];
+  if (!de || !vers || de === vers || atGenreRempli(a, vers) || !atGenreRempli(a, de)) return atelierPropre(a);
+  const blocs = de === 'video' ? [a.accroche, ...(a.script || '').split(/\n+/)] : (a[de] || []).map(x => x.t);
+  const txt = blocs.map(t => (t || '').trim()).filter(Boolean);
+  if (vers === 'video') { a.accroche = txt[0] || ''; a.script = txt.slice(1).join('\n\n'); }
+  else a[vers] = txt.map(t => ({ t }));
+  return atelierPropre(a);
+}
+function titreVersion(t, type) { return (t || 'Post sans titre').replace(/^(Carrousel|Vidéo|Reel|Story|Photo) : /, () => POST_TYPES[type] + ' : '); }
+function choixFenetre(titre, aide) {
+  const ov = hEl('div', 'choix'), bo = hEl('div', 'choix-boite'), te = hEl('div', 'choix-tete'), li = hEl('div', 'choix-liste'), pi = hEl('div', 'choix-pied');
+  ov.id = 'linkPickerOv'; bo.setAttribute('role', 'dialog'); bo.setAttribute('aria-modal', 'true'); bo.setAttribute('aria-label', titre);
+  te.append(hEl('h3', '', titre), hEl('p', '', aide));
+  const echap = e => { if (e.key === 'Escape') fermer(); }, fermer = () => { ov.remove(); document.removeEventListener('keydown', echap); };
+  document.addEventListener('keydown', echap);
+  pi.appendChild(atBtn('btn-cancel', 'Annuler', fermer)); bo.append(te, li, pi); ov.appendChild(bo); document.body.appendChild(ov);
+  return { li, pi, fermer };
+}
+function declinerDepuisModale() { const p = savePost(); if (p) openDecliner(p.uid); }
+function declinerCarte(key, pi, e) {
+  e.stopPropagation(); const p = posts[key][pi];
+  if (!p.uid) { p.uid = newUid(); savePosts(); }
+  openDecliner(p.uid);
+}
+function openDecliner(uid) {
+  const src = findPostByUid(uid); if (!src) return;
+  const p = src.p, auj = fmtDate(new Date()), base = src.day > auj ? src.day : auj, lignes = [];
+  const { li, pi, fermer } = choixFenetre('Décliner « ' + (p.title || 'Post sans titre') + ' »', 'Coche les versions à préparer. Textes, visuels et livres sont repris, puis chaque version se modifie à part.');
+  const faites = [p, ...versionsDe(p).map(x => x.p)];
+  const ok = atBtn('btn-save', '', () => {
+    const choisis = lignes.filter(l => l.c.checked), sans = choisis.find(l => !l.d.value); if (!choisis.length) return;
+    if (sans) { sans.d.focus(); return; }
+    const s = findPostByUid(uid); fermer(); if (!s) { showSyncStatus('⚠ Ce post n’existe plus', true); return; }
+    if (!s.p.decliId) s.p.decliId = newUid();
+    const crees = choisis.map(l => {
+      const q = JSON.parse(JSON.stringify(s.p)), { plans, ...ecrit } = s.p.atelier || {}, a = convertirAtelier(ecrit, s.p.contentType, l.type); // on ne filme qu’une fois : les plans restent sur l’original
+      ['results', 'resultsHistory', 'resSkip', 'ideaUid', 'publishedAt', 'gcalEventId', 'url', '_recId', 'ficheNon', 'atelier'].forEach(k => delete q[k]);
+      Object.assign(q, { uid: newUid(), network: l.net, contentType: l.type, title: titreVersion(s.p.title, l.type), time: l.h.value, status: 0, recurring: false, todos: [], imgIdx: 0 }); if (a) q.atelier = a;
+      (posts[l.d.value] = posts[l.d.value] || []).push(q); return { q, d: l.d.value };
+    });
+    savePosts(); renderSidebar(); renderMain(); updateTodayBadge();
+    crees.reduce((suite, x) => suite.then(() => syncPostToCalendar(x.q, x.d)).then(() => saveCalendarId(x.q)), Promise.resolve());
+    showSyncStatus(crees.length > 1 ? '✓ ' + crees.length + ' versions créées' : '✓ Version créée pour ' + homeWhen(crees[0].d));
+  });
+  const maj = () => { const n = lignes.filter(l => l.c.checked).length; ok.disabled = !n; ok.style.opacity = n ? '' : '.5'; ok.textContent = n > 1 ? 'Créer ' + n + ' versions' : 'Créer la version'; };
+  PROFILES[currentProfile].networks.forEach(n => {
+    li.appendChild(hEl('div', 'dec-net', n.label));
+    (FORMATS_RESEAU[n.value] || ['photo', 'video']).forEach(type => {
+      if (p.network === n.value && p.contentType === type) return;
+      const deja = faites.some(q => q.network === n.value && q.contentType === type);
+      const r = hEl('div', 'dec-l'), lb = hEl('label', 'choix-l'), c = hEl('input'), t = hEl('span', '', POST_TYPES[type]), q = hEl('div', 'dec-quand'), d = hEl('input'), h = hEl('input');
+      c.type = 'checkbox'; d.type = 'date'; h.type = 'time'; h.value = p.time || ''; q.style.display = 'none';
+      if (deja) t.appendChild(hEl('small', '', 'Une version existe déjà'));
+      d.setAttribute('aria-label', 'Jour, ' + n.label + ' ' + POST_TYPES[type]); h.setAttribute('aria-label', 'Heure, ' + n.label + ' ' + POST_TYPES[type]);
+      c.onchange = () => { q.style.display = c.checked ? '' : 'none'; if (c.checked && !d.value) d.value = fmtDate(addDays(homeDate(base), lignes.filter(l => l.c.checked).length)); maj(); };
+      lb.append(c, t); q.append(d, h); r.append(lb, q); li.appendChild(r); lignes.push({ c, d, h, net: n.value, type });
+    });
+  });
+  pi.appendChild(ok); maj(); li.querySelector('input').focus();
+}
+
+/* ═══════════════ COLIS ET SERVICES PRESSE ═══════════════ */
+function loadColis() { return loadListe('cp_colis_'); }
+function saveColis(l) { const ok = saveListe('cp_colis_', l); homeRefreshSoon(); return ok; }
+function colisDuPost(uid) { return uid ? loadColis().find(c => (c.contenus || []).some(x => x.postUid === uid)) : null; }
+// Fait : coché à la main, ou son post est publié
+function etatContenu(x) { const f = findPostByUid(x.postUid); return { f, fait: !!x.ok || !!(f && f.p.status === 2) }; }
+function nomContenu(x) { return (x.t || '').trim() || (x.format === 'photo' ? 'Avis en photo' : x.format && POST_TYPES[x.format]) || 'Contenu'; }
+function colisFini(c) { return (c.contenus || []).length > 0 && c.contenus.every(x => etatContenu(x).fait); }
+function ficheDuLivre(l, fiches) { return fiches.find(f => f.id === l.ficheId) || fiches.find(f => l.t && sansAccent(f.titre) === sansAccent(l.t)); }
+function texteLimite(c, auj) {
+  if (!c.limite) return '';
+  const n = dayDiff(c.limite, auj);
+  return n < 0 ? 'Date limite dépassée depuis ' + (-n) + (n < -1 ? ' jours' : ' jour') : n === 0 ? 'À publier aujourd’hui au plus tard' : 'À publier avant le ' + jourCourt(c.limite) + (n <= COLIS_AVANT ? ', dans ' + n + (n > 1 ? ' jours' : ' jour') : '');
+}
+// Un contenu réclame un rappel s'il n'a pas de post, ou si son post est en retard ou prévu après la limite
+function colisARappeler() {
+  const auj = fmtDate(new Date());
+  return loadColis().map(c => ({ c, reste: (c.contenus || []).filter(x => { const e = etatContenu(x); return !e.fait && (!e.f || e.f.day < auj || (c.limite && e.f.day > c.limite)); }) }))
+    .filter(({ c, reste }) => reste.length && (c.limite ? dayDiff(c.limite, auj) <= COLIS_AVANT : c.recu && dayDiff(auj, c.recu) >= COLIS_APRES))
+    .sort((a, b) => (a.c.limite || '9999').localeCompare(b.c.limite || '9999') || (a.c.recu || '').localeCompare(b.c.recu || ''));
+}
+function homeColis() {
+  if (!PROFILES[currentProfile].colis) return null;
+  const l = colisARappeler(), auj = fmtDate(new Date()); if (!l.length) return null;
+  const s = hEl('section', 'home-sec'); s.appendChild(hEl('h3', '', 'Colis : contenus à faire'));
+  l.slice(0, 5).forEach(({ c, reste }) => {
+    const r = hEl('div', 'home-colis'), t = hEl('div'), x = reste[0], e = etatContenu(x);
+    t.append(hEl('b', '', (c.de || 'Colis') + ' : ' + reste.map(nomContenu).join(', ')), hEl('small', '', c.limite ? texteLimite(c, auj) : 'Reçu il y a ' + dayDiff(auj, c.recu) + ' jours'));
+    r.append(t, e.f ? hBtn('Ouvrir le post', () => openEditModal(e.f.day, e.f.idx)) : hBtn('Créer le post', () => creerPostColis(c.uid, x.id))); s.appendChild(r);
+  });
+  if (l.length > 5) s.appendChild(hEl('p', 'home-empty', 'Et ' + (l.length - 5) + ' de plus dans Colis.'));
+  return s;
+}
+function renderColisView(strip) {
+  strip.style.flexDirection = 'column'; strip.style.minWidth = 'unset';
+  gid('mainTitle').textContent = 'Colis et services presse';
+  const v = hEl('div', 'colis-vue'), l = loadColis(), fiches = loadFiches(), ouverts = l.filter(c => !colisFini(c)), finis = l.filter(colisFini);
+  v.appendChild(atBtn('fiche-add-btn', '+ Nouveau colis', () => openColisModal()));
+  if (!l.length) v.appendChild(hEl('p', 'home-empty', 'Note ici les colis et services presse que tu reçois, avec les contenus à faire. Un rappel s’affichera sur l’accueil avant la date limite.'));
+  const grille = a => { const g = hEl('div', 'colis-grille'); a.forEach(c => g.appendChild(carteColis(c, fiches))); return g; };
+  ouverts.sort((a, b) => (a.limite || '9999').localeCompare(b.limite || '9999') || (b.recu || '').localeCompare(a.recu || ''));
+  if (ouverts.length) v.appendChild(grille(ouverts)); else if (finis.length) v.appendChild(hEl('p', 'home-empty', 'Tout est fait, bravo.'));
+  if (finis.length) { const d = hEl('details', 'colis-finis'); d.append(hEl('summary', '', 'Terminés (' + finis.length + ')'), grille(finis.sort((a, b) => (b.recu || '').localeCompare(a.recu || '')))); v.appendChild(d); }
+  strip.appendChild(v);
+}
+function carteColis(c, fiches) {
+  const auj = fmtDate(new Date()), k = hEl('article', 'colis-c'), h = hEl('header'), t = hEl('div'), ul = hEl('ul', 'colis-todo'), fini = colisFini(c);
+  t.append(hEl('h3', '', c.de || 'Expéditeur à préciser'), hEl('p', '', c.recu ? 'Reçu le ' + jourCourt(c.recu) : 'Date de réception à préciser'));
+  h.append(t, atBtn('btn-cancel', 'Modifier', () => openColisModal(c.uid))); k.appendChild(h);
+  if (c.limite && !fini) k.appendChild(hEl('span', 'colis-limite' + (dayDiff(c.limite, auj) <= COLIS_AVANT ? ' pres' : ''), texteLimite(c, auj)));
+  if ((c.livres || []).length) {
+    const z = hEl('div', 'colis-livres');
+    c.livres.forEach(l => {
+      const f = ficheDuLivre(l, fiches);
+      if (!PROFILES[currentProfile].fiches) z.appendChild(hEl('span', '', l.t));
+      else z.appendChild(f ? atBtn('', l.t + ' · voir la fiche', () => openFicheModal(f.id)) : atBtn('', l.t + ' · créer la fiche', () => { openFicheModal(); gid('fc_titre').value = l.t; }));
+    });
+    k.appendChild(z);
+  }
+  (c.contenus || []).forEach(x => {
+    const e = etatContenu(x), li = hEl('li'), lb = hEl('label'), cb = hEl('input'), s = hEl('span'), publie = e.f && e.f.p.status === 2;
+    cb.type = 'checkbox'; cb.checked = e.fait; cb.disabled = !!publie;
+    cb.onchange = () => { const l = loadColis(), y = ((l.find(q => q.uid === c.uid) || {}).contenus || []).find(q => q.id === x.id); if (y) { y.ok = cb.checked; saveColis(l); } renderMain(); };
+    s.appendChild(hEl('span', e.fait ? 'fait' : '', nomContenu(x)));
+    if (e.f) s.appendChild(hEl('small', '', (publie ? 'Publié le ' : 'Prévu le ') + jourCourt(e.f.day)));
+    lb.append(cb, s); li.appendChild(lb);
+    if (e.f) li.appendChild(atBtn('btn-cancel', 'Ouvrir', () => openEditModal(e.f.day, e.f.idx))); else if (!e.fait) li.appendChild(atBtn('btn-cancel', 'Créer le post', () => creerPostColis(c.uid, x.id)));
+    ul.appendChild(li);
+  });
+  if (ul.children.length) k.appendChild(ul); else k.appendChild(hEl('p', 'colis-note', 'Aucun contenu noté : ajoute ce que tu dois faire pour recevoir un rappel.'));
+  if (c.note) k.appendChild(hEl('p', 'colis-note', c.note));
+  return k;
+}
+function openColisModal(uid) {
+  const c = uid && loadColis().find(x => x.uid === uid), n = JSON.parse(JSON.stringify(c || { recu: fmtDate(new Date()), mention: true }));
+  colisForm = { uid: c ? uid : null, livres: (n.livres || []).length ? n.livres : [{ t: '' }], contenus: (n.contenus || []).length ? n.contenus : [{ id: newUid(), format: '', t: '' }] };
+  gid('colisTitre').textContent = c ? 'Modifier le colis' : 'Nouveau colis'; gid('co_suppr').style.display = c ? '' : 'none';
+  gid('co_de').value = n.de || ''; gid('co_recu').value = n.recu || ''; gid('co_limite').value = n.limite || ''; gid('co_note').value = n.note || ''; gid('co_mention').checked = !!n.mention;
+  const dl = gid('co_titres'); dl.textContent = ''; loadFiches().forEach(f => { if (f.titre) dl.appendChild(new Option(f.titre)); });
+  colisLignes('livres'); colisLignes('contenus');
+  colisForm.avant = etatColis(); gid('colisOverlay').classList.add('open'); gid('colisOverlay').querySelector('.modal').scrollTop = 0; gid('co_de').focus();
+}
+function etatColis() { return JSON.stringify([...['co_de', 'co_recu', 'co_limite', 'co_note'].map(i => gid(i).value), gid('co_mention').checked, colisForm.livres, colisForm.contenus]); }
+function fermerColis() { gid('colisOverlay').classList.remove('open'); colisForm = null; }
+function annulerColis() { if (!colisForm || etatColis() === colisForm.avant || confirm('Fermer sans enregistrer ce colis ?')) fermerColis(); }
+function colisLigne(cle) { colisForm[cle].push(cle === 'livres' ? { t: '' } : { id: newUid(), format: '', t: '' }); colisLignes(cle, colisForm[cle].length - 1); }
+function colisLignes(cle, focus) {
+  const z = gid('co_' + cle), l = colisForm[cle]; z.textContent = '';
+  l.forEach((x, i) => {
+    const r = hEl('div', 'at-l' + (cle === 'contenus' ? ' colis-l-c' : '')), t = hEl('input'), c = hEl('div', 'at-txt');
+    t.type = 'text'; t.value = x.t || ''; t.autocomplete = 'off';
+    if (cle === 'livres') { t.setAttribute('list', 'co_titres'); t.placeholder = 'Titre du livre ou produit'; t.oninput = () => { x.t = t.value; delete x.ficheId; }; }
+    else {
+      const s = hEl('select'); s.add(new Option('Format', '')); COLIS_FORMATS.forEach(v => s.add(new Option(v === 'photo' ? 'Avis en photo' : POST_TYPES[v], v))); s.value = x.format || ''; s.setAttribute('aria-label', 'Format du contenu ' + (i + 1)); s.onchange = () => { x.format = s.value; }; r.appendChild(s);
+      t.placeholder = 'Précision (ex : story déballage)'; t.oninput = () => { x.t = t.value; };
+    }
+    t.setAttribute('aria-label', (cle === 'livres' ? 'Livre ou produit ' : 'Précision du contenu ') + (i + 1));
+    t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); colisLigne(cle); } };
+    c.appendChild(t); r.append(c, atBtn('at-ico', '×', () => { l.splice(i, 1); colisLignes(cle); }, 'Supprimer la ligne ' + (i + 1))); z.appendChild(r);
+    if (i === focus) t.focus();
+  });
+}
+function enregistrerColis() {
+  const de = gid('co_de').value.trim(), fiches = loadFiches(), l = loadColis(), i = l.findIndex(c => c.uid === colisForm.uid);
+  const livres = colisForm.livres.filter(x => (x.t || '').trim()).map(x => { const f = ficheDuLivre(x, fiches); return { t: x.t.trim(), ...(f && { ficheId: f.id }) }; });
+  if (!de && !livres.length) { gid('co_de').focus(); showSyncStatus('Indique qui a envoyé le colis, ou ce qu’il contient', true); return; }
+  const c = { ...(i >= 0 ? l[i] : {}), uid: colisForm.uid || newUid(), de, recu: gid('co_recu').value, limite: gid('co_limite').value, note: gid('co_note').value.trim(), mention: gid('co_mention').checked, livres, contenus: colisForm.contenus.filter(x => x.format || (x.t || '').trim() || x.postUid) };
+  if (i >= 0) l[i] = c; else l.push(c);
+  if (!saveColis(l)) return;
+  fermerColis(); renderMain(); showSyncStatus('✓ Colis enregistré');
+}
+function supprimerColis() {
+  if (!confirm('Supprimer ce colis ? Les posts déjà créés restent dans le calendrier.')) return;
+  saveColis(loadColis().filter(c => c.uid !== colisForm.uid)); fermerColis(); renderMain();
+}
+function creerPostColis(uid, cid) {
+  const c = loadColis().find(x => x.uid === uid), x = c && c.contenus.find(y => y.id === cid); if (!x) return;
+  const auj = fmtDate(new Date()), libre = homeFreeDay(), { li, pi, fermer } = choixFenetre('Quel jour pour « ' + nomContenu(x) + ' » ?', c.limite ? texteLimite(c, auj) + '.' : 'Le premier jour libre est proposé.');
+  const d = hEl('input', 'choix-date'); d.type = 'date'; d.setAttribute('aria-label', 'Jour'); d.value = c.limite && c.limite >= auj && c.limite < libre ? c.limite : libre; li.appendChild(d);
+  pi.appendChild(atBtn('btn-save', 'Préparer le post', () => {
+    if (!d.value) { d.focus(); return; }
+    fermer();
+    const fiches = loadFiches(), nets = PROFILES[currentProfile].networks, l = (c.livres || []).map(b => ({ t: b.t, f: ficheDuLivre(b, fiches) })), ids = l.filter(b => b.f).map(b => b.f.id);
+    openPostModal(d.value);
+    updateNetworkOptions((nets.find(n => (FORMATS_RESEAU[n.value] || []).includes(x.format)) || nets[0]).value);
+    gid('f_ctype').value = x.format || '';
+    gid('f_title').value = nomContenu(x) + ' : ' + (l.length > 3 ? l.length + ' livres' : l.map(b => b.t).join(', ') || c.de);
+    modalImages = l.map(b => b.f && b.f.cover).filter(Boolean); renderImgPreviews();
+    populateFicheSelect(ids); selectStatus(0); renderTodoList();
+    gid('f_mention').checked = !!c.mention; modalColis = { uid, cid }; renderAtelier();
+  }));
+  d.focus();
+}
+function lierPostColis(p) {
+  if (!modalColis) return;
+  const l = loadColis(), x = ((l.find(c => c.uid === modalColis.uid) || {}).contenus || []).find(y => y.id === modalColis.cid); modalColis = null;
+  if (x) { x.postUid = p.uid; saveColis(l); }
 }
 
 setTimeout(initGcal, 300);
