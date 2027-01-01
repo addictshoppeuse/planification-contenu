@@ -663,8 +663,8 @@ svg.icon{display:block}
 .insp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .insp-card{background:var(--day-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:box-shadow .15s,border-color .15s;cursor:pointer}
 .insp-card:hover{border-color:#c9cdd5;box-shadow:0 8px 22px rgba(20,26,38,.10)}
-.insp-thumb{width:100%;height:auto;max-height:320px;object-fit:contain;display:block;background:var(--creme-fonce)}
-.insp-thumb-ph{width:100%;height:120px;display:flex;align-items:center;justify-content:center;font-size:40px;background:linear-gradient(135deg,var(--creme-fonce),var(--creme-fonce))}
+.insp-thumb{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;display:block;flex:none;background:var(--creme-fonce)}
+.insp-thumb-ph{width:100%;aspect-ratio:3/4;flex:none;display:flex;align-items:center;justify-content:center;font-size:40px;background:linear-gradient(135deg,var(--creme-fonce),var(--creme-fonce))}
 .insp-body{padding:13px 14px;flex:1;display:flex;flex-direction:column;gap:6px}
 .insp-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .insp-badge{font-size:10px;font-weight:750;padding:3px 9px;border-radius:999px}
@@ -676,9 +676,10 @@ svg.icon{display:block}
 .isrc-pinterest{background:#fde8e8;color:#8b1a1a}
 .isrc-autre{background:#eef0f4;color:#495366}
 .insp-date{font-size:10px;color:var(--text-muted);font-weight:600}
-.insp-title{font-size:14px;font-weight:750;color:var(--text);line-height:1.35}
+.insp-title{font-size:14px;font-weight:750;color:var(--text);line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .insp-note{font-size:12px;color:var(--text-muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.insp-tags{font-size:11px;font-weight:600;color:var(--accent);line-height:1.4}
+.insp-tags{font-size:11px;font-weight:600;color:var(--accent);line-height:1.4;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.insp-url,.insp-tags+.insp-actions,.insp-note+.insp-actions,.insp-title+.insp-actions{margin-top:auto}
 .insp-url a{font-size:11px;color:#20569a;text-decoration:none;word-break:break-all}
 .insp-url a:hover{text-decoration:underline}
 .insp-actions{display:flex;gap:6px;margin-top:8px;padding-top:10px;border-top:1px solid var(--border)}
@@ -4503,7 +4504,7 @@ function renderInspirations(strip){
     if(inspi.thumb){ thumb=`<img class="insp-thumb" src="${escFc(inspi.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-e="${s.emoji}" onerror="this.outerHTML='<div class=insp-thumb-ph>'+this.dataset.e+'</div>'">`; }
     else { thumb=`<div class="insp-thumb-ph">${s.emoji}</div>`; }
     const dateStr=inspi.savedAt?new Date(inspi.savedAt).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'';
-    const tagsHtml=inspi.tags?`<div class="insp-tags">${inspi.tags.split(',').map(t=>'#'+t.trim()).filter(t=>t.length>1).join(' ')}</div>`:'';
+    const tagsHtml=inspi.tags?`<div class="insp-tags">${escFc(inspi.tags.split(inspi.tags.includes('#')?/[#,\s]+/:',').map(t=>'#'+t.trim()).filter(t=>t.length>1).join(' '))}</div>`:'';
     const urlHtml=inspi.url?`<div class="insp-url"><a href="${escFc(inspi.url)}" target="_blank" onclick="event.stopPropagation()">🔗 Voir la source</a></div>`:'';
     card.innerHTML=`
       ${thumb}
@@ -4512,7 +4513,7 @@ function renderInspirations(strip){
           <span class="insp-badge ${s.cls}">${s.label}</span>
           <span class="insp-date">${dateStr}</span>
         </div>
-        <div class="insp-title">${escFc(inspi.title||'Sans titre')}</div>
+        <div class="insp-title">${escFc(inspi.title&&inspi.title!==inspi.url?inspi.title:({instagram:'Post Instagram',tiktok:'Vidéo TikTok'})[inspi.source]||'Sans titre')}</div>
         ${inspi.note?`<div class="insp-note">${escFc(inspi.note)}</div>`:''}
         ${tagsHtml}
         ${urlHtml}
@@ -4541,7 +4542,7 @@ function openInspModal(idx){
     document.getElementById('inspModalTitle').textContent='Modifier l\'inspiration';
     document.getElementById('insp_source').value=inspi.source||'autre';
     document.getElementById('insp_url').value=inspi.url||'';
-    document.getElementById('insp_title').value=inspi.title||'';
+    document.getElementById('insp_title').value=inspi.title!==inspi.url&&inspi.title||'';
     document.getElementById('insp_note').value=inspi.note||'';
     document.getElementById('insp_tags').value=inspi.tags||'';
     if(inspi.thumb){ inspPendingImg=inspi.thumb; document.getElementById('inspImgPreview').innerHTML=''; inspApercu(inspi.thumb); }
