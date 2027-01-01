@@ -1297,22 +1297,32 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
 .prep-a input{min-height:42px;padding:0 10px;border:1px solid var(--line-dark);border-radius:9px;background:var(--day-bg);color:var(--day-color);font:inherit;font-size:16px}
 @media(max-width:768px){#annulerToast{bottom:calc(72px + env(safe-area-inset-bottom));width:max-content}}
 
-/* ── Ta semaine : un minimum, une réserve, une petite action ── */
-.ryt-etat{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:10px;font-size:15px;line-height:1.5}
-.ryt-res{display:inline-flex;align-items:center;gap:8px;color:var(--text-muted)}
-.ryt-res i{width:11px;height:11px;border:1.5px solid var(--accent);border-radius:50%}
-.ryt-res i.on{background:var(--accent)}
-.ryt-sug{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:14px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--miel) 45%,var(--day-bg))}
-.ryt-sug>div:first-child{flex:1;min-width:220px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
-.ryt-sug small{display:block;font-size:12.5px;color:var(--text-muted)}
-.ryt-sug b{font-weight:600}
-.ryt-acts{display:flex;flex-wrap:wrap;gap:8px}
+/* ── Ta semaine et ta réserve : mêmes cartes que les blocs du dessous ── */
+.ryt+.rg-bas{margin-top:20px}
+.ryt.seul{grid-template-columns:minmax(0,1fr)}
+.ryt>section{display:flex;flex-direction:column}
+.ryt-tete{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.ryt-tete>span{font-size:14px;color:var(--text-muted)}
+.ryt-liens{display:flex;gap:18px}
+.ryt-liens button{padding:0;border:0;background:none;color:var(--text-muted);font-size:13px;cursor:pointer}
+.ryt-liens button:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.ryt-sug{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:18px;margin-top:auto;padding-top:18px}
+.ryt-vig{width:72px;border-radius:6px;font-size:12px;padding:4px;color:var(--ink)}
+.ryt-quoi b{display:block;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.3;text-wrap:balance;overflow-wrap:anywhere}
+.ryt-quoi span{margin-top:3px;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.ryt-quoi small{display:block;margin-top:2px;font-size:12.5px;color:var(--text-muted)}
+.ryt-acts{display:flex;flex-direction:column;gap:8px}
 .ryt-acts .primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
 .ryt-acts .primary:hover{filter:brightness(.92);background:var(--accent)}
-.ryt-tete{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.ryt-liens{display:flex;gap:16px}
-.ryt-liens button{min-height:32px;padding:0;border:0;background:none;color:var(--text-muted);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.ryt-liens button:hover{color:var(--accent)}
+.ryt-piles{display:flex;gap:10px;margin-top:auto;padding-top:18px}
+.ryt-piles>*{flex:0 1 72px;min-width:0;aspect-ratio:3/4;border-radius:6px;overflow:hidden}
+.ryt-piles button{padding:0;border:0;cursor:pointer;color:var(--ink);transition:transform .18s ease-out}
+.ryt-piles button:hover{transform:translateY(-3px)}
+.ryt-piles .ryt-vig{width:auto}
+.ryt-piles i{border:1.5px dashed var(--line-dark)}
+@media(max-width:1180px) and (min-width:769px){.ryt-acts{flex-direction:row}.ryt-sug{grid-template-columns:72px minmax(0,1fr)}.ryt-acts{grid-column:1/-1}}
+@media(max-width:768px){.ryt-sug{grid-template-columns:60px minmax(0,1fr);gap:14px}.ryt-vig{width:60px}.ryt-quoi span{-webkit-line-clamp:2}.ryt-acts{grid-column:1/-1;flex-direction:row}.ryt-acts .home-btn{flex:1;padding:0 10px}.ryt-liens button{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.ryt-piles button{transition:none}}
 .ryt-form{display:grid;gap:14px;padding:12px 8px}
 .ryt-form label{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px;line-height:1.4}
 .ryt-form input{width:84px;flex:none;min-height:42px;padding:0 10px;border:1px solid var(--line-dark);border-radius:9px;background:var(--day-bg);color:var(--day-color);font:inherit;font-size:16px}
@@ -7362,55 +7372,60 @@ function renderPreparer(strip) {
 
 /* ═══════════════ TA SEMAINE ═══════════════ un minimum sans jour imposé, une réserve, une petite action */
 // Un contenu et ses versions déclinées ne comptent qu'une fois
-function contenusDistincts(l) { return new Set(l.map(x => x.p.decliId || x.p.uid || x.d + (x.p.title || ''))).size; }
+function contenusDistincts(l) { const vus = new Set(); return l.filter(x => { const k = x.p.decliId || x.p.uid || x.d + (x.p.title || ''); return !vus.has(k) && vus.add(k); }); }
+// Image d’un post, sinon la couverture du livre dont il parle
+function imageDuPost(p) { const l = p.images || [], ids = p.ficheIds || []; return l[p.imgIdx || 0] || l[0] || (ids.length && (loadFiches().find(f => ids.includes(f.id) && f.cover) || {}).cover) || ''; }
+function vignette(src, mot, tag) { const v = hEl(tag || 'div', 'rg-img ryt-vig', src ? null : mot); if (src) { const i = hEl('img'); i.src = src; i.alt = ''; v.appendChild(i); } return v; }
 function etatSemaine() {
   const r = { ...RYTHME_BASE, ...PROFILES[currentProfile].rythme }, lun = getMonday(new Date()), de = fmtDate(lun), a = fmtDate(addDays(lun, 6)), up = homeUpcoming(posts);
   const publies = Object.keys(posts).filter(d => d >= de && d <= a).flatMap(d => posts[d].map(p => ({ d, p }))).filter(x => x.p.status === 2);
   const prets = up.filter(x => x.p.status === 1 || etapesPost(x.p).pret);
-  return { r, up, prets, n: contenusDistincts(publies), prevu: up.find(x => x.d <= a), reserve: contenusDistincts(prets) };
+  return { r, up, prets, n: contenusDistincts(publies).length, prevu: up.find(x => x.d <= a), reserve: contenusDistincts(prets) };
 }
 // Jamais d'ancien post ici : seulement ce qui est commencé, dû ou encore en idée
 function suggestionsSemaine(e) {
-  const out = [], tit = p => '« ' + (p.title || 'Post sans titre') + ' »', colis = PROFILES[currentProfile].colis;
-  const sugColis = (c, x) => ({ cle: 'c' + x.id, txt: 'Préparer « ' + nomContenu(x) + ' »', det: 'Colis : ' + (c.de || 'expéditeur à préciser') + (c.limite ? ', ' + texteLimite(c, fmtDate(new Date())).replace(/^À/, 'à').replace(/^D/, 'd') : ''), bt: 'Créer le post', fn: () => creerPostColis(c.uid, x.id) });
+  const out = [], tit = p => p.title || 'Post sans titre', colis = PROFILES[currentProfile].colis;
+  const sugColis = (c, x) => ({ cle: 'c' + x.id, mot: 'Colis', txt: 'Préparer un contenu promis', suj: nomContenu(x) + ', pour ' + (c.de || 'un expéditeur à préciser'), det: c.limite ? texteLimite(c, fmtDate(new Date())) : 'Sans date limite', bt: 'Créer le post', fn: () => creerPostColis(c.uid, x.id) });
   if (colis) colisARappeler().forEach(({ c, reste }) => { const x = reste.find(y => !etatContenu(y).f); if (x) out.push(sugColis(c, x)); });
   e.up.map(x => { const s = etapesPost(x.p), f = plansAFilmer(x.p).length; return { x, s, f, m: s.ecrire.length + (f ? 1 : 0) + (s.visuel ? 1 : 0) + (s.heure ? 1 : 0) + s.taches.length }; })
     .filter(y => y.m).sort((a, b) => a.m - b.m || a.x.d.localeCompare(b.x.d)).slice(0, 3).forEach(({ x, s, f }) => {
-      const txt = s.ecrire.length ? 'Écrire ' + s.ecrire[0] + ' de ' : f ? 'Filmer ' + f + (f > 1 ? ' plans' : ' plan') + ' pour ' : s.visuel ? 'Ajouter le visuel de ' : s.taches.length ? s.taches[0].text + ', pour ' : 'Choisir l’heure de ';
-      out.push({ cle: 'p' + (x.p.uid || x.d + x.idx), txt: txt + tit(x.p), det: 'Prévu ' + homeWhen(x.d), bt: 'Ouvrir', fn: ev => homeOpen(x, ev) });
+      const txt = s.ecrire.length ? 'Écrire ' + s.ecrire[0] : f ? 'Filmer ' + f + (f > 1 ? ' plans' : ' plan') : s.visuel ? 'Ajouter le visuel' : s.taches.length ? homeCap(s.taches[0].text) : 'Choisir l’heure';
+      out.push({ cle: 'p' + (x.p.uid || x.d + x.idx), im: imageDuPost(x.p), mot: NET_LABELS[x.p.network] || 'Post', txt, suj: tit(x.p), det: 'Prévu ' + homeWhen(x.d), bt: 'Ouvrir', fn: ev => homeOpen(x, ev) });
     });
-  const dec = e.prets.find(x => x.p.uid && !versionsDe(x.p).length); if (dec) out.push({ cle: 'd' + dec.p.uid, txt: 'Décliner ' + tit(dec.p), det: 'Le texte est déjà écrit : un contenu de plus sans repartir de zéro', bt: 'Décliner', fn: () => openDecliner(dec.p.uid) });
+  const dec = e.prets.find(x => x.p.uid && !versionsDe(x.p).length); if (dec) out.push({ cle: 'd' + dec.p.uid, im: imageDuPost(dec.p), mot: NET_LABELS[dec.p.network] || 'Post', txt: 'Décliner un post déjà prêt', suj: tit(dec.p), det: 'Le texte est écrit, tu ne repars pas de zéro', bt: 'Décliner', fn: () => openDecliner(dec.p.uid) });
   const idees = loadIdeas(currentProfile).map((it, i) => ({ it, i })).filter(x => ideaStatus(x.it) === 'todo');
-  idees.slice(0, 3).forEach(({ it, i }) => out.push({ cle: 'i' + it.uid, txt: 'Reprendre l’idée « ' + (it.title || 'Sans titre') + ' »', det: 'Dans tes idées à planifier', bt: 'Planifier', fn: () => { openPlanOverlay(currentProfile, i); gid('plan_date').value = homeFreeDay(); } }));
+  idees.slice(0, 3).forEach(({ it, i }) => out.push({ cle: 'i' + it.uid, mot: 'Idée', txt: 'Reprendre une idée', suj: it.title || 'Sans titre', det: 'Dans tes idées à planifier', bt: 'Planifier', fn: () => { openPlanOverlay(currentProfile, i); gid('plan_date').value = homeFreeDay(); } }));
   if (colis) loadColis().forEach(c => { const x = (c.contenus || []).find(y => { const s = etatContenu(y); return !s.fait && !s.f; }); if (x && !out.some(o => o.cle === 'c' + x.id)) out.push(sugColis(c, x)); });
-  if (PROFILES[currentProfile].fiches) loadFiches().filter(f => !postsDeFiche(f.id).length).slice(0, 2).forEach(f => out.push({ cle: 'f' + f.id, txt: 'Parler de « ' + (f.titre || 'Sans titre') + ' »', det: 'Ta fiche est prête, sans contenu pour l’instant', bt: 'Créer un contenu', fn: () => openContenu(f.id) }));
-  if (!out.length) out.push({ cle: 'n', txt: 'Noter une idée, même en trois mots', det: 'Ta liste d’idées est vide', bt: 'Ajouter', fn: () => openIdeaModal(currentProfile) });
+  if (PROFILES[currentProfile].fiches) loadFiches().filter(f => !postsDeFiche(f.id).length).slice(0, 2).forEach(f => out.push({ cle: 'f' + f.id, im: f.cover, mot: 'Fiche', txt: 'Parler de ce livre', suj: f.titre || 'Sans titre', det: 'Ta fiche est prête, sans contenu pour l’instant', bt: 'Créer un contenu', fn: () => openContenu(f.id) }));
+  if (!out.length) out.push({ cle: 'n', mot: 'Idée', txt: 'Noter une idée', suj: 'Même en trois mots', det: 'Ta liste d’idées est vide', bt: 'Ajouter', fn: () => openIdeaModal(currentProfile) });
   return out;
 }
 function regleRythme(patch) { const id = currentProfile; updateClient(id, { rythme: { ...RYTHME_BASE, ...(PROFILES[id].rythme || {}), ...patch } }); renderMain(); }
 function homeSemaine() {
   const ry = PROFILES[currentProfile].rythme; if (!ry) return null;
-  const s = hEl('section', 'home-sec home-semaine'), t = hEl('div', 'ryt-tete'), liens = hEl('div', 'ryt-liens'), auj = fmtDate(new Date());
-  t.append(hEl('h3', '', 'Ta semaine'), liens); s.appendChild(t);
-  if (ry.pause && ry.pause > auj) {
+  const g = hEl('div', 'rg-bas ryt seul'), s = hEl('section', 'home-semaine'), t = hEl('div', 'ryt-tete'), liens = hEl('div', 'ryt-liens');
+  t.append(hEl('h3', '', 'Ta semaine'), liens); s.appendChild(t); g.appendChild(s);
+  if (ry.pause && ry.pause > fmtDate(new Date())) {
     liens.appendChild(atBtn('', 'Reprendre maintenant', () => regleRythme({ pause: '' })));
-    s.appendChild(hEl('p', 'home-empty', 'En pause jusqu’au ' + homeDate(ry.pause).toLocaleDateString('fr-FR', { day:'numeric', month:'long' }).replace(/^1 /, '1er ') + '. Profite.')); return s;
+    s.appendChild(hEl('p', 'home-sub', 'En pause jusqu’au ' + homeDate(ry.pause).toLocaleDateString('fr-FR', { day:'numeric', month:'long' }).replace(/^1 /, '1er ') + '. Profite.')); return g;
   }
   liens.append(atBtn('', 'Régler', openRythme), atBtn('', 'Mettre en pause', openPause));
-  const e = etatSemaine(), { min, reserve } = e.r, ok = e.n >= min, et = hEl('div', 'ryt-etat'), pl = n => n + (n > 1 ? ' contenus' : ' contenu');
-  et.appendChild(hEl('span', '', ok ? (e.n ? pl(e.n) + (e.n > 1 ? ' publiés' : ' publié') + ' cette semaine, c’est bon.' : 'Rien d’obligatoire cette semaine.')
-    : (e.n ? pl(e.n) + (e.n > 1 ? ' publiés' : ' publié') + ' sur ' + min + '. ' : '') + (e.prevu ? 'Prochain contenu prévu ' + homeWhen(e.prevu.d, e.prevu.p.time) + '.' : 'Encore ' + pl(min - e.n) + ' d’ici dimanche, le jour que tu veux.')));
-  if (reserve) {
-    const z = hEl('span', 'ryt-res', 'Réserve : ' + e.reserve + (e.reserve > 1 ? ' prêts' : ' prêt') + ' sur ' + reserve);
-    for (let i = 0; i < Math.min(reserve, 10); i++) { const d = hEl('i', i < e.reserve ? 'on' : ''); d.setAttribute('aria-hidden', 'true'); z.appendChild(d); }
-    z.title = 'Contenus à venir déjà prêts à publier'; et.appendChild(z);
-  }
-  s.appendChild(et);
-  const l = suggestionsSemaine(e), i = Math.max(0, l.findIndex(x => x.cle === rythmeCle)), x = l[i], b = hEl('div', 'ryt-sug'), txt = hEl('div'), a = hEl('div', 'ryt-acts');
-  txt.append(hEl('small', '', ok && e.reserve >= reserve ? 'Tu peux souffler. Si tu en as envie :' : 'Pour avancer un peu :'), hEl('b', '', x.txt), hEl('small', '', x.det));
-  a.appendChild(hBtn(x.bt, x.fn, 'primary'));
+  const e = etatSemaine(), { min, reserve } = e.r, ok = e.n >= min, prets = e.reserve, pl = n => n + (n > 1 ? ' contenus' : ' contenu');
+  s.appendChild(hEl('p', 'home-sub', (ok ? (e.n ? pl(e.n) + (e.n > 1 ? ' publiés' : ' publié') + ' cette semaine, c’est bon.' : 'Rien d’obligatoire cette semaine.')
+    : (e.n ? pl(e.n) + (e.n > 1 ? ' publiés' : ' publié') + ' sur ' + min + '. ' : '') + (e.prevu ? 'Prochain contenu prévu ' + homeWhen(e.prevu.d, e.prevu.p.time) + '.' : 'Encore ' + pl(min - e.n) + ' d’ici dimanche, le jour que tu veux.'))
+    + (ok && prets.length >= reserve ? ' Tu peux souffler.' : ' Pour avancer un peu :')));
+  const l = suggestionsSemaine(e), i = Math.max(0, l.findIndex(x => x.cle === rythmeCle)), x = l[i], b = hEl('div', 'ryt-sug'), q = hEl('div', 'ryt-quoi'), a = hEl('div', 'ryt-acts'), suj = hEl('span', '', x.suj);
+  suj.title = x.suj; q.append(hEl('b', '', x.txt), suj, hEl('small', '', x.det)); a.appendChild(hBtn(x.bt, x.fn, 'primary'));
   if (l.length > 1) a.appendChild(hBtn('Autre suggestion', () => { rythmeCle = l[(i + 1) % l.length].cle; const z = document.querySelector('.scroll-area'), y = z.scrollTop; renderMain(); z.scrollTop = y; const n = document.querySelectorAll('.ryt-acts button')[1]; if (n) n.focus({ preventScroll: true }); }));
-  b.append(txt, a); s.appendChild(b); return s;
+  b.append(vignette(x.im, x.mot), q, a); s.appendChild(b);
+  if (reserve) {
+    const r = hEl('section', 'home-reserve'), h = hEl('div', 'ryt-tete'), p = hEl('div', 'ryt-piles'), places = Math.min(reserve, 5); g.classList.remove('seul');
+    h.append(hEl('h3', '', 'Ta réserve'), hEl('span', '', prets.length + (prets.length > 1 ? ' prêts' : ' prêt') + ' sur ' + reserve));
+    prets.slice(0, places).forEach(y => { const v = vignette(imageDuPost(y.p), NET_LABELS[y.p.network] || 'Post', 'button'); v.type = 'button'; v.title = (y.p.title || 'Post sans titre') + ', ' + homeWhen(y.d); v.setAttribute('aria-label', v.title); v.onclick = ev => homeOpen(y, ev); p.appendChild(v); });
+    for (let k = prets.length; k < places; k++) { const v = hEl('i'); v.setAttribute('aria-hidden', 'true'); p.appendChild(v); }
+    r.append(h, hEl('p', 'home-sub', 'Prêts d’avance, pour les semaines calmes.'), p); g.appendChild(r);
+  }
+  return g;
 }
 function openRythme() {
   const r = { ...RYTHME_BASE, ...PROFILES[currentProfile].rythme }, { li, pi, fermer } = choixFenetre('Ton cadre', 'Choisis un minimum facile à tenir, même dans une semaine chargée.'), f = hEl('div', 'ryt-form');
