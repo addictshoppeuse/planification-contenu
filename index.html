@@ -1864,7 +1864,7 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
       </div>
       <div class="frow">
         <label>Lien (URL)</label>
-        <input type="url" id="insp_url" oninput="inspAutoDetectSource()">
+        <input type="url" id="insp_url" oninput="inspAutoDetectSource();inspLienChange()">
       </div>
       <div class="frow">
         <label>Titre / Ce qui t'a inspiré</label>
@@ -1879,14 +1879,11 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
         <input type="text" id="insp_tags">
       </div>
       <div class="frow">
-        <label>Capture d'écran</label>
+        <label>Couverture</label>
         <div class="insp-img-zone" id="inspImgZone">
           <input type="file" accept="image/*" id="inspImgInput" onchange="inspHandleImg(event)">
           <div class="img-zone-label" id="inspImgPreview" style="font-size:12px;color:var(--text-muted);text-align:center;padding:14px;pointer-events:none">📷 Ajouter une image ou capture</div>
         </div>
-      </div>
-      <div class="insp-tip">
-        💡 <strong>Astuce iPhone :</strong> Sur TikTok, Instagram ou Twitter, appuie sur <strong>Partager → Copier le lien</strong>, puis reviens ici et colle-le dans le champ URL. La source se détecte automatiquement !
       </div>
     </div>
     <div class="modal-footer">
@@ -4503,7 +4500,7 @@ function renderInspirations(strip){
     card.addEventListener('dragover', e=>_inspDragOver(e,card,realIdx));
     card.addEventListener('drop', e=>_inspDrop(e));
     let thumb='';
-    if(inspi.thumb){ thumb=`<img class="insp-thumb" src="${inspi.thumb}" alt="">`; }
+    if(inspi.thumb){ thumb=`<img class="insp-thumb" src="${escFc(inspi.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-e="${s.emoji}" onerror="this.outerHTML='<div class=insp-thumb-ph>'+this.dataset.e+'</div>'">`; }
     else { thumb=`<div class="insp-thumb-ph">${s.emoji}</div>`; }
     const dateStr=inspi.savedAt?new Date(inspi.savedAt).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'';
     const tagsHtml=inspi.tags?`<div class="insp-tags">${inspi.tags.split(',').map(t=>'#'+t.trim()).filter(t=>t.length>1).join(' ')}</div>`:'';
@@ -4537,7 +4534,7 @@ function renderInspirations(strip){
 
 function openInspModal(idx){
   editingInspIdx = (idx!==undefined && idx!==null) ? idx : null;
-  inspPendingImg = null;
+  inspPendingImg = null; inspCouv = null; inspImgAuto = false;
   const data=loadInsp();
   if(editingInspIdx!==null){
     const inspi=data[editingInspIdx]||{};
@@ -4547,8 +4544,8 @@ function openInspModal(idx){
     document.getElementById('insp_title').value=inspi.title||'';
     document.getElementById('insp_note').value=inspi.note||'';
     document.getElementById('insp_tags').value=inspi.tags||'';
-    if(inspi.thumb){ inspPendingImg=inspi.thumb; document.getElementById('inspImgPreview').innerHTML=`<img src="${inspi.thumb}" style="max-height:80px;border-radius:7px;pointer-events:none">`; }
-    else { document.getElementById('inspImgPreview').innerHTML='📷 Ajouter une image ou capture'; }
+    if(inspi.thumb){ inspPendingImg=inspi.thumb; document.getElementById('inspImgPreview').innerHTML=''; inspApercu(inspi.thumb); }
+    else { document.getElementById('inspImgPreview').innerHTML='📷 Ajouter une image ou capture'; inspChercheCouv(); }
   } else {
     document.getElementById('inspModalTitle').textContent='Nouvelle inspiration';
     document.getElementById('insp_source').value='instagram';
@@ -4558,7 +4555,51 @@ function openInspModal(idx){
   }
   document.getElementById('inspOverlay').classList.add('open');
 }
-function closeInspModal(){ document.getElementById('inspOverlay').classList.remove('open'); document.getElementById('inspImgInput').value=''; }
+function closeInspModal(){ inspCouv=null; document.getElementById('inspOverlay').classList.remove('open'); document.getElementById('inspImgInput').value=''; }
+
+// ── Couverture reprise du lien ──
+var inspCouv = null, inspImgAuto = false, inspCouvT;
+function inspApercu(src) {
+  const z = gid('inspImgPreview'), i = hEl('img'); z.textContent = '';
+  i.referrerPolicy = 'no-referrer'; i.alt = ''; i.style.cssText = 'max-height:160px;border-radius:7px;pointer-events:none'; i.src = src; z.appendChild(i);
+}
+function imageSeCharge(src) { return new Promise(ok => { const i = new Image(), t = setTimeout(() => ok(false), 10000); i.referrerPolicy = 'no-referrer'; i.onload = () => { clearTimeout(t); ok(i.naturalWidth > 50); }; i.onerror = () => { clearTimeout(t); ok(false); }; i.src = src; }); }
+function lienCouverture(url) {
+  let u; try { u = new URL(url); } catch { return null; }
+  const ig = /(^|\.)instagram\.com$/.test(u.hostname) && u.pathname.match(/^\/(?:[^\/]+\/)?(?:p|reel|reels|tv)\/([\w-]+)/);
+  if (ig) return { ig: ig[1] };
+  return /(^|\.)tiktok\.com$/.test(u.hostname) && u.pathname.length > 1 ? { tt: u.href } : null;
+}
+// Instagram : adresse publique de l'image. TikTok ne donne plus la sienne : Microlink la lit, et on en garde une copie car l'adresse expire
+async function couvertureDuLien(l) {
+  if (l.ig) { const src = 'https://www.instagram.com/p/' + l.ig + '/media/?size=l'; return await imageSeCharge(src) ? src : null; }
+  const lire = async a => { const r = await fetch(a, { referrerPolicy:'no-referrer', signal:AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(r.status); return r; };
+  const v = await (await lire('https://www.tiktok.com/oembed?url=' + encodeURIComponent(l.tt))).json(), id = String(v.embed_product_id || ''); if (!/^\d+$/.test(id)) return null;
+  const m = await (await lire('https://api.microlink.io/?url=' + encodeURIComponent('https://www.tiktok.com/@_/video/' + id))).json(), src = m.data && m.data.image && m.data.image.url; if (!src) return null;
+  const b = await (await lire(src)).blob(); if (!b.type.startsWith('image/')) return null;
+  const brut = await new Promise((ok, ko) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = ko; f.readAsDataURL(b); });
+  return compressImage(brut);
+}
+function inspLienChange() {
+  clearTimeout(inspCouvT); const url = gid('insp_url').value.trim();
+  if (inspCouv && inspCouv.url !== url) { inspCouv = null; if (!inspPendingImg) gid('inspImgPreview').textContent = '📷 Ajouter une image ou capture'; }
+  if (inspImgAuto && !inspCouv) { inspPendingImg = null; inspImgAuto = false; gid('inspImgPreview').textContent = '📷 Ajouter une image ou capture'; }
+  inspCouvT = setTimeout(inspChercheCouv, 500);
+}
+async function inspChercheCouv() {
+  const url = gid('insp_url').value.trim(), l = lienCouverture(url); if (!l || inspPendingImg || inspCouv && inspCouv.url === url) return;
+  const job = inspCouv = { url, pk: currentProfile }, z = gid('inspImgPreview'); z.textContent = 'Recherche de la couverture…';
+  let limite = false; const img = await couvertureDuLien(l).catch(e => { limite = e.message === "429"; return null; }); job.fini = true;
+  if (job.uid) { if (img) inspPoserCouv(job, img); return; }
+  if (inspCouv !== job) return;
+  if (img) { inspPendingImg = img; inspImgAuto = true; inspApercu(img); } else z.textContent = (limite ? 'Limite TikTok du jour atteinte.' : 'Couverture introuvable.') + ' 📷 Ajouter une image';
+}
+function inspPoserCouv(job, img) {
+  const k = 'cp_insp_' + job.pk; let d; try { d = JSON.parse(store.get(k) || '[]'); } catch { return; }
+  const x = d.find(i => i.uid === job.uid); if (!x || x.thumb || x.url !== job.url) return;
+  x.thumb = img; store.set(k, JSON.stringify(d)); localStorage.setItem('cp_saved_at', new Date().toISOString()); scheduleSave(); saveToFirestore();
+  if (currentView === 'inspirations' && currentProfile === job.pk) renderMain();
+}
 
 function inspAutoDetectSource(){
   const url=document.getElementById('insp_url').value;
@@ -4584,7 +4625,7 @@ function inspHandleImg(e){
       const ratio=Math.min(1, maxW/img.width);
       canvas.width=img.width*ratio; canvas.height=img.height*ratio;
       canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-      inspPendingImg=canvas.toDataURL('image/jpeg',0.75);
+      inspPendingImg=canvas.toDataURL('image/jpeg',0.75); inspCouv=null; inspImgAuto=false;
       document.getElementById('inspImgPreview').innerHTML=`<img src="${inspPendingImg}" style="max-height:80px;border-radius:7px;pointer-events:none">`;
     };
     img.src=ev.target.result;
@@ -4604,10 +4645,12 @@ function saveInsp(){
     note: document.getElementById('insp_note').value.trim(),
     tags: document.getElementById('insp_tags').value.trim(),
     thumb: inspPendingImg || null,
+    uid: (editingInspIdx!==null && data[editingInspIdx] && data[editingInspIdx].uid) || newUid(),
     savedAt: (editingInspIdx!==null && data[editingInspIdx]) ? data[editingInspIdx].savedAt : new Date().toISOString()
   };
   if(editingInspIdx!==null){ data[editingInspIdx]=inspi; inspToast('Inspiration mise à jour ✅'); }
   else { data.unshift(inspi); inspToast('Inspiration ajoutée ✨'); }
+  if(inspCouv && !inspCouv.fini && inspCouv.url===url) inspCouv.uid=inspi.uid; // la couverture arrivera après l'enregistrement
   saveInspData(data);
   closeInspModal();
   if(currentView==='inspirations') renderMain();
