@@ -1463,7 +1463,7 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
       </div>
       <div class="frow">
         <label>Titre du post</label>
-        <input type="text" id="f_title" placeholder="Ex: Partenariat beauté printemps">
+        <input type="text" id="f_title">
       </div>
       <div class="frow">
         <label>💡 Idée liée</label>
@@ -1479,37 +1479,35 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
               <button type="button" onclick="event.stopPropagation();document.getElementById('imgCameraInput').click()" style="padding:7px 14px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;font-size:12px;font-family:var(--day-font)">📷 Caméra</button>
               <button type="button" onclick="event.stopPropagation();document.getElementById('imgFileInput').click()" style="padding:7px 14px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;font-size:12px;font-family:var(--day-font)">🖼 Galerie</button>
             </div>
-            <span style="font-size:11px;color:var(--text-muted)">ou glissez vos images ici</span>
           </div>
         </div>
         <div class="img-previews" id="imgPreviews"></div>
       </div>
       <div class="frow">
-        <label>Lien vidéo (Reel, TikTok, YouTube...)</label>
-        <input type="url" id="f_video" placeholder="https://...">
+        <label>Lien vidéo</label>
+        <input type="url" id="f_video">
         <input type="file" accept="video/*" id="videoFileInput" style="display:none" onchange="handleVideoUpload(event)">
         <button type="button" onclick="document.getElementById('videoFileInput').click()" style="margin-top:8px;width:100%;padding:9px;border:1.5px dashed var(--border);border-radius:8px;background:none;cursor:pointer;font-size:12px;color:var(--text-muted);font-family:var(--day-font);transition:all .15s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-muted)'">📱 Uploader une vidéo</button>
         <div id="videoUploadProgress" style="display:none;margin-top:6px;font-size:12px;padding:8px 12px;border-radius:8px;background:#f5f5f5;text-align:center"></div>
-        <span style="font-size:11px;color:var(--text-muted);display:block;margin-top:4px">💡 Ajoute une image ci-dessus comme miniature : un bouton ▶ apparaîtra sur la carte pour ouvrir la vidéo.</span>
       </div>
       <div class="frow atelier" id="atelier"></div>
       <div class="frow">
         <label>Description / Légende</label>
-        <textarea id="f_desc" placeholder="Texte qui accompagnera ton post..." oninput="majCompteur()"></textarea>
+        <textarea id="f_desc" oninput="majCompteur()"></textarea>
         <div class="compteur" id="f_compteur"></div>
       </div>
       <div class="frow">
         <label>Hashtags</label>
-        <input type="text" id="f_tags" placeholder="#influenceur #marketing #collab" oninput="majCompteur()">
+        <input type="text" id="f_tags" oninput="majCompteur()">
         <div class="gr-tags" id="f_groupes"></div>
       </div>
       <div class="frow" id="mentionRow"><label class="at-case"><input type="checkbox" id="f_mention"><span>Mention partenariat à ajouter quand je publie</span></label></div>
       <div class="frow">
-        <label>Lien URL (une fois publié)</label>
-        <input type="url" id="f_url" placeholder="https://www.instagram.com/p/...">
+        <label>Lien du post publié</label>
+        <input type="url" id="f_url">
       </div>
       <div class="frow">
-        <label>📊 Résultats du post (à remplir après publication)</label>
+        <label>📊 Résultats du post</label>
         <div class="res-grid">
           <label>Vues<input type="number" min="0" inputmode="numeric" id="f_r_views"></label>
           <label>Likes<input type="number" min="0" inputmode="numeric" id="f_r_likes"></label>
@@ -1571,10 +1569,10 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
     </div>
     
     <div class="sp-section">
-      <div class="sp-section-title">📤 Envoi vers Make.com (facultatif)</div>
+      <div class="sp-section-title">📤 Envoi vers Make.com</div>
       <div style="margin-bottom:10px">
         <label style="font-size:12px;color:var(--day-color);display:block;margin-bottom:6px">URL Webhook Make.com</label>
-        <input type="url" id="makeWebhookInput" placeholder="https://hook.eu1.make.com/..."
+        <input type="url" id="makeWebhookInput"
           style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:12px;font-family:var(--day-font);outline:none;box-sizing:border-box"
           oninput="localStorage.setItem('make_webhook_url',this.value.trim())">
       </div>
@@ -1590,7 +1588,7 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
         <div id="gcalStatus" style="font-size:12px;margin-bottom:8px;color:var(--text-muted)">Non connecté</div>
         <div id="gcalClientIdRow" style="margin-bottom:8px">
           <label style="font-size:11px;color:var(--day-color);display:block;margin-bottom:4px">Client ID Google <a href="https://console.cloud.google.com/apis/credentials" target="_blank" style="color:var(--accent);text-decoration:underline;font-size:10px">Créer ici</a></label>
-          <input type="text" id="gcalClientId" placeholder="xxxxx.apps.googleusercontent.com"
+          <input type="text" id="gcalClientId"
             style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:11px;font-family:var(--day-font);outline:none;box-sizing:border-box"
             oninput="localStorage.setItem('gcal_client_id',this.value.trim())">
         </div>
@@ -1599,18 +1597,6 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
         <button id="gcalSyncAllBtn" onclick="syncAllPostsToCalendar()" style="display:none;width:100%;padding:9px;background:#27ae60;color:#fff;border:none;border-radius:8px;font-size:12px;cursor:pointer;font-family:var(--day-font);font-weight:600;margin-top:6px">🔄 Synchroniser tous les posts</button>
         <div id="gcalSyncStatus" style="font-size:11px;color:var(--text-muted);margin-top:6px;min-height:14px"></div>
       </div>
-      <details style="font-size:11px;color:var(--text-muted);cursor:pointer">
-        <summary style="font-weight:600;margin-bottom:6px">Comment configurer ?</summary>
-        <ol style="padding-left:18px;line-height:1.7;margin:0">
-          <li>Va sur <a href="https://console.cloud.google.com/" target="_blank" style="color:var(--accent)">console.cloud.google.com</a></li>
-          <li>Crée un projet (ou utilise un existant)</li>
-          <li>Active l'API « <b>Google Calendar API</b> » dans Bibliothèque</li>
-          <li>Va dans <b>Identifiants → Créer → ID client OAuth</b></li>
-          <li>Type : <b>Application Web</b></li>
-          <li>Origines JS autorisées : ajoute <code>https://addictshoppeuse.github.io</code></li>
-          <li>Copie le <b>Client ID</b> et colle-le ci-dessus</li>
-        </ol>
-      </details>
     </div>
 
     <div id="themeSettingsContainer"></div>
@@ -1627,15 +1613,15 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
       <button type="button" class="modal-close" onclick="annulerColis()" aria-label="Fermer">×</button>
     </div>
     <div class="modal-body">
-      <div class="frow"><label for="co_de">Envoyé par</label><input type="text" id="co_de" autocomplete="off" placeholder="Maison d’édition, auteur, marque…"></div>
+      <div class="frow"><label for="co_de">Envoyé par</label><input type="text" id="co_de" autocomplete="off"></div>
       <div class="frow colis-dates">
         <div><label for="co_recu">Reçu le</label><input type="date" id="co_recu"></div>
-        <div><label for="co_limite">À publier avant le (si demandé)</label><input type="date" id="co_limite"></div>
+        <div><label for="co_limite">À publier avant le</label><input type="date" id="co_limite"></div>
       </div>
       <div class="frow"><label>Ce que tu as reçu</label><div id="co_livres"></div><datalist id="co_titres"></datalist><button type="button" class="at-plus" onclick="colisLigne('livres')">Ajouter un livre ou un produit</button></div>
       <div class="frow"><label>Contenus à faire</label><div id="co_contenus"></div><button type="button" class="at-plus" onclick="colisLigne('contenus')">Ajouter un contenu</button></div>
       <div class="frow"><label class="at-case"><input type="checkbox" id="co_mention"><span>Mention partenariat à ajouter quand je publie</span></label></div>
-      <div class="frow"><label for="co_note">Notes</label><textarea id="co_note" placeholder="Consignes, compte à identifier, hashtag demandé…"></textarea></div>
+      <div class="frow"><label for="co_note">Notes</label><textarea id="co_note"></textarea></div>
     </div>
     <div class="modal-footer">
       <button type="button" class="btn-cancel" id="co_suppr" style="margin-right:auto" onclick="supprimerColis()">Supprimer</button>
@@ -1669,7 +1655,6 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
       <div class="frow" id="cl_modeleRow">
         <label for="cl_modele">Partir de</label>
         <select id="cl_modele" onchange="clientModele(this.value)"></select>
-        <p class="cl-aide" id="cl_modeleAide"></p>
         <label class="cl-case" id="cl_ideesRow"><input type="checkbox" id="cl_idees"><span id="cl_ideesTxt"></span></label>
       </div>
       <fieldset class="frow cl-champ">
@@ -1709,7 +1694,7 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
     <div class="modal-body">
       <div class="frow">
         <label>Titre de l'idée</label>
-        <input type="text" id="idea_title" placeholder="Ex: Unboxing collab printemps">
+        <input type="text" id="idea_title">
       </div>
       <div class="frow">
         <label>Réseau visé</label>
@@ -1717,7 +1702,7 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
       </div>
       <div class="frow">
         <label>Catégorie</label>
-        <input type="text" id="idea_tag" placeholder="Ex: collab, tendance, contenu perso, tuto...">
+        <input type="text" id="idea_tag">
       </div>
       <div class="frow">
         <label>Description / Notes libres</label>
@@ -1735,7 +1720,7 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
           <input type="color" id="rt_color" value="#333333" onmousedown="event.stopPropagation()" oninput="rtColor(this.value)" title="Couleur personnalisée">
           <button type="button" onmousedown="event.preventDefault()" onclick="rtCmd('removeFormat')" title="Effacer la mise en forme">✕</button>
         </div>
-        <div id="idea_desc" class="rt-editor" contenteditable="true" data-placeholder="Idées de contenu, angle, inspiration..."></div>
+        <div id="idea_desc" class="rt-editor" contenteditable="true"></div>
       </div>
     </div>
     <div class="modal-footer">
@@ -1795,7 +1780,7 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
   <div class="copy-modal">
     <h3>📝 Note rapide</h3>
     <div class="frow">
-      <textarea id="note_text" style="min-height:100px" placeholder="Ta note pour ce jour..."></textarea>
+      <textarea id="note_text" style="min-height:100px"></textarea>
     </div>
     <div class="plan-modal-footer">
       <button class="btn-cancel" onclick="closeNoteModal()">Annuler</button>
@@ -1819,16 +1804,15 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
           <div class="fc-cover-actions">
             <button type="button" onclick="document.getElementById('fcCoverInput').click()">Choisir une photo</button>
             <button type="button" class="del" id="fcCoverDel" onclick="fcRemoveCover()" style="display:none">Retirer</button>
-            <span class="fc-cover-hint">Photo ou image de la couverture</span>
           </div>
           <input type="file" accept="image/*" id="fcCoverInput" onchange="fcHandleCover(event)" style="display:none">
         </div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-        <div class="frow"><label>Titre</label><input type="text" id="fc_titre" placeholder="Titre du livre"></div>
-        <div class="frow"><label>Auteur</label><input type="text" id="fc_auteur" placeholder="Nom de l'auteur"></div>
-        <div class="frow"><label>Genre</label><input type="text" id="fc_genre" placeholder="Genre littéraire"></div>
-        <div class="frow"><label>Année</label><input type="text" id="fc_annee" placeholder="Année de parution"></div>
+        <div class="frow"><label>Titre</label><input type="text" id="fc_titre"></div>
+        <div class="frow"><label>Auteur</label><input type="text" id="fc_auteur"></div>
+        <div class="frow"><label>Genre</label><input type="text" id="fc_genre"></div>
+        <div class="frow"><label>Année</label><input type="text" id="fc_annee"></div>
       </div>
       <div class="frow">
         <label>Ma note</label>
@@ -1841,13 +1825,13 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
           <span class="fc-star-label" id="fcStarLabel">Non noté</span>
         </div>
       </div>
-      <div class="frow"><label>Résumé</label><textarea id="fc_resume" rows="5" placeholder="Résumé du livre..."></textarea></div>
-      <div class="frow"><label>Mon avis</label><textarea id="fc_avis" rows="5" placeholder="Mon avis personnel, ce que j'ai aimé ou moins aimé..."></textarea></div>
+      <div class="frow"><label>Résumé</label><textarea id="fc_resume" rows="5"></textarea></div>
+      <div class="frow"><label>Mon avis</label><textarea id="fc_avis" rows="5"></textarea></div>
       <div class="frow">
         <label>Livres similaires</label>
-        <input type="text" id="fc_sim1" placeholder="1. Titre du livre..." style="margin-bottom:6px">
-        <input type="text" id="fc_sim2" placeholder="2. Titre du livre..." style="margin-bottom:6px">
-        <input type="text" id="fc_sim3" placeholder="3. Titre du livre...">
+        <input type="text" id="fc_sim1" placeholder="1." aria-label="Livre similaire 1" style="margin-bottom:6px">
+        <input type="text" id="fc_sim2" placeholder="2." aria-label="Livre similaire 2" style="margin-bottom:6px">
+        <input type="text" id="fc_sim3" placeholder="3." aria-label="Livre similaire 3">
       </div>
     </div>
     <div class="modal-footer">
@@ -1880,22 +1864,22 @@ body[data-view=preparer] .sidebar-wrapper,body[data-view=preparer] .sidebar:not(
       </div>
       <div class="frow">
         <label>Lien (URL)</label>
-        <input type="url" id="insp_url" placeholder="https://…" oninput="inspAutoDetectSource()">
+        <input type="url" id="insp_url" oninput="inspAutoDetectSource()">
       </div>
       <div class="frow">
         <label>Titre / Ce qui t'a inspiré</label>
-        <input type="text" id="insp_title" placeholder="Ex : Format storytelling super engageant">
+        <input type="text" id="insp_title">
       </div>
       <div class="frow">
         <label>Mes notes</label>
-        <textarea id="insp_note" placeholder="Pourquoi j'aime ça, comment je pourrais l'adapter…"></textarea>
+        <textarea id="insp_note"></textarea>
       </div>
       <div class="frow">
-        <label>Tags (séparés par des virgules)</label>
-        <input type="text" id="insp_tags" placeholder="storytelling, format, humour">
+        <label>Tags</label>
+        <input type="text" id="insp_tags">
       </div>
       <div class="frow">
-        <label>Capture d'écran (optionnel)</label>
+        <label>Capture d'écran</label>
         <div class="insp-img-zone" id="inspImgZone">
           <input type="file" accept="image/*" id="inspImgInput" onchange="inspHandleImg(event)">
           <div class="img-zone-label" id="inspImgPreview" style="font-size:12px;color:var(--text-muted);text-align:center;padding:14px;pointer-events:none">📷 Ajouter une image ou capture</div>
@@ -2167,7 +2151,7 @@ const HOME_DAYS = 14;
 // Atelier, déclinaison, colis
 const LIMITES_LEGENDE = { ig:2200, tt:4000, li:3000, li_dov:3000, lp:3000, fb:63206, yt:5000, pi:500, th:500, x:280 };
 const ATELIERS = { reel:'video', video:'video', carrousel:'slides', story:'ecrans' };
-const AT_VIDEO = [['accroche','Accroche','Les trois premières secondes',1],['script','Script','Ce que tu dis, dans l’ordre',4],['ecran','Texte à l’écran','',1],['son','Son','Titre ou lien du son choisi',1]];
+const AT_VIDEO = [['accroche','Accroche','',1],['script','Script','',4],['ecran','Texte à l’écran','',1],['son','Son','',1]];
 const FORMATS_RESEAU = { ig:['reel','carrousel','photo','story'], tt:['video','carrousel','photo','story'], li:['photo','carrousel','video','article'], li_dov:['photo','carrousel','video','article'], lp:['photo','carrousel','video','article'], fb:['reel','photo','video','story'], yt:['video'], pi:['photo','video'], th:['photo','video'], x:['photo','video'] };
 const COLIS_FORMATS = ['photo','carrousel','reel','video','story'];
 const CORBEILLE_JOURS = 30, CORBEILLE_TYPES = { post:'Post', idee:'Idée', fiche:'Fiche de lecture', insp:'Inspiration', colis:'Colis' }, PREP_JOURS = 30;
@@ -2392,7 +2376,7 @@ function renderSettingsColors() {
   // ── Section couleurs des profils ──
   const profSection = document.createElement('div');
   profSection.className = 'sp-section';
-  profSection.innerHTML = '<div class="sp-section-title">🎨 Couleur principale des clients</div><div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;line-height:1.4">Change la couleur de la barre, des boutons et des accents pour chaque profil.</div>';
+  profSection.innerHTML = '<div class="sp-section-title">🎨 Couleur principale des clients</div>';
 
   Object.keys(PROFILES).forEach(pk => {
     const prof = PROFILES[pk];
@@ -2503,11 +2487,6 @@ function renderSettingsColors() {
   dayTitle.className = 'sp-section-title';
   dayTitle.textContent = 'Couleur des jours';
   daySection.appendChild(dayTitle);
-
-  const dayNote = document.createElement('div');
-  dayNote.style.cssText = 'font-size:11px;color:var(--text-muted);margin-bottom:10px;line-height:1.4';
-  dayNote.textContent = "Colore l\u2019en-t\u00eate et le fond du bloc entier.";
-  daySection.appendChild(dayNote);
 
   const dayOrder = [1,2,3,4,5,6,0];
   dayOrder.forEach(dayIndex => {
@@ -4081,7 +4060,7 @@ function renderFichesView(strip){
   const aRelier=blocRelier(fiches); if(aRelier) wrap.appendChild(aRelier);
   if(fiches.length===0){
     const empty=document.createElement('div'); empty.style.cssText='text-align:center;color:var(--text-muted);font-size:13px;padding:30px 0';
-    empty.textContent='Aucune fiche pour le moment. Crée ta première fiche de lecture !';
+    empty.textContent='Aucune fiche.';
     wrap.appendChild(empty);
   } else {
     const grid=document.createElement('div'); grid.className='fiches-grid';
@@ -4505,7 +4484,7 @@ function renderInspirations(strip){
     const empty=document.createElement('div');
     empty.style.cssText='text-align:center;padding:50px 20px;color:var(--text-muted)';
     empty.innerHTML = data.length===0
-      ? `<div style="font-size:44px;margin-bottom:10px">✨</div><div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px">Pas encore d'inspiration</div><div style="font-size:13px;line-height:1.6">Copie un lien TikTok, Instagram ou Twitter et colle-le ici !</div>`
+      ? `<div style="font-size:44px;margin-bottom:10px">✨</div><div style="font-size:15px;font-weight:600;color:var(--text);">Aucune inspiration</div>`
       : `<div style="font-size:44px;margin-bottom:10px">🔍</div><div style="font-size:15px;font-weight:600;color:var(--text)">Aucune inspiration pour ce filtre</div>`;
     wrap.appendChild(empty);
     strip.appendChild(wrap);
@@ -4842,7 +4821,7 @@ function openRelier(id) {
   const f = getFicheById(id); if (!f) return;
   const ov = hEl('div', 'choix'), bo = hEl('div', 'choix-boite'), te = hEl('div', 'choix-tete'), li = hEl('div', 'choix-liste'), pi = hEl('div', 'choix-pied');
   ov.id = 'linkPickerOv'; bo.setAttribute('role', 'dialog'); bo.setAttribute('aria-modal', 'true'); bo.setAttribute('aria-label', 'Relier des posts à ' + (f.titre || 'cette fiche'));
-  te.append(hEl('h3', '', 'Quels posts parlent de « ' + (f.titre || 'Sans titre') + ' » ?'), hEl('p', '', 'Coche un ou plusieurs posts. C’est enregistré tout de suite.'));
+  te.append(hEl('h3', '', 'Quels posts parlent de « ' + (f.titre || 'Sans titre') + ' » ?'));
   Object.keys(posts).sort().reverse().forEach(d => (posts[d] || []).forEach(p => {
     if (!p.uid) p.uid = newUid();
     const l = hEl('label', 'choix-l'), c = hEl('input'), t = hEl('span', '', p.title || 'Post sans titre'), s = hEl('small');
@@ -4948,7 +4927,7 @@ function homeResultats() {
       if (!Object.keys(res).length) { c.querySelector('input').focus(); return; }
       fin(q => ajouterReleve(q, res, q.resultsHistory), '✓ Résultats notés');
     };
-    c.append(ok, hBtn('Passer', () => fin(q => { q.resSkip = true; }, 'Rappel retiré. Tu peux toujours les noter dans le post.')));
+    c.append(ok, hBtn('Passer', () => fin(q => { q.resSkip = true; }, 'Rappel retiré.')));
     r.appendChild(c); s.appendChild(r);
   });
   if (l.length > 5) s.appendChild(hEl('p', 'home-empty', 'Et ' + (l.length - 5) + ' de plus ensuite.'));
@@ -4960,7 +4939,7 @@ function statsLivresCard() {
   if (!PROFILES[currentProfile].fiches) return '';
   const fiches = new Map(loadFiches().map(f => [f.id, f])), all = statsPostListAllNets().filter(i => fichesDuPost(i.p).some(id => fiches.has(id)));
   const head = '<h3 style="margin:0 0 6px">Tes livres</h3>';
-  if (!all.length) return `<div class="st-card">${head}<div class="st-empty">Aucun post relié à une fiche n’a encore de résultats sur cette période.<br>Crée un contenu depuis une fiche, ou relie-la à un post existant.<br><button class="st-btn" style="margin-top:12px" onclick="goView('fiches')">Voir mes fiches</button></div></div>`;
+  if (!all.length) return `<div class="st-card">${head}<div class="st-empty">Aucun post relié à une fiche n’a encore de résultats sur cette période.<br><button class="st-btn" style="margin-top:12px" onclick="goView('fiches')">Voir mes fiches</button></div></div>`;
   const table = (nom, cle) => {
     const g = new Map(); all.forEach(i => { new Set(fichesDuPost(i.p).filter(id => fiches.has(id)).flatMap(id => cle(fiches.get(id)))).forEach(k => { if (!g.has(k)) g.set(k, []); g.get(k).push(i.r); }); });
     if (!g.size) return '';
@@ -4968,7 +4947,7 @@ function statsLivresCard() {
     const l = [...g].map(([k, a]) => ({ k, n: a.length, v: moy(a, 'views'), e: moy(a, 'eng'), s: moy(a, 'saves') })).sort((a, b) => (b.v ?? -1) - (a.v ?? -1));
     return `<div class="st-table-wrap" style="margin-top:10px"><table class="st-table"><thead><tr><th>${nom}</th><th>Posts</th><th>Vues</th><th>Engag.</th><th>Enreg.</th></tr></thead><tbody>${l.map(r => `<tr><td style="white-space:normal">${escFc(r.k)}</td><td>${r.n}</td><td><b>${statFmt(r.v)}</b></td><td>${statFmt(r.e, 'eng')}</td><td>${statFmt(r.s)}</td></tr>`).join('')}</tbody></table></div>`;
   };
-  return `<div class="st-card">${head}<p class="st-hint">Moyennes par post, du plus vu au moins vu. Un post qui parle de plusieurs livres compte pour chacun d’eux. Un seul post ne suffit pas pour juger un livre.</p>${table('Livre', f => [f.titre || 'Sans titre'])}${table('Genre', f => (f.genre || '').split(/[,;\/]/).map(s => s.trim().toLowerCase()).filter(Boolean).map(homeCap))}</div>`;
+  return `<div class="st-card">${head}${table('Livre', f => [f.titre || 'Sans titre'])}${table('Genre', f => (f.genre || '').split(/[,;\/]/).map(s => s.trim().toLowerCase()).filter(Boolean).map(homeCap))}</div>`;
 }
 
 // Donne un identifiant stable (identique sur tous les appareils) aux anciens éléments.
@@ -5320,7 +5299,6 @@ function showTokenModal() {
   overlay.innerHTML = `
     <div style="background:var(--day-bg);border-radius:14px;padding:24px 22px;max-width:400px;width:90%;box-shadow:0 30px 90px rgba(0,0,0,.3);font-family:var(--day-font);color:var(--text)">
       <h3 style="font-size:20px;font-weight:750;letter-spacing:-.025em;margin-bottom:8px;color:var(--text)">🔑 Token GitHub</h3>
-      <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;line-height:1.5">Colle ton token GitHub : il donne à cet appareil l’accès à ton espace privé. Il reste uniquement dans ce navigateur.</p>
       <input id="tokenInput" type="password" placeholder="ghp_xxxxxxxxxxxx"
         style="width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line-dark);border-radius:9px;font-size:13px;outline:none;margin-bottom:14px;font-family:var(--day-font)"
         value="${getGHToken()}">
@@ -5688,11 +5666,10 @@ function renderStats(strip){
         <label>Vues<input type="number" id="stViews" min="0" inputmode="numeric"></label>
         <button class="st-btn main" onclick="statsAdd()">Ajouter</button><span class="st-up" style="font-size:12px;font-weight:650">${flash}</span>
       </div>
-      <p class="st-hint" style="margin-top:10px">Abonnés = total à la date saisie. Likes, commentaires, partages et vues = total sur la période depuis ta dernière mesure (ex. la semaine). Taux d'engagement = (likes + commentaires + partages) ÷ abonnés.</p>
     </div>
     <div class="st-card"><div class="st-toolbar" style="justify-content:space-between"><h3 style="margin:0">Historique</h3>
-      <div class="st-toolbar"><button class="st-btn" onclick="statsExportCsv()">⬇ CSV</button><button class="st-btn" onclick="document.getElementById('stCsv').click()">⬆ Importer CSV</button><input type="file" id="stCsv" accept=".csv,text/csv" style="display:none" onchange="statsImportCsv(this)"></div></div>
-      <p class="st-hint" style="margin:6px 0 10px">Colonnes du CSV : date;réseau;abonnés;likes;commentaires;partages;vues</p>
+      <div class="st-toolbar"><button class="st-btn" onclick="statsExportCsv()">⬇ CSV</button><button class="st-btn" title="Colonnes : date;réseau;abonnés;likes;commentaires;partages;vues" onclick="document.getElementById('stCsv').click()">⬆ Importer CSV</button><input type="file" id="stCsv" accept=".csv,text/csv" style="display:none" onchange="statsImportCsv(this)"></div></div>
+      
       ${rowsHtml?`<div class="st-table-wrap"><table class="st-table"><thead><tr><th>Date</th><th>Réseau</th><th>Abonnés</th><th>Likes</th><th>Comm.</th><th>Partages</th><th>Vues</th><th>Engag.</th><th></th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`:'<div class="st-empty">Aucune mesure pour l\'instant.</div>'}
     </div></div>`;
   statsNetChange();
@@ -5803,13 +5780,13 @@ function statsPostsCard(){
   const netName=v=>(nets.find(n=>n.value===v)||PROFILES[currentProfile].networks.find(n=>n.value===v)||{label:NET_LABELS[v]||v||''}).label;
   const sel=(id,opts,cur)=>`<select onchange="statsSet('${id}',this.value)">${opts.map(([v,l])=>`<option value="${v}"${v===cur?' selected':''}>${l}</option>`).join('')}</select>`;
   const head=`<div class="st-toolbar" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">Performance des publications</h3><div class="st-toolbar"><button class="st-btn" onclick="statsResultsCsv()">⬇ CSV</button>${sel('postNet',[['','Tous les réseaux'],...nets.map(n=>[n.value,n.label])],statsUI.postNet)}${sel('postSort',[['eng',"Trier par engagement"],['views','Trier par vues'],['likes','Trier par likes'],['comments','Trier par commentaires'],['shares','Trier par partages'],['saves','Trier par enregistrements']],sort)}</div></div>`;
-  if(!list.length)return `<div class="st-card">${head}<div class="st-empty">Aucune publication avec résultats sur cette période.<br>Ouvre un post dans le planning et remplis la section « Résultats du post ».</div></div>`;
+  if(!list.length)return `<div class="st-card">${head}<div class="st-empty">Aucune publication avec résultats sur cette période.</div></div>`;
   const sorted=[...list].sort((a,b)=>(b.r[sort]??-1)-(a.r[sort]??-1));
   const byType=statsGroup(list,i=>POST_TYPES[i.p.contentType||'']||'Autre');
   const byNet=statsGroup(list,i=>netName(i.p.network));
   const rows=sorted.map(i=>`<tr class="st-row-click" onclick="openEditModal('${i.day}',${i.idx})"><td>${new Date(i.day).toLocaleDateString('fr-FR')}</td><td>${netName(i.p.network)}</td><td>${POST_TYPES[i.p.contentType||'']||''}</td><td class="st-title-cell" title="${(i.p.title||'').replace(/"/g,'&quot;')}">${(i.p.title||'').replace(/</g,'&lt;')}</td><td>${statFmt(i.r.views)}</td><td>${statFmt(i.r.likes)}</td><td>${statFmt(i.r.comments)}</td><td>${statFmt(i.r.shares)}</td><td>${statFmt(i.r.saves)}</td><td><b>${statFmt(i.r.eng,'eng')}</b></td></tr>`).join('');
   return `<div class="st-card">${head}
-    <p class="st-hint" style="margin-bottom:12px">${list.length} publication${list.length>1?'s':''} avec résultats. Engagement = (likes + commentaires + partages + enregistrements) ÷ vues. Clique sur une ligne pour modifier le post.</p>
+    <p class="st-hint" style="margin-bottom:12px">${list.length} publication${list.length>1?'s':''} avec résultats</p>
     <div class="st-groups">${statsGroupHtml('Par type de contenu',byType)}${statsGroupHtml('Par réseau',byNet)}</div>
     <div class="st-table-wrap"><table class="st-table"><thead><tr><th>Date</th><th>Réseau</th><th>Type</th><th>Titre</th><th>Vues</th><th>Likes</th><th>Comm.</th><th>Partages</th><th>Enreg.</th><th>Engag.</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
@@ -5930,7 +5907,7 @@ function renderTodayView(strip) {
     });
     prep.appendChild(ul);
     if (tasks.length > 6) prep.appendChild(hEl('p', 'home-empty', 'Et ' + (tasks.length - 6) + ' de plus dans les posts suivants.'));
-  } else prep.appendChild(hEl('p', 'home-empty', next ? 'Tout est prêt pour les 14 prochains jours.' : 'Les tâches de tes prochains posts s’afficheront ici.'));
+  } else prep.appendChild(hEl('p', 'home-empty', next ? 'Tout est prêt pour les 14 prochains jours.' : 'Rien à préparer.'));
 
   if (next) prep.appendChild(atBtn('home-btn home-voir', 'Tout voir, étape par étape', openPreparer));
 
@@ -5967,7 +5944,7 @@ function renderTodayView(strip) {
     if (todo.length > 1) a.appendChild(hBtn('Une autre idée', () => { homeIdeaIdx = (homeIdeaIdx + 1) % todo.length; const s = document.querySelector('.scroll-area'), y = s.scrollTop; renderMain(); s.scrollTop = y; }));
     a.appendChild(hBtn('Planifier', () => { openPlanOverlay(currentProfile, i); document.getElementById('plan_date').value = homeFreeDay(); }, 'primary'));
     card.appendChild(left); card.appendChild(a); is.appendChild(card);
-  } else { is.appendChild(hEl('p', 'home-empty', 'Aucune idée en attente. Note la prochaine dès qu’elle te vient.')); const a = hEl('div', 'home-acts'); a.appendChild(hBtn('Ajouter une idée', () => openIdeaModal(currentProfile))); is.appendChild(a); }
+  } else { is.appendChild(hEl('p', 'home-empty', 'Aucune idée en attente.')); const a = hEl('div', 'home-acts'); a.appendChild(hBtn('Ajouter une idée', () => openIdeaModal(currentProfile))); is.appendChild(a); }
   home.appendChild(is);
 
   // Les autres clients : leurs prochains posts, du plus proche au plus lointain
@@ -6053,7 +6030,6 @@ const reseauCopie = v => v === 'li_dov' ? 'lp' : v;
 function clientModele(id) {
   const c = getClient(id), n = c ? ideesACopier(id).length : 0;
   document.getElementById('cl_modele').value = c ? id : '';
-  document.getElementById('cl_modeleAide').textContent = c ? 'Reprend les réseaux, les couleurs et les rubriques de ' + c.nom + '. Le calendrier commence vide.' : 'Le calendrier et les idées commencent vides.';
   document.getElementById('cl_idees').checked = false;
   document.getElementById('cl_ideesRow').style.display = n ? '' : 'none';
   document.getElementById('cl_ideesTxt').textContent = n > 1 ? 'Copier aussi ses ' + n + ' idées' : 'Copier aussi son idée';
@@ -6286,7 +6262,7 @@ function statsGainCard(){
     }
   });
   const active=statsNets().filter(n=>Object.keys(byNet[n.value]).length);
-  if(!active.length)return `<div class="st-card">${head}<div class="st-empty">Il faut au moins deux mesures par réseau pour calculer un gain.</div></div>`;
+  if(!active.length)return `<div class="st-card">${head}<div class="st-empty">Pas encore assez de mesures.</div></div>`;
   const keys=[...new Set(active.flatMap(n=>Object.keys(byNet[n.value])))].sort();
   const series=active.map(n=>({label:n.label,color:netColorFor(n.value),vals:byNet[n.value]}));
   const lastK=keys[keys.length-1];
@@ -6297,7 +6273,7 @@ function statsGainCard(){
     return `<tr><td>${n.label}</td><td class="${cls(tot)}">${sg(tot)}</td><td class="${cls(last)}">${sg(last)}</td></tr>`;
   }).join('');
   const table=`<div class="st-table-wrap"><table class="st-table"><thead><tr><th>Réseau</th><th>Gain sur la période</th><th>Dernière ${gran==='month'?'mois':'semaine'}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  return `<div class="st-card">${head}<p class="st-hint" style="margin-bottom:8px">Écarts entre mesures consécutives, rattachés à la ${gran==='month'?'mois':'semaine'} de la mesure d'arrivée. Une barre par réseau.</p>${netBarsSvg(keys,series,gran,v=>(v>0?'+':'')+Math.round(v),true)}<div style="margin-top:12px">${table}</div></div>`;
+  return `<div class="st-card">${head}${netBarsSvg(keys,series,gran,v=>(v>0?'+':'')+Math.round(v),true)}<div style="margin-top:12px">${table}</div></div>`;
 }
 
 /* Progression de la performance des posts, par réseau */
@@ -6321,7 +6297,7 @@ function statsProgressCard(){
     return `<tr><td>${netLabel(n)}</td><td>${all.length}</td><td>${statFmt(sAvg(all),m)}</td><td>${statFmt(last,m)}</td><td class="${cls}">${pct!=null?(diff>0?'+':'')+pct.toFixed(0).replace('.',',')+' %':'–'}</td></tr>`;
   }).join('');
   const table=`<div class="st-table-wrap"><table class="st-table"><thead><tr><th>Réseau</th><th>Posts</th><th>Moyenne</th><th>Dernière ${gran==='month'?'mois':'semaine'}</th><th>Évolution</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  return `<div class="st-card">${head}<p class="st-hint" style="margin-bottom:8px">Une barre par réseau et par ${gran==='month'?'mois':'semaine'} de publication. Les barres pâles indiquent moins de 2 posts. « Évolution » compare la dernière période à la moyenne des précédentes.</p>${netBarsSvg(keys,series,gran,v=>statFmt(v,m),false)}<div style="margin-top:12px">${table}</div></div>`;
+  return `<div class="st-card">${head}${netBarsSvg(keys,series,gran,v=>statFmt(v,m),false)}<div style="margin-top:12px">${table}</div></div>`;
 }
 
 /* Croisement jour de la semaine × heure de publication, par réseau */
@@ -6365,9 +6341,9 @@ function statsCrossCard(){
   const all=statsPostListAllNets().filter(i=>i.r[m]!=null);
   const nets=netsInOrder(all.map(i=>i.p.network));
   const head=`<div class="st-toolbar" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">Jour × heure de publication</h3><div class="st-toolbar">${statsSelHtml('xNet',[['all','Tous les réseaux'],...nets.map(n=>[n,netLabel(n)])],net)}${statsSelHtml('xMetric',Object.entries(XMETRICS),m)}${statsSelHtml('xSlot',[[1,'Par heure'],[2,'2 h'],[3,'3 h'],[4,'4 h'],[6,'6 h']],slot)}</div></div>`;
-  if(!all.length)return `<div class="st-card">${head}<div class="st-empty">Pas encore assez de résultats pour croiser jours et heures.<br>Renseigne l'heure de publication et les résultats de chaque post.</div></div>`;
+  if(!all.length)return `<div class="st-card">${head}<div class="st-empty">Pas encore assez de résultats.</div></div>`;
   const scaleBar=`<div class="st-scale"><span>faible</span><i></i><span>élevé</span><span style="margin-left:12px">Case foncée = meilleur résultat · case pâle = moins de 2 posts</span></div>`;
-  const hint=`<p class="st-hint" style="margin-bottom:6px">Chaque case = moyenne des posts publiés ce jour-là, dans ce créneau horaire. Les couleurs sont comparables d'un bloc à l'autre.</p>`;
+  const hint=``;
   let body='';
   if(net==='all'){
     const shared=Math.max(heatMax(all,m,slot),...nets.map(n=>heatMax(all.filter(i=>i.p.network===n),m,slot)));
@@ -6401,7 +6377,7 @@ function statsCompletenessHtml(){
   Object.keys(posts).forEach(day=>{if(day>today)return;(posts[day]||[]).forEach(p=>{total++;if(p.results&&Object.values(p.results).some(v=>v!==''&&v!=null))withRes++;if(p.time)withTime++;});});
   if(!total)return '';
   const chip=(a,label)=>`<span class="st-chip ${a/total>=0.8?'ok':'warn'}"><b>${a}</b> / ${total} ${label}</span>`;
-  return `<div class="st-card"><div class="st-toolbar" style="justify-content:space-between"><h3 style="margin:0">Complétude des données</h3><div>${chip(withRes,'posts publiés avec résultats')}${chip(withTime,'posts avec heure')}</div></div>${withRes/total<0.8?'<p class="st-hint" style="margin-top:6px">Saisis les résultats de chaque post après publication pour que les tendances soient fiables.</p>':''}</div>`;
+  return `<div class="st-card"><div class="st-toolbar" style="justify-content:space-between"><h3 style="margin:0">Complétude des données</h3><div>${chip(withRes,'posts publiés avec résultats')}${chip(withTime,'posts avec heure')}</div></div></div>`;
 }
 
 /* 2. À retenir : phrases générées à partir des données */
@@ -6431,8 +6407,8 @@ function statsHighlightsHtml(){
     for(let i=1;i<rows.length;i++){if(rows[i].date>=cut7){g7+=rows[i].followers-rows[i-1].followers;any7=true;}}
   });
   if(any7)L.push(`Abonnés sur les 7 derniers jours : <b>${g7>0?'+':''}${g7.toLocaleString('fr-FR')}</b>`);
-  if(!L.length)return `<div class="st-card"><h3 style="margin:0 0 6px">À retenir</h3><div class="st-empty">Pas encore assez de données pour dégager des tendances.</div></div>`;
-  return `<div class="st-card"><h3 style="margin:0 0 6px">À retenir</h3><ul class="st-highlights">${L.map(x=>`<li>${x}</li>`).join('')}</ul><p class="st-hint">Calculé sur les posts avec résultats. Avec peu de posts, lis ces phrases comme des indices, pas comme des certitudes.</p></div>`;
+  if(!L.length)return `<div class="st-card"><h3 style="margin:0 0 6px">À retenir</h3><div class="st-empty">Pas encore assez de données.</div></div>`;
+  return `<div class="st-card"><h3 style="margin:0 0 6px">À retenir</h3><ul class="st-highlights">${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 }
 
 /* 3. Volume de publication et croissance, par semaine ou mois */
@@ -6456,7 +6432,7 @@ function statsVolumeCard(){
   const keys=Object.keys(wk).sort();
   if(!keys.length)return '';
   const body=keys.map(k=>{const o=wk[k];return `<tr><td>${bucketLabel(k,gran)}</td><td>${o.n}</td><td>${o.vals.length?statFmt(sAvg(o.vals),m):'–'}</td><td>${o.gain==null?'–':`<span class="${o.gain>0?'st-up':o.gain<0?'st-down':''}">${(o.gain>0?'+':'')+o.gain.toLocaleString('fr-FR')}</span>`}</td></tr>`;}).join('');
-  return `<div class="st-card"><h3 style="margin:0 0 6px">Volume de publication et croissance</h3><p class="st-hint" style="margin-bottom:8px">Pour chaque ${gran==='month'?'mois':'semaine'} : posts publiés, performance moyenne (${XMETRICS[m]}) et gain d'abonnés. C'est une corrélation : d'autres facteurs peuvent expliquer une croissance.</p><div class="st-table-wrap"><table class="st-table"><thead><tr><th>Période</th><th>Posts publiés</th><th>Moyenne ${XMETRICS[m]}</th><th>Gain abonnés</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+  return `<div class="st-card"><h3 style="margin:0 0 6px">Volume de publication et croissance</h3><div class="st-table-wrap"><table class="st-table"><thead><tr><th>Période</th><th>Posts publiés</th><th>Moyenne ${XMETRICS[m]}</th><th>Gain abonnés</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
 }
 
 /* 4. Format × réseau */
@@ -6473,7 +6449,7 @@ function statsFormatCard(){
     if(!c)return '<td class="st-heat-cell st-heat-empty">–</td>';
     return `<td class="st-heat-cell${c.n<2?' st-heat-weak':''}" style="background:color-mix(in srgb,var(--sauge) ${Math.round(12+c.v/maxV*88)}%,var(--day-bg))"><b>${statFmt(c.v,m)}</b><small>${c.n} post${c.n>1?'s':''}</small></td>`;
   }).join('')}</tr>`).join('');
-  return `<div class="st-card">${head}<p class="st-hint" style="margin-bottom:8px">Moyenne ${XMETRICS[m]} pour chaque format et chaque réseau. Les cases pâles ont moins de 2 posts.</p><div class="st-table-wrap st-heat-wrap"><table class="st-table st-heat"><thead><tr><th></th>${nets.map(n=>`<th>${netLabel(n)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  return `<div class="st-card">${head}<div class="st-table-wrap st-heat-wrap"><table class="st-table st-heat"><thead><tr><th></th>${nets.map(n=>`<th>${netLabel(n)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 
 /* 5. Hashtags */
@@ -6482,9 +6458,9 @@ function statsHashtagCard(){
   const head=`<h3 style="margin:0 0 6px">Hashtags</h3>`;
   const flat=all.flatMap(i=>[...new Set(postTags(i.p))].map(t=>({day:i.day,p:i.p,r:i.r,_t:t})));
   const rows=avgBy(flat,i=>i._t,m).slice(0,15);
-  if(!rows.length)return `<div class="st-card">${head}<div class="st-empty">Ajoute des hashtags dans le champ Tags des posts pour voir leurs performances.</div></div>`;
+  if(!rows.length)return `<div class="st-card">${head}<div class="st-empty">Aucun hashtag avec résultats.</div></div>`;
   const body=rows.map(r=>`<tr><td>${r.k}</td><td>${r.n}</td><td><b>${statFmt(r.v,m)}</b></td></tr>`).join('');
-  return `<div class="st-card">${head}<p class="st-hint" style="margin-bottom:8px">Triés par moyenne (${XMETRICS[m]}). Un hashtag utilisé une seule fois ne prouve rien.</p><div class="st-table-wrap"><table class="st-table"><thead><tr><th>Hashtag</th><th>Posts</th><th>Moyenne</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+  return `<div class="st-card">${head}<div class="st-table-wrap"><table class="st-table"><thead><tr><th>Hashtag</th><th>Posts</th><th>Moyenne</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
 }
 
 /* 6. Évolution d'un post à partir de son historique de relevés */
@@ -6492,7 +6468,7 @@ function statsSnapshotCard(){
   const items=[];
   Object.keys(posts).forEach(day=>(posts[day]||[]).forEach((p,idx)=>{if(Array.isArray(p.resultsHistory)&&p.resultsHistory.length)items.push({day,idx,p});}));
   const head=`<h3 style="margin:0 0 6px">Évolution d'un post</h3>`;
-  if(!items.length)return `<div class="st-card">${head}<div class="st-empty">Pas encore de relevés multiples.<br>Chaque fois que tu enregistres les résultats d'un post, un relevé daté est ajouté à son historique. L'historique commence à la prochaine saisie de résultats.</div></div>`;
+  if(!items.length)return `<div class="st-card">${head}<div class="st-empty">Pas encore de relevés multiples.</div></div>`;
   const keyOf=i=>`${i.day}|${i.idx}`;
   const cur=items.find(i=>keyOf(i)===statsUI.histSel)||items[0];
   const opts=items.map(i=>[keyOf(i),`${new Date(i.day+'T12:00:00').toLocaleDateString('fr-FR')} · ${netLabel(i.p.network)} · ${(i.p.title||'Sans titre').slice(0,40)}`]);
@@ -6503,7 +6479,7 @@ function statsSnapshotCard(){
     const dv=(prev&&h.views!=null&&prev.views!=null)?h.views-prev.views:null;
     return `<tr><td>${new Date(h.date+'T12:00:00').toLocaleDateString('fr-FR')}</td><td><b>J+${dayDiff(h.date,cur.day)}</b></td>${mets.map(k=>`<td>${h[k]==null?'–':Math.round(h[k]).toLocaleString('fr-FR')}</td>`).join('')}<td>${dv==null?'–':(dv>0?'+':'')+dv.toLocaleString('fr-FR')}</td></tr>`;
   }).join('');
-  return `<div class="st-card">${head}<div style="margin-bottom:8px">${statsSelHtml('histSel',opts,keyOf(cur))}</div><p class="st-hint" style="margin-bottom:8px">Chaque ligne est un relevé daté. « Δ vues » indique la hausse depuis le relevé précédent.</p><div class="st-table-wrap"><table class="st-table"><thead><tr><th>Relevé du</th><th>Jour</th><th>Vues</th><th>Likes</th><th>Comm.</th><th>Partages</th><th>Enreg.</th><th>Δ vues</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+  return `<div class="st-card">${head}<div style="margin-bottom:8px">${statsSelHtml('histSel',opts,keyOf(cur))}</div><div class="st-table-wrap"><table class="st-table"><thead><tr><th>Relevé du</th><th>Jour</th><th>Vues</th><th>Likes</th><th>Comm.</th><th>Partages</th><th>Enreg.</th><th>Δ vues</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
 }
 
 /* H. Export CSV des résultats de posts (tel que filtré) */
@@ -6636,7 +6612,7 @@ function statsJCard(){
     if(Array.isArray(p.resultsHistory)&&p.resultsHistory.length)items.push({day,idx,p});
   }));
   const head=`<div class="st-toolbar" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">Résultats à J+1, J+7 et J+30</h3><div class="st-toolbar">${statsSelHtml('xMetric',Object.entries(XMETRICS),m)}</div></div>`;
-  if(!items.length)return `<div class="st-card">${head}<div class="st-empty">Pas encore de relevés. Les colonnes J+1, J+7 et J+30 se remplissent au fil des relevés enregistrés sur chaque post.</div></div>`;
+  if(!items.length)return `<div class="st-card">${head}<div class="st-empty">Pas encore de relevés.</div></div>`;
   const body=items.map(x=>{
     const cells=[1,7,30].map(T=>{
       const b=valueAtJ(x.p,x.day,T);
@@ -6646,7 +6622,7 @@ function statsJCard(){
     const t=(x.p.title||'Sans titre').replace(/</g,'&lt;');
     return `<tr><td class="st-title-cell" title="${t}">${new Date(x.day+'T12:00:00').toLocaleDateString('fr-FR')} · ${netLabel(x.p.network)} · ${t}</td>${cells}</tr>`;
   }).join('');
-  return `<div class="st-card">${head}<p class="st-hint" style="margin-bottom:8px">Pour chaque post, la valeur du relevé le plus proche de J+1, J+7 et J+30 (${XMETRICS[m]}). Le « J+ » sous la valeur indique le jour réel du relevé. Un « – » signifie qu'aucun relevé n'est assez proche.</p><div class="st-table-wrap"><table class="st-table"><thead><tr><th>Post</th><th>J+1</th><th>J+7</th><th>J+30</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+  return `<div class="st-card">${head}<div class="st-table-wrap"><table class="st-table"><thead><tr><th>Post</th><th>J+1</th><th>J+7</th><th>J+30</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
 }
 
 /* ═══════════════ VUE D'ENSEMBLE (tous profils, tous comptes) ═══════════════ */
@@ -6918,8 +6894,8 @@ function atelierPropre(a) {
 function renderAtelier() {
   const z = gid('atelier'), type = gid('f_ctype').value, genre = ATELIERS[type], a = modalAtelier; z.textContent = '';
   majCompteur();
-  if (!type) { z.appendChild(hEl('p', '', 'Choisis un type de contenu (Reel, vidéo, carrousel ou story) pour ouvrir l’atelier d’écriture.')); return; }
-  if (!genre) { if (atelierPropre(a)) z.appendChild(hEl('p', '', 'Ce que tu as écrit dans l’atelier est gardé. Reviens au format d’origine pour le retrouver.')); return; }
+  if (!type) return;
+  if (!genre) { if (atelierPropre(a)) z.appendChild(hEl('p', '', 'Ton texte d’atelier est gardé.')); return; }
   z.appendChild(hEl('h4', '', { video:'Atelier vidéo', slides:'Atelier carrousel', ecrans:'Atelier story' }[genre]));
   if (genre === 'video') {
     AT_VIDEO.forEach(([k, nom, ph, rows]) => {
@@ -6940,7 +6916,7 @@ function atListe(z, cle) {
     const r = hEl('div', 'at-l'), c = hEl('div', 'at-txt');
     if (cle === 'plans') { const k = hEl('input', 'at-coche'); k.type = 'checkbox'; k.checked = !!x.ok; k.setAttribute('aria-label', 'Plan ' + (i + 1) + ' filmé'); k.onchange = () => { x.ok = k.checked; }; r.appendChild(k); }
     else r.appendChild(hEl('b', '', i + 1));
-    const t = atZone(x.t, cle === 'plans' ? 'Ex : couverture en main' : i ? '' : cle === 'slides' ? 'Le titre qui arrête' : 'Ce qu’on voit ou lit en premier', nom + ' ' + (i + 1), v => { x.t = v; });
+    const t = atZone(x.t, '', nom + ' ' + (i + 1), v => { x.t = v; });
     if (cle === 'plans') t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ajoute(i + 1); } };
     c.appendChild(t);
     if (cle === 'ecrans') { const s = hEl('select'); s.setAttribute('aria-label', 'Interaction de l’écran ' + (i + 1)); ['', 'Sondage', 'Question', 'Quiz', 'Lien', 'Compte à rebours'].forEach(v => s.add(new Option(v || 'Sans interaction', v))); s.value = x.s || ''; s.onchange = () => { x.s = s.value; }; c.appendChild(s); }
@@ -7033,7 +7009,7 @@ function titreVersion(t, type) { return (t || 'Post sans titre').replace(/^(Carr
 function choixFenetre(titre, aide) {
   const ov = hEl('div', 'choix'), bo = hEl('div', 'choix-boite'), te = hEl('div', 'choix-tete'), li = hEl('div', 'choix-liste'), pi = hEl('div', 'choix-pied');
   ov.id = 'linkPickerOv'; bo.setAttribute('role', 'dialog'); bo.setAttribute('aria-modal', 'true'); bo.setAttribute('aria-label', titre);
-  te.append(hEl('h3', '', titre), hEl('p', '', aide));
+  te.append(hEl('h3', '', titre)); if (aide) te.append(hEl('p', '', aide));
   const echap = e => { if (e.key === 'Escape') fermer(); }, fermer = () => { ov.remove(); document.removeEventListener('keydown', echap); };
   document.addEventListener('keydown', echap);
   pi.appendChild(atBtn('btn-cancel', 'Annuler', fermer)); bo.append(te, li, pi); ov.appendChild(bo); document.body.appendChild(ov);
@@ -7048,7 +7024,7 @@ function declinerCarte(key, pi, e) {
 function openDecliner(uid) {
   const src = findPostByUid(uid); if (!src) return;
   const p = src.p, auj = fmtDate(new Date()), base = src.day > auj ? src.day : auj, lignes = [];
-  const { li, pi, fermer } = choixFenetre('Décliner « ' + (p.title || 'Post sans titre') + ' »', 'Coche les versions à préparer. Textes, visuels et livres sont repris, puis chaque version se modifie à part.');
+  const { li, pi, fermer } = choixFenetre('Décliner « ' + (p.title || 'Post sans titre') + ' »');
   const faites = [p, ...versionsDe(p).map(x => x.p)];
   const ok = atBtn('btn-save', '', () => {
     const choisis = lignes.filter(l => l.c.checked), sans = choisis.find(l => !l.d.value); if (!choisis.length) return;
@@ -7120,7 +7096,7 @@ function renderColisView(strip) {
   gid('mainTitle').textContent = 'Colis et services presse';
   const v = hEl('div', 'colis-vue'), l = loadColis(), fiches = loadFiches(), ouverts = l.filter(c => !colisFini(c)), finis = l.filter(colisFini);
   v.appendChild(atBtn('fiche-add-btn', '+ Nouveau colis', () => openColisModal()));
-  if (!l.length) v.appendChild(hEl('p', 'home-empty', 'Note ici les colis et services presse que tu reçois, avec les contenus à faire. Un rappel s’affichera sur l’accueil avant la date limite.'));
+  if (!l.length) v.appendChild(hEl('p', 'home-empty', 'Aucun colis.'));
   const grille = a => { const g = hEl('div', 'colis-grille'); a.forEach(c => g.appendChild(carteColis(c, fiches))); return g; };
   ouverts.sort((a, b) => (a.limite || '9999').localeCompare(b.limite || '9999') || (b.recu || '').localeCompare(a.recu || ''));
   if (ouverts.length) v.appendChild(grille(ouverts)); else if (finis.length) v.appendChild(hEl('p', 'home-empty', 'Tout est fait, bravo.'));
@@ -7151,7 +7127,7 @@ function carteColis(c, fiches) {
     if (e.f) li.appendChild(atBtn('btn-cancel', 'Ouvrir', () => openEditModal(e.f.day, e.f.idx))); else if (!e.fait) li.appendChild(atBtn('btn-cancel', 'Créer le post', () => creerPostColis(c.uid, x.id)));
     ul.appendChild(li);
   });
-  if (ul.children.length) k.appendChild(ul); else k.appendChild(hEl('p', 'colis-note', 'Aucun contenu noté : ajoute ce que tu dois faire pour recevoir un rappel.'));
+  if (ul.children.length) k.appendChild(ul); else k.appendChild(hEl('p', 'colis-note', 'Aucun contenu noté.'));
   if (c.note) k.appendChild(hEl('p', 'colis-note', c.note));
   return k;
 }
@@ -7173,10 +7149,10 @@ function colisLignes(cle, focus) {
   l.forEach((x, i) => {
     const r = hEl('div', 'at-l' + (cle === 'contenus' ? ' colis-l-c' : '')), t = hEl('input'), c = hEl('div', 'at-txt');
     t.type = 'text'; t.value = x.t || ''; t.autocomplete = 'off';
-    if (cle === 'livres') { t.setAttribute('list', 'co_titres'); t.placeholder = 'Titre du livre ou produit'; t.oninput = () => { x.t = t.value; delete x.ficheId; }; }
+    if (cle === 'livres') { t.setAttribute('list', 'co_titres'); t.placeholder = 'Titre'; t.oninput = () => { x.t = t.value; delete x.ficheId; }; }
     else {
       const s = hEl('select'); s.add(new Option('Format', '')); COLIS_FORMATS.forEach(v => s.add(new Option(v === 'photo' ? 'Avis en photo' : POST_TYPES[v], v))); s.value = x.format || ''; s.setAttribute('aria-label', 'Format du contenu ' + (i + 1)); s.onchange = () => { x.format = s.value; }; r.appendChild(s);
-      t.placeholder = 'Précision (ex : story déballage)'; t.oninput = () => { x.t = t.value; };
+      t.placeholder = 'Précision'; t.oninput = () => { x.t = t.value; };
     }
     t.setAttribute('aria-label', (cle === 'livres' ? 'Livre ou produit ' : 'Précision du contenu ') + (i + 1));
     t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); colisLigne(cle); } };
@@ -7200,7 +7176,7 @@ function supprimerColis() {
 }
 function creerPostColis(uid, cid) {
   const c = loadColis().find(x => x.uid === uid), x = c && c.contenus.find(y => y.id === cid); if (!x) return;
-  const auj = fmtDate(new Date()), libre = homeFreeDay(), { li, pi, fermer } = choixFenetre('Quel jour pour « ' + nomContenu(x) + ' » ?', c.limite ? texteLimite(c, auj) + '.' : 'Le premier jour libre est proposé.');
+  const auj = fmtDate(new Date()), libre = homeFreeDay(), { li, pi, fermer } = choixFenetre('Quel jour pour « ' + nomContenu(x) + ' » ?', c.limite ? texteLimite(c, auj) + '.' : '');
   const d = hEl('input', 'choix-date'); d.type = 'date'; d.setAttribute('aria-label', 'Jour'); d.value = c.limite && c.limite >= auj && c.limite < libre ? c.limite : libre; li.appendChild(d);
   pi.appendChild(atBtn('btn-save', 'Préparer le post', () => {
     if (!d.value) { d.focus(); return; }
@@ -7262,7 +7238,7 @@ function restaurer(id, pk) {
 }
 function openCorbeille() {
   closeSettings();
-  const pk = currentProfile, { li, pi, fermer } = choixFenetre('Corbeille de ' + PROFILES[pk].label, 'Ce que tu supprimes reste ici ' + CORBEILLE_JOURS + ' jours.');
+  const pk = currentProfile, { li, pi, fermer } = choixFenetre('Corbeille de ' + PROFILES[pk].label);
   pi.firstChild.textContent = 'Fermer';
   const remplir = () => {
     const l = loadCorbeille(pk).sort((a, b) => b.le.localeCompare(a.le)); li.textContent = ''; vider.style.display = l.length ? '' : 'none';
@@ -7306,18 +7282,18 @@ function extraitRecherche(x, mots) {
 }
 function openRecherche() {
   closeMoreMenu(); if (gid('linkPickerOv')) return;
-  const index = indexRecherche(), { li, pi, fermer } = choixFenetre('Rechercher', 'Dans tout le contenu de ' + PROFILES[currentProfile].label + '.'), i = hEl('input', 'rech-champ');
-  pi.firstChild.textContent = 'Fermer'; i.type = 'search'; i.placeholder = 'Un titre, un livre, un mot de ton script…'; i.setAttribute('aria-label', 'Rechercher'); li.setAttribute('aria-live', 'polite');
+  const index = indexRecherche(), { li, pi, fermer } = choixFenetre('Rechercher'), i = hEl('input', 'rech-champ');
+  pi.firstChild.textContent = 'Fermer'; i.type = 'search'; i.setAttribute('aria-label', 'Rechercher'); li.setAttribute('aria-live', 'polite');
   li.previousSibling.appendChild(i);
   const maj = () => {
     li.textContent = ''; const r = chercher(index, i.value);
     if (!sansAccent(i.value).trim()) return;
-    if (!r.length) { li.appendChild(hEl('p', 'home-empty', 'Rien trouvé. Essaie avec un seul mot, ou le début d’un mot.')); return; }
+    if (!r.length) { li.appendChild(hEl('p', 'home-empty', 'Rien trouvé.')); return; }
     r.slice(0, 40).forEach(x => {
       const b = atBtn('rech-r', '', () => { fermer(); x.ouvrir(); }); b.append(hEl('b', '', x.titre), hEl('small', '', [x.type, ...x.infos].filter(Boolean).join(' · ')));
       if (x.extrait) b.appendChild(hEl('small', '', '« ' + x.extrait + ' »')); li.appendChild(b);
     });
-    if (r.length > 40) li.appendChild(hEl('p', 'home-empty', 'Et ' + (r.length - 40) + ' de plus : précise ta recherche.'));
+    if (r.length > 40) li.appendChild(hEl('p', 'home-empty', 'Et ' + (r.length - 40) + ' de plus.'));
   };
   i.oninput = maj; i.onkeydown = e => { if (e.key === 'Enter' && li.querySelector('.rech-r')) { e.preventDefault(); li.querySelector('.rech-r').click(); } };
   i.focus();
@@ -7392,12 +7368,12 @@ function suggestionsSemaine(e) {
       const txt = s.ecrire.length ? 'Écrire ' + s.ecrire[0] : f ? 'Filmer ' + f + (f > 1 ? ' plans' : ' plan') : s.visuel ? 'Ajouter le visuel' : s.taches.length ? homeCap(s.taches[0].text) : 'Choisir l’heure';
       out.push({ cle: 'p' + (x.p.uid || x.d + x.idx), im: imageDuPost(x.p), mot: NET_LABELS[x.p.network] || 'Post', txt, suj: tit(x.p), det: 'Prévu ' + homeWhen(x.d), bt: 'Ouvrir', fn: ev => homeOpen(x, ev) });
     });
-  const dec = e.prets.find(x => x.p.uid && !versionsDe(x.p).length); if (dec) out.push({ cle: 'd' + dec.p.uid, im: imageDuPost(dec.p), mot: NET_LABELS[dec.p.network] || 'Post', txt: 'Décliner un post déjà prêt', suj: tit(dec.p), det: 'Le texte est écrit, tu ne repars pas de zéro', bt: 'Décliner', fn: () => openDecliner(dec.p.uid) });
+  const dec = e.prets.find(x => x.p.uid && !versionsDe(x.p).length); if (dec) out.push({ cle: 'd' + dec.p.uid, im: imageDuPost(dec.p), mot: NET_LABELS[dec.p.network] || 'Post', txt: 'Décliner un post déjà prêt', suj: tit(dec.p), det: 'Prévu ' + homeWhen(dec.d), bt: 'Décliner', fn: () => openDecliner(dec.p.uid) });
   const idees = loadIdeas(currentProfile).map((it, i) => ({ it, i })).filter(x => ideaStatus(x.it) === 'todo');
   idees.slice(0, 3).forEach(({ it, i }) => out.push({ cle: 'i' + it.uid, mot: 'Idée', txt: 'Reprendre une idée', suj: it.title || 'Sans titre', det: 'Dans tes idées à planifier', bt: 'Planifier', fn: () => { openPlanOverlay(currentProfile, i); gid('plan_date').value = homeFreeDay(); } }));
   if (colis) loadColis().forEach(c => { const x = (c.contenus || []).find(y => { const s = etatContenu(y); return !s.fait && !s.f; }); if (x && !out.some(o => o.cle === 'c' + x.id)) out.push(sugColis(c, x)); });
-  if (PROFILES[currentProfile].fiches) loadFiches().filter(f => !postsDeFiche(f.id).length).slice(0, 2).forEach(f => out.push({ cle: 'f' + f.id, im: f.cover, mot: 'Fiche', txt: 'Parler de ce livre', suj: f.titre || 'Sans titre', det: 'Ta fiche est prête, sans contenu pour l’instant', bt: 'Créer un contenu', fn: () => openContenu(f.id) }));
-  if (!out.length) out.push({ cle: 'n', mot: 'Idée', txt: 'Noter une idée', suj: 'Même en trois mots', det: 'Ta liste d’idées est vide', bt: 'Ajouter', fn: () => openIdeaModal(currentProfile) });
+  if (PROFILES[currentProfile].fiches) loadFiches().filter(f => !postsDeFiche(f.id).length).slice(0, 2).forEach(f => out.push({ cle: 'f' + f.id, im: f.cover, mot: 'Fiche', txt: 'Parler de ce livre', suj: f.titre || 'Sans titre', det: 'Aucun contenu pour ce livre', bt: 'Créer un contenu', fn: () => openContenu(f.id) }));
+  if (!out.length) out.push({ cle: 'n', mot: 'Idée', txt: 'Noter une idée', suj: 'Ta liste d’idées est vide', det: '', bt: 'Ajouter', fn: () => openIdeaModal(currentProfile) });
   return out;
 }
 function regleRythme(patch) { const id = currentProfile; updateClient(id, { rythme: { ...RYTHME_BASE, ...(PROFILES[id].rythme || {}), ...patch } }); renderMain(); }
@@ -7423,18 +7399,18 @@ function homeSemaine() {
     h.append(hEl('h3', '', 'Ta réserve'), hEl('span', '', prets.length + (prets.length > 1 ? ' prêts' : ' prêt') + ' sur ' + reserve));
     prets.slice(0, places).forEach(y => { const v = vignette(imageDuPost(y.p), NET_LABELS[y.p.network] || 'Post', 'button'); v.type = 'button'; v.title = (y.p.title || 'Post sans titre') + ', ' + homeWhen(y.d); v.setAttribute('aria-label', v.title); v.onclick = ev => homeOpen(y, ev); p.appendChild(v); });
     for (let k = prets.length; k < places; k++) { const v = hEl('i'); v.setAttribute('aria-hidden', 'true'); p.appendChild(v); }
-    r.append(h, hEl('p', 'home-sub', 'Prêts d’avance, pour les semaines calmes.'), p); g.appendChild(r);
+    r.append(h, p); g.appendChild(r);
   }
   return g;
 }
 function openRythme() {
-  const r = { ...RYTHME_BASE, ...PROFILES[currentProfile].rythme }, { li, pi, fermer } = choixFenetre('Ton cadre', 'Choisis un minimum facile à tenir, même dans une semaine chargée.'), f = hEl('div', 'ryt-form');
+  const r = { ...RYTHME_BASE, ...PROFILES[currentProfile].rythme }, { li, pi, fermer } = choixFenetre('Ton cadre'), f = hEl('div', 'ryt-form');
   const champ = (txt, v, max) => { const l = hEl('label', '', txt), i = hEl('input'); i.type = 'number'; i.min = 0; i.max = max; i.inputMode = 'numeric'; i.value = v; l.appendChild(i); f.appendChild(l); return i; };
   const m = champ('Contenus par semaine, au minimum', r.min, 14), s = champ('Contenus prêts à garder en réserve', r.reserve, 10), lire = (i, d, max) => i.value === '' ? d : Math.min(max, Math.max(0, Math.round(+i.value) || 0));
   li.appendChild(f); pi.appendChild(atBtn('btn-save', 'Enregistrer', () => { const p = { min: lire(m, r.min, 14), reserve: lire(s, r.reserve, 10) }; fermer(); regleRythme(p); })); m.focus();
 }
 function openPause() {
-  const { li, pi, fermer } = choixFenetre('Faire une pause', '« Ta semaine » se tait jusqu’à cette date. Les dates limites de tes colis restent affichées.'), f = hEl('div', 'ryt-form'), du = hEl('div', 'ryt-durees'), l = hEl('label', '', 'Reprendre le'), d = hEl('input'), dem = fmtDate(addDays(new Date(), 1));
+  const { li, pi, fermer } = choixFenetre('Faire une pause'), f = hEl('div', 'ryt-form'), du = hEl('div', 'ryt-durees'), l = hEl('label', '', 'Reprendre le'), d = hEl('input'), dem = fmtDate(addDays(new Date(), 1));
   d.type = 'date'; d.min = dem; d.value = fmtDate(addDays(new Date(), 7)); l.appendChild(d);
   [['1 semaine', 7], ['2 semaines', 14], ['1 mois', 30]].forEach(([t, n]) => du.appendChild(atBtn('btn-cancel', t, () => { d.value = fmtDate(addDays(new Date(), n)); })));
   f.append(du, l); li.appendChild(f);
